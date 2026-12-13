@@ -1,0 +1,2546 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>منصة الامتحانات الإلكترونية</title>
+<style>
+:root{
+  --bg-body:#eef3f9;
+  --bg-card:#ffffff;
+  --bg-soft:#f8fafc;
+  --bg-soft-2:#f1f5f9;
+  --text-main:#0f172a;
+  --text-sub:#334155;
+  --text-muted:#64748b;
+  --border-col:#cbd5e1;
+  --border-soft:#e2e8f0;
+  --primary:#2563eb;
+  --primary-dark:#1d4ed8;
+  --accent:#f59e0b;
+  --q-scale:1;
+}
+body.dark-mode{
+  --bg-body:#070d19;
+  --bg-card:#0f172a;
+  --bg-soft:#162033;
+  --bg-soft-2:#1e293b;
+  --text-main:#f8fafc;
+  --text-sub:#e2e8f0;
+  --text-muted:#94a3b8;
+  --border-col:#334155;
+  --border-soft:#1e293b;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Geeza Pro","Segoe UI",Tahoma,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg-body);color:var(--text-main);line-height:1.55;padding:14px 12px 32px;transition:background .25s,color .25s}
+.app{max-width:510px;margin:0 auto;position:relative}
+
+/* ترويسة صفراء جذابة وعصرية */
+.hero{background:linear-gradient(135deg,#f59e0b 0%,#facc15 52%,#fde047 100%);color:#0f172a;border-radius:24px;padding:26px 16px 24px;text-align:center;border-bottom:5px solid #b45309;box-shadow:0 10px 26px rgba(245,158,11,.32);margin-bottom:16px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;top:-40px;right:-40px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.28);pointer-events:none}
+.hero::after{content:"";position:absolute;bottom:-50px;left:-30px;width:140px;height:140px;border-radius:50%;background:rgba(180,83,9,.12);pointer-events:none}
+.hero h1{font-size:1.88rem;font-weight:900;letter-spacing:-.2px;line-height:1.3;position:relative;z-index:1;color:#0f172a;text-shadow:0 1px 0 rgba(255,255,255,.55)}
+
+/* شريط علوي حديث وبسيط (الوضع الليلي/النهاري يمين + تحكم المستر يسار) */
+.top-action-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.top-pill-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--bg-card);color:var(--text-main);border:1.5px solid var(--border-col);border-radius:14px;padding:10px 12px;font-size:.86rem;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(15,23,42,.06);transition:transform .12s,border-color .18s,background .25s,color .25s;white-space:nowrap}
+.top-pill-btn:hover{border-color:#2563eb}
+.top-pill-btn.teacher-btn:hover{border-color:#f59e0b}
+.top-pill-btn:active{transform:scale(.97)}
+.top-pill-ico{font-size:1.05rem;line-height:1}
+
+.card{background:var(--bg-card);border-radius:24px;padding:22px 18px;border-top:4px solid #2563eb;box-shadow:0 8px 24px rgba(15,23,42,.07);position:relative;overflow:hidden;transition:background .25s}
+.big-h{font-size:1.42rem;font-weight:900;color:var(--text-main);margin-bottom:16px;text-align:center}
+.sec-h{font-size:1.18rem;font-weight:900;color:var(--text-main);border-right:5px solid #f59e0b;padding-right:10px;margin-bottom:14px}
+.hide{display:none!important}
+
+/* صفحة الصفوف التعليمية */
+.g-list{display:grid;gap:12px}
+.g-btn{border:none;border-radius:18px;padding:17px 18px;color:#fff;display:flex;justify-content:space-between;align-items:center;cursor:pointer;box-shadow:0 6px 16px rgba(15,23,42,.14);transition:transform .12s,box-shadow .12s;width:100%}
+.g-btn:active{transform:scale(.98)}
+.g-btn-title{display:flex;align-items:center;gap:12px;font-size:1.24rem;font-weight:900}
+.g-btn-ico{font-size:1.6rem;line-height:1}
+.g-btn-arrow{font-size:1.15rem;font-weight:900;background:rgba(255,255,255,.22);width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+
+/* شاشة الكود */
+.code-box-wrap{text-align:center;padding:4px 0}
+.inp{width:100%;padding:16px;border:2.5px solid #3b82f6;border-radius:16px;font-size:1.65rem;font-weight:900;text-align:center;outline:none;margin-bottom:16px;color:var(--text-main);background:var(--bg-soft);letter-spacing:3px}
+.inp:focus{background:var(--bg-card);box-shadow:0 0 0 4px rgba(59,130,246,.22)}
+.btn-big{width:100%;background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;border:none;border-radius:16px;padding:16px;font-size:1.2rem;font-weight:900;cursor:pointer;box-shadow:0 6px 16px rgba(22,163,74,.28);transition:transform .1s}
+.btn-big:active{transform:scale(.98)}
+.btn-p{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;border:none;border-radius:14px;padding:14px 20px;font-size:1.05rem;font-weight:900;cursor:pointer}
+.btn-o{background:var(--bg-card);color:#2563eb;border:2px solid #2563eb;border-radius:14px;padding:12px 18px;font-size:1rem;font-weight:900;cursor:pointer}
+body.dark-mode .btn-o{color:#60a5fa;border-color:#60a5fa}
+.err{background:#fef2f2;border:2px solid #fca5a5;color:#dc2626;padding:11px 12px;border-radius:12px;font-size:1rem;font-weight:800;margin-bottom:14px;text-align:center}
+
+/* شريط الصف والكود العلوي */
+.grade-strip{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px;padding-bottom:12px;border-bottom:2px dashed var(--border-soft)}
+.grade-pill{color:#fff;padding:6px 14px;border-radius:99px;font-size:.92rem;font-weight:900}
+.btn-mini-out{background:var(--bg-soft-2);color:var(--text-sub);border:1.5px solid var(--border-col);border-radius:10px;padding:6px 12px;font-size:.84rem;font-weight:800;cursor:pointer}
+
+/* بطاقات المواد */
+.sub-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.s-card{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;border:none;border-radius:18px;padding:22px 10px;text-align:center;cursor:pointer;box-shadow:0 6px 15px rgba(37,99,235,.22);transition:transform .12s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.s-card:active{transform:scale(.97)}
+.s-ico{font-size:2rem;line-height:1}
+.s-card strong{display:block;font-size:1.28rem;font-weight:900}
+
+/* شريط معلومات الامتحان (داخل الامتحان فقط) */
+.models-meta-strip{background:linear-gradient(135deg,#eff6ff,#dbeafe);border:1.5px solid #93c5fd;border-radius:14px;padding:10px 12px;margin-bottom:10px;display:flex;flex-wrap:wrap;justify-content:space-around;gap:8px;font-size:.83rem;font-weight:900;color:#1e3a8a}
+body.dark-mode .models-meta-strip{background:linear-gradient(135deg,#1e293b,#172554);border-color:#3b82f6;color:#bfdbfe}
+
+/* شاشة اختيار النماذج والامتحانات */
+.flt-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;justify-content:center}
+.flt-btn{background:var(--bg-soft-2);color:var(--text-sub);border:1.5px solid var(--border-col);border-radius:99px;padding:7px 12px;font-size:.82rem;font-weight:800;cursor:pointer}
+.flt-btn.act{background:#2563eb;color:#fff;border-color:#2563eb}
+.flt-btn.extra-tab{border-color:#f59e0b;background:#fffbeb;color:#b45309}
+.flt-btn.extra-tab.act{background:#d97706;color:#fff;border-color:#b45309}
+
+.mod-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-height:420px;overflow-y:auto;padding:2px 2px 6px;margin-bottom:10px}
+.m-card{background:var(--bg-soft);border:2px solid var(--border-col);border-radius:16px;padding:14px 10px;text-align:center;cursor:pointer;transition:all .12s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.m-card:active{transform:scale(.97);border-color:#2563eb}
+.m-card.extra-card{border-color:#fcd34d;background:rgba(254,243,199,.35)}
+.m-card.done{border-color:#22c55e;background:rgba(220,252,231,.45)}
+.m-num{font-size:1.1rem;font-weight:900;color:var(--text-main)}
+.m-tag{font-size:.74rem;font-weight:800;padding:3px 10px;border-radius:99px}
+.t-train{background:#dbeafe;color:#1e40af}
+.t-prac{background:#dcfce7;color:#166534}
+.t-comp{background:#f3e8ff;color:#6b21a8}
+.t-extra{background:#fef3c7;color:#b45309}
+.m-score{color:#16a34a;font-size:.82rem;font-weight:900}
+
+/* صفحة بدء الامتحان قبل تشغيل التايمر */
+.start-exam-screen{padding:26px 6px 24px;text-align:center}
+.start-exam-info{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.start-info-box{background:var(--bg-soft);border:2px solid var(--border-col);border-radius:18px;padding:16px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 4px 12px rgba(15,23,42,.04)}
+.start-info-ico{font-size:1.65rem;line-height:1.1}
+.start-info-lbl{font-size:.82rem;font-weight:800;color:var(--text-muted)}
+.start-info-val{font-size:1.05rem;font-weight:900;color:var(--text-main)}
+.btn-start-exam{width:100%;background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;border:none;border-radius:18px;padding:20px 18px;font-size:1.36rem;font-weight:900;cursor:pointer;box-shadow:0 8px 22px rgba(22,163,74,.32);transition:transform .12s,box-shadow .12s;display:flex;align-items:center;justify-content:center;gap:10px}
+.btn-start-exam:active{transform:scale(.97)}
+
+/* الحماية + اللمبة الخضراء + العلامة المائية أثناء الامتحان */
+.exam-protected{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none;position:relative}
+.exam-bg-wm{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;display:flex;flex-direction:column;justify-content:space-around;align-items:center;opacity:1}
+.exam-bg-wm span{font-size:1.02rem;font-weight:900;color:rgba(37,99,235,.09);transform:rotate(-20deg);white-space:nowrap;letter-spacing:1px}
+.exam-content-layer{position:relative;z-index:1}
+
+.sec-shield-bar{background:#0f172a;color:#ecfdf5;font-size:.82rem;font-weight:800;padding:9px 12px;border-radius:13px;margin-bottom:10px;display:flex;align-items:center;justify-content:center;border:1.5px solid #10b981}
+.green-lamp-wrap{display:flex;align-items:center;gap:7px}
+.green-lamp{width:11px;height:11px;border-radius:50%;background:#10b981;display:inline-block;box-shadow:0 0 10px #10b981;animation:blinkGreenLamp 1s infinite ease-in-out}
+@keyframes blinkGreenLamp{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(.8)}}
+
+/* شريط عنوان الامتحان والتايمر */
+.ex-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;padding:11px 12px;background:linear-gradient(135deg,#eff6ff,#dbeafe);border:2px solid #93c5fd;border-radius:16px}
+body.dark-mode .ex-top{background:linear-gradient(135deg,#1e293b,#172554);border-color:#3b82f6}
+.tmr{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fef08a;border:2.5px solid #f59e0b;padding:7px 14px;border-radius:14px;font-size:1.22rem;font-weight:900;font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;box-shadow:0 4px 12px rgba(15,23,42,.22)}
+.tmr.low{background:linear-gradient(135deg,#dc2626,#991b1b);color:#fff;border-color:#fca5a5;animation:pulseTmr 1s infinite}
+@keyframes pulseTmr{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+
+/* شريط كماليات الطالب داخل الامتحان (تكبير الخط + الصوت + التقدم) */
+.student-perks-bar{background:var(--bg-soft);border:1.5px solid var(--border-soft);border-radius:14px;padding:8px 11px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.perk-btns{display:flex;align-items:center;gap:5px}
+.perk-btn{background:var(--bg-card);color:var(--text-main);border:1.5px solid var(--border-col);border-radius:9px;padding:4px 9px;font-size:.8rem;font-weight:900;cursor:pointer}
+.perk-btn:active{transform:scale(.94)}
+.prog-wrap{flex:1;display:flex;flex-direction:column;gap:4px}
+.prog-txt{font-size:.78rem;font-weight:900;color:var(--text-sub);display:flex;justify-content:space-between}
+.prog-track{height:8px;background:var(--border-soft);border-radius:99px;overflow:hidden}
+.prog-fill{height:100%;width:0%;background:linear-gradient(90deg,#2563eb,#16a34a);border-radius:99px;transition:width .25s ease}
+
+/* خريطة أرقام الأسئلة */
+.q-pills-bar{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px;justify-content:center}
+.q-pill{width:28px;height:28px;border-radius:9px;border:1.5px solid var(--border-col);background:var(--bg-soft);color:var(--text-sub);font-size:.78rem;font-weight:900;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.q-pill.curr{border-color:#2563eb;background:#2563eb;color:#fff;transform:scale(1.08)}
+.q-pill.ans{border-color:#16a34a;background:#16a34a;color:#fff}
+.q-pill.exp{border-color:#ef4444;background:#fee2e2;color:#b91c1c;text-decoration:line-through}
+
+.exit-strip{background:#fef2f2;border:2px solid #dc2626;color:#991b1b;border-radius:13px;padding:11px 12px;margin-bottom:12px;font-size:.9rem;font-weight:900;text-align:center;line-height:1.5}
+.unanswered-strip{background:#fffbeb;border:2px solid #f59e0b;color:#b45309;border-radius:13px;padding:11px 12px;margin-top:10px;font-size:.9rem;font-weight:900;text-align:center}
+
+.q-box{border:2px solid var(--border-col);border-radius:18px;padding:16px 14px;margin-bottom:14px;background:var(--bg-card);position:relative;overflow:hidden;box-shadow:0 4px 14px rgba(15,23,42,.05);transition:border-color .2s,box-shadow .2s}
+.q-box.highlight-req{border-color:#f59e0b;box-shadow:0 0 0 4px rgba(245,158,11,.28)}
+.q-wm{position:absolute;inset:-10px;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;font-size:.95rem;font-weight:900;color:rgba(37,99,235,.09);transform:rotate(-22deg);white-space:nowrap;z-index:0;letter-spacing:.5px}
+.q-head-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:13px;position:relative;z-index:1}
+.q-t{font-size:calc(1.12rem * var(--q-scale));font-weight:900;color:var(--text-main);line-height:1.55;flex:1}
+.q-tmr{background:linear-gradient(135deg,#ea580c,#c2410c);color:#fff;border:2px solid #fed7aa;padding:6px 12px;border-radius:12px;font-size:.96rem;font-weight:900;font-variant-numeric:tabular-nums;direction:ltr;white-space:nowrap;flex-shrink:0;box-shadow:0 3px 8px rgba(234,88,12,.28)}
+.q-tmr.low{background:linear-gradient(135deg,#dc2626,#991b1b);border-color:#fecaca;animation:pulseTmr 1s infinite}
+.q-tmr.done{background:#16a34a;border-color:#bbf7d0}
+
+.opt{border:2px solid var(--border-col);border-radius:14px;padding:13px 14px;margin-bottom:9px;display:flex;align-items:center;gap:11px;cursor:pointer;font-weight:800;font-size:calc(1.04rem * var(--q-scale));color:var(--text-main);transition:all .12s;position:relative;z-index:1;background:var(--bg-soft)}
+.opt:last-child{margin-bottom:0}
+.opt.sel{border-color:#2563eb;background:rgba(37,99,235,.12);color:#2563eb}
+body.dark-mode .opt.sel{color:#93c5fd;background:rgba(59,130,246,.22)}
+.rad{width:22px;height:22px;border-radius:50%;border:2.5px solid #94a3b8;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.opt.sel .rad{border-color:#2563eb;background:#2563eb}
+.opt.sel .rad::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+
+/* شاشة النتيجة والتقرير */
+.ok-banner{background:#f0fdf4;border:2px solid #22c55e;color:#15803d;border-radius:16px;padding:14px;text-align:center;font-size:1.12rem;font-weight:900;margin-bottom:14px}
+.closed-banner{background:#fef2f2;border:2px solid #ef4444;color:#991b1b;border-radius:16px;padding:14px;text-align:center;font-size:1rem;font-weight:900;margin-bottom:14px}
+
+.report-header-card{background:linear-gradient(135deg,#0f172a 0%,#1d4ed8 60%,#2563eb 100%);color:#fff;border-radius:18px;padding:18px 14px;text-align:center;margin-bottom:14px;border-bottom:4px solid #f59e0b}
+.report-header-card h2{font-size:1.26rem;font-weight:900;margin-bottom:4px}
+.report-header-card p{font-size:.9rem;color:#dbeafe;font-weight:800}
+
+.rep-card{background:var(--bg-soft);border:2px solid #93c5fd;border-radius:18px;padding:14px;margin-bottom:16px}
+.rep-badge-row{text-align:center;margin-bottom:12px}
+.rep-badge{display:inline-block;background:#0f766e;color:#fff;font-size:.9rem;font-weight:900;padding:6px 15px;border-radius:99px}
+.rep-item{background:var(--bg-card);border-radius:14px;padding:12px 14px;margin-bottom:9px;border-right:5px solid #2563eb;font-size:.95rem;line-height:1.6;color:var(--text-sub);font-weight:700}
+.rep-item strong{display:block;font-size:1.03rem;font-weight:900;margin-bottom:3px;color:var(--text-main)}
+.rep-item.strong{border-right-color:#16a34a}
+
+/* بطاقة الدرجات ومراجعة الأسئلة الصحيحة والخطأ */
+.grade-score-card{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;border-radius:16px;padding:14px 12px;text-align:center;margin-bottom:12px;border:2px solid #93c5fd;box-shadow:0 6px 16px rgba(37,99,235,.22)}
+.grade-score-lbl{font-size:.86rem;font-weight:800;color:#dbeafe;margin-bottom:2px}
+.grade-score-val{font-size:1.75rem;font-weight:900;color:#fde047;line-height:1.2}
+.grade-score-val span{font-size:1.05rem;color:#fff;font-weight:800}
+.grade-score-pct{display:inline-block;margin-top:5px;background:rgba(255,255,255,.16);padding:3px 12px;border-radius:99px;font-size:.84rem;font-weight:900;color:#fff}
+
+.rev-section{margin-top:12px;border-top:2px dashed var(--border-col);padding-top:12px}
+.rev-sec-head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.rev-sec-title{font-size:1rem;font-weight:900;color:var(--text-main)}
+.rev-counts{display:flex;gap:6px;font-size:.78rem;font-weight:900}
+.rev-cnt-ok{background:#dcfce7;color:#166534;padding:3px 9px;border-radius:99px}
+.rev-cnt-err{background:#fee2e2;color:#991b1b;padding:3px 9px;border-radius:99px}
+.rev-q-item{background:var(--bg-card);border:1.5px solid var(--border-col);border-right:5px solid #16a34a;border-radius:13px;padding:11px 12px;margin-bottom:9px;font-size:.88rem;line-height:1.55}
+.rev-q-item.is-wrong{border-right-color:#dc2626;background:rgba(254,242,242,.45)}
+body.dark-mode .rev-q-item.is-wrong{background:rgba(127,29,29,.18)}
+.rev-q-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px}
+.rev-q-title{font-weight:900;color:var(--text-main);flex:1}
+.rev-badge{font-size:.74rem;font-weight:900;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.rev-badge.ok{background:#dcfce7;color:#15803d}
+.rev-badge.bad{background:#fee2e2;color:#b91c1c}
+.rev-ans-line{font-weight:800;color:var(--text-sub);margin-top:3px}
+.rev-ans-line.ok-txt{color:#15803d}
+body.dark-mode .rev-ans-line.ok-txt{color:#4ade80}
+.rev-ans-line.bad-txt{color:#dc2626}
+body.dark-mode .rev-ans-line.bad-txt{color:#f87171}
+.rev-exp{margin-top:5px;font-size:.82rem;color:var(--text-muted);background:var(--bg-soft);padding:6px 9px;border-radius:9px}
+
+.rep-actions-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.btn-copy-rep{width:100%;background:#16a34a;color:#fff;border:none;border-radius:13px;padding:13px 10px;font-size:.92rem;font-weight:900;cursor:pointer}
+.btn-wa-rep{width:100%;background:#0d9488;color:#fff;border:none;border-radius:13px;padding:13px 10px;font-size:.92rem;font-weight:900;cursor:pointer}
+
+/* لوحة تحكم المستر */
+.teacher-modal-wrap{position:fixed;inset:0;background:rgba(2,6,23,.88);z-index:9990;overflow-y:auto;padding:16px 10px 40px;display:flex;justify-content:center;align-items:flex-start}
+.teacher-panel{background:#0f172a;color:#f8fafc;border-radius:20px;padding:16px 14px;width:100%;max-width:505px;border:2px solid #f59e0b;box-shadow:0 14px 38px rgba(0,0,0,.65);margin-top:8px}
+.tp-header{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:11px;margin-bottom:12px}
+.tp-header h3{color:#fcd34d;font-size:1.08rem;font-weight:900}
+.tp-close{background:#dc2626;border:none;color:#fff;border-radius:8px;padding:6px 12px;font-size:.82rem;font-weight:800;cursor:pointer}
+
+.tp-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.tp-nav-btn{background:#1e293b;color:#cbd5e1;border:1.5px solid #334155;border-radius:12px;padding:10px 8px;font-size:.88rem;font-weight:900;cursor:pointer;text-align:center;transition:all .15s}
+.tp-nav-btn.act{background:linear-gradient(135deg,#f59e0b,#d97706);color:#0f172a;border-color:#fde047}
+
+.tp-group-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px;margin-bottom:10px}
+.tp-sec-title{color:#38bdf8;font-size:.9rem;font-weight:900;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:6px;border-bottom:1px solid rgba(56,189,248,.2);padding-bottom:6px}
+.tp-ctrl-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.12);font-size:.86rem;font-weight:800}
+.tp-ctrl-row:last-child{border-bottom:none}
+.tp-select,.tp-inp{background:#1e293b;color:#fff;border:1.5px solid #475569;border-radius:10px;padding:8px 10px;font-size:.84rem;font-weight:800;outline:none}
+.tp-select:focus,.tp-inp:focus{border-color:#f59e0b}
+.tp-inp{width:100%;margin-top:5px;margin-bottom:5px}
+.tp-toggle{padding:7px 12px;border-radius:10px;border:none;font-size:.8rem;font-weight:900;cursor:pointer;white-space:nowrap}
+.tp-on{background:#16a34a;color:#fff}
+.tp-off{background:#dc2626;color:#fff}
+.tp-warn{background:#d97706;color:#fff}
+.tp-test-btn{background:#2563eb;color:#fff;border:none;border-radius:9px;padding:7px 10px;font-size:.78rem;font-weight:900;cursor:pointer;white-space:nowrap}
+.tp-save-toast{position:sticky;bottom:8px;background:#15803d;border:1.5px solid #86efac;color:#fff;border-radius:12px;padding:9px 12px;font-size:.85rem;font-weight:900;text-align:center;margin-top:8px;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+
+.tp-stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.tp-stat-box{background:#1e293b;border:1px solid #334155;border-radius:11px;padding:9px;text-align:center}
+.tp-stat-num{font-size:1.25rem;font-weight:900;color:#fcd34d}
+.tp-stat-lbl{font-size:.75rem;color:#cbd5e1;font-weight:800}
+
+/* قائمة بنك الأسئلة داخل إعدادات المستر */
+.qb-grade-bar{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px;border-bottom:1px solid rgba(255,255,255,.12)}
+.qb-g-chip{background:#1e293b;color:#e2e8f0;border:1.5px solid #475569;border-radius:99px;padding:6px 12px;font-size:.78rem;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.qb-g-chip.act{background:#2563eb;color:#fff;border-color:#93c5fd}
+
+.qb-sub-list{display:grid;gap:8px}
+.qb-sub-row{background:#1e293b;border:1.5px solid #334155;border-radius:12px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.qb-sub-info{display:flex;align-items:center;gap:9px}
+.qb-sub-ico{font-size:1.35rem}
+.qb-sub-name{font-size:.94rem;font-weight:900;color:#fff}
+.qb-sub-cnt{font-size:.75rem;color:#93c5fd;font-weight:800}
+.qb-sub-acts{display:flex;gap:6px}
+.qb-btn-view{background:#2563eb;color:#fff;border:none;border-radius:8px;padding:6px 10px;font-size:.76rem;font-weight:800;cursor:pointer}
+.qb-btn-add{background:#16a34a;color:#fff;border:none;border-radius:8px;padding:6px 10px;font-size:.76rem;font-weight:800;cursor:pointer}
+
+.qb-detail-head{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#1e293b;padding:9px 11px;border-radius:11px;margin-bottom:10px;border:1px solid #3b82f6}
+.qb-q-list{max-height:310px;overflow-y:auto;display:grid;gap:8px;margin-top:8px}
+.qb-q-item{background:#1e293b;border:1px solid #334155;border-radius:11px;padding:10px;font-size:.82rem}
+.qb-q-item.is-custom{border-color:#f59e0b;background:rgba(245,158,11,.08)}
+.qb-q-item.is-disabled{opacity:.5;border-style:dashed}
+.qb-q-top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;margin-bottom:6px}
+.qb-q-txt{font-weight:800;color:#f8fafc;line-height:1.45;flex:1}
+.qb-opts-mini{display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:.75rem;color:#cbd5e1}
+.qb-opt-ok{color:#4ade80;font-weight:900}
+.qb-form-box{background:#1e293b;border:1.5px solid #16a34a;border-radius:12px;padding:11px;margin-bottom:10px}
+.qb-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+
+/* نافذة الرقم السري للمدرس */
+.pin-card{background:#0f172a;color:#f8fafc;border:2px solid #f59e0b;border-radius:20px;max-width:380px;width:100%;padding:22px 18px;text-align:center;box-shadow:0 15px 40px rgba(0,0,0,.65);margin-top:40px}
+.pin-inp{width:100%;padding:14px;border:2px solid #f59e0b;border-radius:14px;background:#1e293b;color:#fef08a;font-size:1.5rem;font-weight:900;text-align:center;letter-spacing:5px;outline:none;margin:12px 0}
+.pin-err{background:rgba(220,38,38,.22);border:1.5px solid #ef4444;color:#fca5a5;border-radius:12px;padding:10px 12px;font-size:.92rem;font-weight:900;margin-bottom:10px}
+
+/* ستارة الحماية والسارينة */
+.blackout-shield{position:fixed;inset:0;background:#090d16;color:#fff;z-index:9998;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+.blackout-shield h2{color:#ef4444;font-size:1.4rem;font-weight:900;margin:10px 0 6px}
+.modal-bg{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;z-index:10000;animation:sirenBgFlash .45s infinite alternate}
+@keyframes sirenBgFlash{0%{background:rgba(153,27,27,.88)}100%{background:rgba(220,38,38,.94)}}
+.modal-card{background:#fff;border:4px solid #dc2626;border-radius:22px;max-width:405px;width:100%;padding:22px 18px;text-align:center;box-shadow:0 0 45px rgba(239,68,68,.95)}
+.siren-dome{width:64px;height:54px;border-radius:32px 32px 10px 10px;background:radial-gradient(circle at 50% 40%,#ffedd5,#ef4444 55%,#991b1b 100%);border:3px solid #7f1d1d;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:1.7rem}
+.modal-title{font-size:1.24rem;font-weight:900;color:#dc2626;margin-bottom:8px}
+.modal-txt{font-size:1rem;color:#0f172a;font-weight:900;line-height:1.65;margin-bottom:10px}
+.modal-sub-count{display:inline-block;background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5;padding:4px 12px;border-radius:99px;font-size:.82rem;font-weight:900;margin-bottom:14px}
+.modal-btn{background:#dc2626;color:#fff;border:none;border-radius:13px;padding:13px 20px;font-size:1rem;font-weight:900;width:100%;cursor:pointer}
+
+/* قصاصات الاحتفال */
+.confetti-piece{position:fixed;top:-12px;width:9px;height:14px;border-radius:3px;z-index:9995;pointer-events:none;animation:confettiFall 2.4s linear forwards}
+@keyframes confettiFall{
+  0%{transform:translateY(0) rotate(0deg);opacity:1}
+  100%{transform:translateY(105vh) rotate(540deg);opacity:0}
+}
+
+@media print{
+  body *{display:none!important}
+  body::before{content:"⛔ ممنوع طباعة شاشة الامتحان!";display:block!important;font-size:24px;font-weight:900;color:#dc2626;text-align:center;padding:60px 20px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- العنوان الكبير في الأعلى في لوحة صفراء -->
+  <header class="hero">
+    <h1>الامتحانات الإلكترونية</h1>
+  </header>
+
+  <!-- شريط علوي بسيط وحديث: زر الوضع الليلي/النهاري يمين وزر تحكم المستر يسار -->
+  <div class="top-action-bar">
+    <button type="button" id="btn-theme-toggle" class="top-pill-btn" title="تبديل الوضع الليلي والنهاري" aria-label="تبديل الوضع الليلي والنهاري">
+      <span class="top-pill-ico" id="theme-toggle-ico">🌙</span>
+      <span id="theme-toggle-txt">الوضع الليلي</span>
+    </button>
+    <button type="button" id="btn-external-teacher" class="top-pill-btn teacher-btn" title="خاص بالمستر">
+      <span class="top-pill-ico">👑</span>
+      <span>تحكم المستر</span>
+    </button>
+  </div>
+
+  <!-- شاشة قفل المنصة بأمر المستر -->
+  <main id="platform-locked-screen" class="card hide" style="text-align:center;padding:30px 18px;border-top-color:#dc2626">
+    <div style="font-size:3rem;margin-bottom:8px">🔒</div>
+    <h2 class="big-h" id="locked-msg-title" style="color:#dc2626;margin-bottom:0">المنصة مغلقة حالياً</h2>
+  </main>
+
+  <main class="card" id="main-card">
+    <!-- الخطوة 1: صفحة الصفوف التعليمية -->
+    <section id="step-grades">
+      <h2 class="big-h">🏫 اختر الصف الدراسي</h2>
+      <div class="g-list" id="grades-box"></div>
+    </section>
+
+    <!-- الخطوة 2: صفحة الكود -->
+    <section id="step-code" class="code-box-wrap hide">
+      <div class="grade-strip">
+        <span class="grade-pill" id="selected-grade-pill">الرابع الابتدائي</span>
+        <button type="button" id="btn-back-grades" class="btn-mini-out">تغيير الصف</button>
+      </div>
+      <h2 class="big-h">🔑 اكتب الكود</h2>
+      <div id="code-err" class="err hide"></div>
+      <input type="text" id="stu-code" class="inp" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="off">
+      <button type="button" id="btn-login" class="btn-big">دخول 🚀</button>
+    </section>
+
+    <!-- الخطوة 3: اختيار المادة -->
+    <section id="step-subjects" class="hide">
+      <div class="grade-strip">
+        <span class="grade-pill" id="grade-badge">الرابع الابتدائي</span>
+        <button type="button" id="btn-back-code" class="btn-mini-out">تغيير الكود</button>
+      </div>
+      <h2 class="big-h">📚 اختر المادة</h2>
+      <div class="sub-grid" id="subjects-box"></div>
+    </section>
+
+    <!-- الخطوة 4: اختيار النماذج والامتحانات -->
+    <section id="step-models" class="hide">
+      <div class="grade-strip">
+        <span class="grade-pill" id="mod-grade-badge" style="background:#1d4ed8">عربي</span>
+        <button type="button" id="btn-back-to-subs" class="btn-mini-out">رجوع</button>
+      </div>
+
+      <h2 class="big-h">📝 نماذج وامتحانات</h2>
+      <div class="flt-bar" id="mod-filters">
+        <button type="button" class="flt-btn act" data-f="all">الكل</button>
+        <button type="button" class="flt-btn" data-f="train">نماذج تدريبية</button>
+        <button type="button" class="flt-btn" data-f="prac">امتحانات تطبيقية</button>
+        <button type="button" class="flt-btn" data-f="comp">امتحانات شاملة</button>
+        <button type="button" class="flt-btn extra-tab" data-f="extra">⭐ نماذج إضافية</button>
+      </div>
+      <div class="mod-grid" id="models-box"></div>
+    </section>
+
+    <!-- الخطوة 4.5: صفحة بدء الامتحان قبل الدخول لمحتوى الامتحان وتشغيل التايمر -->
+    <section id="step-start" class="hide">
+      <div class="grade-strip">
+        <span class="grade-pill" id="start-mod-badge" style="background:#1d4ed8">عربي • نموذج 1</span>
+        <button type="button" id="btn-back-from-start" class="btn-mini-out">رجوع</button>
+      </div>
+      <div class="start-exam-screen">
+        <div class="start-exam-info">
+          <div class="start-info-box">
+            <span class="start-info-ico">🔢</span>
+            <span class="start-info-lbl">عدد الأسئلة</span>
+            <strong class="start-info-val" id="start-q-count">10 أسئلة</strong>
+          </div>
+          <div class="start-info-box">
+            <span class="start-info-ico">⏱️</span>
+            <span class="start-info-lbl">مدة وقت الامتحان</span>
+            <strong class="start-info-val" id="start-exam-dur">نصف ساعة (30 دقيقة)</strong>
+          </div>
+        </div>
+        <button type="button" id="btn-start-exam-now" class="btn-start-exam">🚀 بدء الامتحان</button>
+      </div>
+    </section>
+
+    <!-- الخطوة 5: صفحة الامتحان -->
+    <section id="step-exam" class="hide exam-protected">
+      <!-- خلفية العلامة المائية -->
+      <div class="exam-bg-wm" id="exam-bg-wm"></div>
+
+      <div class="exam-content-layer">
+        <div class="sec-shield-bar">
+          <div class="green-lamp-wrap">
+            <span class="green-lamp"></span>
+            <span>نظام مراقبة مؤمّن</span>
+          </div>
+        </div>
+
+        <div class="ex-top">
+          <h2 class="sec-h" id="ex-title" style="margin-bottom:0;flex:1"></h2>
+          <div class="tmr" id="tmr-badge" title="الوقت المتبقي للامتحان">
+            <span>⏱️</span>
+            <span id="ex-timer" style="direction:ltr">30:00</span>
+          </div>
+        </div>
+
+        <!-- شريط توضيح نظام الأسئلة (داخل الامتحان فقط) -->
+        <div class="models-meta-strip">
+          <span id="mod-preview-req">📌 جميع الأسئلة إجبارية</span>
+        </div>
+
+        <!-- كماليات الطالب: شريط التقدم + تكبير الخط + صوت النقر -->
+        <div class="student-perks-bar">
+          <div class="prog-wrap">
+            <div class="prog-txt">
+              <span id="ex-prog-label">تم حل 0 من 10</span>
+              <span id="ex-prog-pct">0%</span>
+            </div>
+            <div class="prog-track"><div class="prog-fill" id="ex-prog-fill"></div></div>
+          </div>
+          <div class="perk-btns">
+            <button type="button" id="btn-font-up" class="perk-btn" title="تكبير الخط">A+</button>
+            <button type="button" id="btn-font-down" class="perk-btn" title="تصغير الخط">A-</button>
+            <button type="button" id="btn-click-sfx" class="perk-btn" title="صوت النقر">🔔</button>
+          </div>
+        </div>
+
+        <!-- خريطة أرقام الأسئلة -->
+        <div class="q-pills-bar" id="q-pills-bar"></div>
+
+        <!-- شريط التحذير الثابت عند رصد محاولة خروج -->
+        <div id="exit-strip" class="exit-strip hide">
+          🚨 تحذير: تم رصد محاولة خروجك من الامتحان، إذا تكررت سيتم إغلاق الامتحان فوراً!
+        </div>
+
+        <div id="questions-box"></div>
+
+        <div id="unanswered-strip" class="unanswered-strip hide"></div>
+
+        <div style="display:grid;gap:10px;margin-top:16px">
+          <button type="button" id="btn-submit" class="btn-big">✅ تسليم الامتحان</button>
+          <button type="button" id="btn-back-models" class="btn-o" style="width:100%">رجوع</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- الخطوة 6: النتيجة والتقرير -->
+    <section id="step-result" class="hide">
+      <div id="ok-banner" class="ok-banner">🎉 أحسنت! تم التسليم بنجاح</div>
+      <div id="closed-banner" class="closed-banner hide">⚠️ تم إغلاق الامتحان فوراً بسبب تكرار محاولة الخروج وحفظ إجاباتك.</div>
+
+      <div class="report-header-card">
+        <h2 id="hero-stu-title">📋 تقرير المستوى</h2>
+        <p id="res-meta"></p>
+      </div>
+
+      <div id="student-report-box" class="rep-card"></div>
+
+      <div style="display:grid;gap:10px;margin-top:16px">
+        <button type="button" id="btn-other-model" class="btn-big">📝 نموذج أو امتحان آخر</button>
+        <button type="button" id="btn-other-sub" class="btn-p" style="width:100%">📚 مادة أخرى</button>
+        <button type="button" id="btn-home" class="btn-o" style="width:100%">🏫 الصفوف الدراسية</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+
+<!-- ===== نافذة الرقم السري للمستر ===== -->
+<div id="teacher-pin-modal" class="teacher-modal-wrap hide" role="dialog" aria-modal="true">
+  <div class="pin-card">
+    <div style="font-size:2.2rem;margin-bottom:6px">🔐</div>
+    <h3 style="color:#fcd34d;font-size:1.15rem;font-weight:900">دخول المستر</h3>
+    <p style="font-size:.84rem;color:#cbd5e1;margin-top:4px">أدخل الرقم السري الخاص بالمستر</p>
+    <div id="teacher-pin-err" class="pin-err hide" style="margin-top:10px">⛔ هذا القسم مخصص للمستر فقط وليس للطلاب</div>
+    <input type="password" id="teacher-pin-inp" class="pin-inp" inputmode="numeric" maxlength="8" placeholder="••••" autocomplete="off">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px">
+      <button type="button" id="btn-verify-pin" class="tp-toggle tp-on" style="padding:12px;font-size:.95rem">دخول</button>
+      <button type="button" id="btn-cancel-pin" class="tp-toggle tp-off" style="padding:12px;font-size:.95rem">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== لوحة تحكم المستر (إعدادات الامتحان + بنك الأسئلة) ===== -->
+<div id="teacher-modal" class="teacher-modal-wrap hide" role="dialog" aria-modal="true">
+  <div class="teacher-panel">
+    <div class="tp-header">
+      <h3>👑 لوحة تحكم المستر</h3>
+      <button type="button" id="btn-close-teacher-modal" class="tp-close">إغلاق ✕</button>
+    </div>
+
+    <!-- التبديل بين إعدادات المستر وبنك الأسئلة -->
+    <div class="tp-nav">
+      <button type="button" id="tab-exam-settings" class="tp-nav-btn act">⚙️ إعدادات المستر</button>
+      <button type="button" id="tab-qbank-manager" class="tp-nav-btn">📚 بنك الأسئلة</button>
+    </div>
+
+    <!-- القسم الأول: إعدادات المستر الشاملة والمميزة -->
+    <div id="panel-exam-settings">
+      <!-- بطاقة 1: حالة المنصة للطلاب -->
+      <div class="tp-group-card">
+        <div class="tp-sec-title"><span>🏛️ حالة المنصة للطلاب</span></div>
+        <div class="tp-ctrl-row">
+          <span>🏛️ حالة المنصة للطلاب:</span>
+          <button type="button" id="ctrl-platform-lock" class="tp-toggle tp-on">🔓 مفتوحة</button>
+        </div>
+        <div>
+          <input type="text" id="ctrl-lock-reason" class="tp-inp" placeholder="رسالة الإغلاق عند إيقاف المنصة">
+        </div>
+      </div>
+
+      <!-- بطاقة 2: إعدادات الامتحان والأسئلة -->
+      <div class="tp-group-card">
+        <div class="tp-sec-title"><span>📝 إعدادات الامتحان والأسئلة</span></div>
+
+        <div class="tp-ctrl-row">
+          <span>🚀 صفحة بدء الامتحان قبل التايمر:</span>
+          <button type="button" id="ctrl-start-screen" class="tp-toggle tp-on">✅ مفعلة</button>
+        </div>
+
+        <div class="tp-ctrl-row">
+          <span>⏱️ مدة الامتحان (تظهر للطالب):</span>
+          <select id="ctrl-duration" class="tp-select">
+            <option value="600">10 دقائق</option>
+            <option value="900">ربع ساعة (15 دقيقة)</option>
+            <option value="1200">20 دقيقة</option>
+            <option value="1800">نصف ساعة (30 دقيقة)</option>
+            <option value="2700">45 دقيقة</option>
+            <option value="3600">ساعة كاملة (60 دقيقة)</option>
+          </select>
+        </div>
+
+        <div class="tp-ctrl-row">
+          <span>📌 إلزامية الأسئلة:</span>
+          <button type="button" id="ctrl-all-required" class="tp-toggle tp-on">✅ إجبارية (إلزام الكل)</button>
+        </div>
+
+        <div class="tp-ctrl-row">
+          <span>⏳ تايمر كل سؤال:</span>
+          <select id="ctrl-q-duration" class="tp-select">
+            <option value="0">بدون مؤقت للسؤال (حر)</option>
+            <option value="60">1 دقيقة</option>
+            <option value="120">2 دقيقتان</option>
+            <option value="180">3 دقائق</option>
+          </select>
+        </div>
+
+        <div class="tp-ctrl-row">
+          <span>🔢 عدد الأسئلة:</span>
+          <select id="ctrl-q-count" class="tp-select">
+            <option value="10">10 أسئلة</option>
+            <option value="15">15 سؤالاً</option>
+            <option value="20">20 سؤالاً</option>
+            <option value="30">30 سؤالاً</option>
+          </select>
+        </div>
+
+        <div class="tp-ctrl-row">
+          <span>🔀 ترتيب الأسئلة والاختيارات:</span>
+          <button type="button" id="ctrl-shuffle-qs" class="tp-toggle tp-on">🔀 عشوائي لكل طالب</button>
+        </div>
+      </div>
+
+      <!-- بطاقة: إعدادات النتيجة وتقرير الطالب -->
+      <div class="tp-group-card">
+        <div class="tp-sec-title"><span>📊 إعدادات النتيجة وتقرير الطالب</span></div>
+
+        <div class="tp-ctrl-row">
+          <span>🎯 عرض الدرجات للطالب:</span>
+          <button type="button" id="ctrl-show-grades" class="tp-toggle tp-off">🙈 مخفية</button>
+        </div>
+
+        <div class="tp-ctrl-row">
+          <span>✅ عرض الأسئلة الصحيحة والخطأ:</span>
+          <button type="button" id="ctrl-show-answers" class="tp-toggle tp-off">🙈 مخفية</button>
+        </div>
+      </div>
+
+      <!-- بطاقة 3: المراقبة والأمان -->
+      <div class="tp-group-card">
+        <div class="tp-sec-title"><span>🛡️ المراقبة ومنع الغش</span></div>
+
+        <div class="tp-ctrl-row">
+          <span>🚨 إنذار الخروج من الامتحان:</span>
+          <select id="ctrl-exit-alarm" class="tp-select">
+            <option value="2">تحذير ثم إغلاق فوري</option>
+            <option value="1">إغلاق فوري من أول مرة</option>
+            <option value="3">تحذيران ثم إغلاق</option>
+            <option value="99">متوقف (بدون إنذار)</option>
+          </select>
+        </div>
+
+        <div class="tp-ctrl-row">
+          <span>🔊 صوت الإنذار (صفارة):</span>
+          <div style="display:flex;align-items:center;gap:6px">
+            <button type="button" id="ctrl-siren-sound" class="tp-toggle tp-on">🚨 صفارة مفعلة</button>
+            <button type="button" id="btn-test-siren" class="tp-test-btn" title="تجربة صوت الصفارة">تجربة 🔊</button>
+          </div>
+        </div>
+
+        <div class="tp-ctrl-row">
+          <span>🛡️ منع تصوير الشاشة والنسخ:</span>
+          <button type="button" id="ctrl-anti-copy" class="tp-toggle tp-on">مفعل</button>
+        </div>
+      </div>
+
+      <!-- بطاقة 4: أكواد الطلاب وإحصائيات سريعة -->
+      <div class="tp-group-card">
+        <div class="tp-sec-title"><span>🎫 أكواد الطلاب وإحصائيات سريعة</span></div>
+        <div class="tp-ctrl-row">
+          <span>🔢 الأكواد المفعّلة (800 كود):<br><small style="color:#fcd34d;font-weight:800">من 100001 إلى 100800</small></span>
+          <button type="button" id="btn-copy-all-codes" class="tp-test-btn">📋 نسخ الـ 800 كود</button>
+        </div>
+        <div class="tp-stats-grid">
+          <div class="tp-stat-box">
+            <div class="tp-stat-num" id="stat-solved-cnt">0</div>
+            <div class="tp-stat-lbl">نموذج محلول</div>
+          </div>
+          <div class="tp-stat-box">
+            <div class="tp-stat-num" id="stat-custom-cnt">0</div>
+            <div class="tp-stat-lbl">سؤال مضاف من المستر</div>
+          </div>
+        </div>
+
+        <div class="tp-ctrl-row">
+          <span>🔄 بدء دورة امتحانات جديدة:</span>
+          <button type="button" id="btn-reset-solved" class="tp-toggle tp-warn">تصفير سجل الحلول</button>
+        </div>
+
+        <div class="tp-ctrl-row" style="flex-direction:column;align-items:stretch;gap:6px">
+          <span>🔑 تغيير الرقم السري للمستر:</span>
+          <div style="display:flex;gap:6px">
+            <input type="text" id="ctrl-new-pin" class="tp-inp" style="margin:0;text-align:center;letter-spacing:2px" inputmode="numeric" maxlength="8" placeholder="الرقم السري الجديد">
+            <button type="button" id="btn-save-new-pin" class="tp-toggle tp-on">حفظ الرقم</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="tp-toast" class="tp-save-toast hide">✅ تم حفظ التعديل بنجاح</div>
+    </div>
+
+    <!-- القسم الثاني: بنك الأسئلة لكل الصفوف والمواد -->
+    <div id="panel-qbank-manager" class="tp-group-card hide">
+      <div class="tp-sec-title">
+        <span>📚 بنك الأسئلة (من رابعة ابتدائي إلى ثالثة ثانوي)</span>
+      </div>
+
+      <div style="margin-bottom:8px">
+        <select id="qb-grade-select" class="tp-select" style="width:100%;font-size:.9rem;padding:9px 10px"></select>
+      </div>
+      <div class="qb-grade-bar" id="qb-grade-chips"></div>
+
+      <div id="qb-subjects-list-view">
+        <div class="qb-sub-list" id="qb-sub-list-box"></div>
+      </div>
+
+      <div id="qb-subject-detail-view" class="hide">
+        <div class="qb-detail-head">
+          <div>
+            <div id="qb-detail-title" style="font-weight:900;font-size:.95rem;color:#fef08a"></div>
+            <div id="qb-detail-sub" style="font-size:.75rem;color:#cbd5e1"></div>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button type="button" id="btn-qb-toggle-add" class="qb-btn-add">➕ إضافة سؤال</button>
+            <button type="button" id="btn-qb-back-list" class="tp-close" style="background:#475569">رجوع</button>
+          </div>
+        </div>
+
+        <div id="qb-add-form" class="qb-form-box hide">
+          <div style="font-size:.84rem;font-weight:900;color:#4ade80;margin-bottom:6px">➕ إضافة سؤال جديد لبنك الأسئلة</div>
+          <input type="text" id="qb-new-q" class="tp-inp" placeholder="اكتب نص السؤال هنا...">
+          <div class="qb-form-grid">
+            <input type="text" id="qb-opt-0" class="tp-inp" style="margin:2px 0" placeholder="الاختيار الأول (أ)">
+            <input type="text" id="qb-opt-1" class="tp-inp" style="margin:2px 0" placeholder="الاختيار الثاني (ب)">
+            <input type="text" id="qb-opt-2" class="tp-inp" style="margin:2px 0" placeholder="الاختيار الثالث (ج)">
+            <input type="text" id="qb-opt-3" class="tp-inp" style="margin:2px 0" placeholder="الاختيار الرابع (د)">
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px">
+            <select id="qb-correct-idx" class="tp-select">
+              <option value="0">الصحيح: الاختيار الأول (أ)</option>
+              <option value="1">الصحيح: الاختيار الثاني (ب)</option>
+              <option value="2">الصحيح: الاختيار الثالث (ج)</option>
+              <option value="3">الصحيح: الاختيار الرابع (د)</option>
+            </select>
+            <select id="qb-scope-sel" class="tp-select">
+              <option value="grade">لهذا الصف فقط</option>
+              <option value="stage">لكل صفوف المرحلة</option>
+            </select>
+          </div>
+          <input type="text" id="qb-new-exp" class="tp-inp" placeholder="توضيح الإجابة (اختياري)">
+          <button type="button" id="btn-qb-save-q" class="tp-toggle tp-on" style="width:100%;padding:10px;font-size:.88rem;margin-top:4px">💾 حفظ السؤال في البنك</button>
+        </div>
+
+        <div class="qb-q-list" id="qb-questions-list-box"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ستارة التعتيم الفورية -->
+<div id="privacy-shield" class="blackout-shield hide">
+  <div style="font-size:3rem">🛡️</div>
+  <h2>تم حجب الشاشة</h2>
+</div>
+
+<!-- نافذة التحذير والسارينة -->
+<div id="exit-modal" class="modal-bg hide" role="alertdialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="siren-dome">🚨</div>
+    <div class="modal-title" id="modal-title-txt">تحذير!</div>
+    <div class="modal-txt" id="modal-body-txt">تم رصد محاولة خروجك من الامتحان، إذا تكررت سيتم إغلاق الامتحان فوراً</div>
+    <div class="modal-sub-count" id="modal-attempt-badge">المحاولة المسجلة: 1</div>
+    <button type="button" id="btn-close-modal" class="modal-btn">العودة للامتحان فوراً</button>
+  </div>
+</div>
+
+<script>
+const ALLOWED_DURATIONS = [600, 900, 1200, 1800, 2700, 3600];
+const ALLOWED_QDURATIONS = [0, 60, 120, 180];
+const ALLOWED_QCOUNTS = [10, 15, 20, 30];
+
+const DEFAULT_CFG = {
+  pin: "2026",
+  startScreenEnabled: true,
+  durationSec: 1800,
+  allRequired: true,
+  qDurationSec: 60,
+  qCount: 10,
+  shuffleQs: true,
+  passPct: 60,
+  platformLocked: false,
+  lockReason: "المنصة مغلقة حالياً",
+  strictnessLimit: 2,
+  sirenSound: true,
+  antiCopy: true,
+  showGrades: false,
+  showCorrectWrong: false
+};
+
+let teacherCfg = JSON.parse(JSON.stringify(DEFAULT_CFG));
+let customBank = [];
+let disabledBankKeys = {};
+let studentPrefs = { darkMode: false, qScale: 1, clickSfx: true };
+
+try{
+  const savedCfg = localStorage.getItem("home_exams_teacher_cfg_v2");
+  if(savedCfg) teacherCfg = Object.assign(teacherCfg, JSON.parse(savedCfg)||{});
+  if(typeof teacherCfg.startScreenEnabled !== "boolean") teacherCfg.startScreenEnabled = true;
+  if(!ALLOWED_DURATIONS.includes(Number(teacherCfg.durationSec))) teacherCfg.durationSec = 1800;
+  if(!ALLOWED_QDURATIONS.includes(Number(teacherCfg.qDurationSec))) teacherCfg.qDurationSec = 60;
+  if(!ALLOWED_QCOUNTS.includes(Number(teacherCfg.qCount))) teacherCfg.qCount = 10;
+  if(typeof teacherCfg.showGrades !== "boolean") teacherCfg.showGrades = false;
+  if(typeof teacherCfg.showCorrectWrong !== "boolean") teacherCfg.showCorrectWrong = false;
+
+  const savedCustom = localStorage.getItem("elec_exams_custom_bank_v1");
+  if(savedCustom) customBank = JSON.parse(savedCustom)||[];
+  const savedDis = localStorage.getItem("elec_exams_disabled_bank_v1");
+  if(savedDis) disabledBankKeys = JSON.parse(savedDis)||{};
+  const savedStuPrefs = localStorage.getItem("elec_exams_student_prefs_v1");
+  if(savedStuPrefs) studentPrefs = Object.assign(studentPrefs, JSON.parse(savedStuPrefs)||{});
+}catch(e){}
+
+function formatDurationArabic(sec){
+  const s = Number(sec);
+  if(s === 600) return "10 دقائق";
+  if(s === 900) return "ربع ساعة (15 دقيقة)";
+  if(s === 1200) return "20 دقيقة";
+  if(s === 1800) return "نصف ساعة (30 دقيقة)";
+  if(s === 2700) return "45 دقيقة";
+  if(s === 3600) return "ساعة كاملة (60 دقيقة)";
+  return `${Math.round(s/60)} دقيقة`;
+}
+
+function formatQCountArabic(cnt){
+  const n = Number(cnt || 10);
+  if(n >= 3 && n <= 10) return `${n} أسئلة`;
+  return `${n} سؤالاً`;
+}
+
+function saveStudentPrefs(){
+  try{localStorage.setItem("elec_exams_student_prefs_v1", JSON.stringify(studentPrefs));}catch(e){}
+  applyStudentPrefsToUI();
+}
+
+function applyStudentPrefsToUI(){
+  document.body.classList.toggle("dark-mode", !!studentPrefs.darkMode);
+  const themeBtn = document.getElementById("btn-theme-toggle");
+  const themeIco = document.getElementById("theme-toggle-ico");
+  const themeTxt = document.getElementById("theme-toggle-txt");
+  if(themeBtn){
+    if(themeIco) themeIco.textContent = studentPrefs.darkMode ? "☀️" : "🌙";
+    if(themeTxt) themeTxt.textContent = studentPrefs.darkMode ? "الوضع النهاري" : "الوضع الليلي";
+    themeBtn.title = studentPrefs.darkMode ? "التبديل للوضع النهاري" : "التبديل للوضع الليلي";
+  }
+  document.documentElement.style.setProperty("--q-scale", String(studentPrefs.qScale || 1));
+  const sfxBtn = document.getElementById("btn-click-sfx");
+  if(sfxBtn) sfxBtn.textContent = studentPrefs.clickSfx ? "🔔" : "🔕";
+}
+
+let toastTimer = null;
+function showSettingsToast(msg){
+  const el = document.getElementById("tp-toast");
+  if(!el) return;
+  el.textContent = msg || "✅ تم حفظ التعديل بنجاح";
+  el.classList.remove("hide");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> el.classList.add("hide"), 1900);
+}
+
+function saveTeacherCfg(toastMsg){
+  try{localStorage.setItem("home_exams_teacher_cfg_v2", JSON.stringify(teacherCfg));}catch(e){}
+  applyTeacherCfgToUI();
+  if(toastMsg) showSettingsToast(toastMsg);
+}
+function saveCustomBank(){
+  try{localStorage.setItem("elec_exams_custom_bank_v1", JSON.stringify(customBank));}catch(e){}
+}
+function saveDisabledBank(){
+  try{localStorage.setItem("elec_exams_disabled_bank_v1", JSON.stringify(disabledBankKeys));}catch(e){}
+}
+
+const MIN_STU_CODE = 100001;
+const MAX_STU_CODE = 100800;
+
+function isValidStudentCode(raw){
+  const clean = normDigits(raw);
+  if(!/^\d{6}$/.test(clean)) return false;
+  const num = Number(clean);
+  return num >= MIN_STU_CODE && num <= MAX_STU_CODE;
+}
+
+const BASE_GRADES=[
+  {id:1,stage:"prim",ico:"🎒",short:"4 ابتدائي",name:"الرابع الابتدائي",color:"#2563eb",subs:["عربي","إنجليزي","رياضيات","علوم","دراسات"]},
+  {id:2,stage:"prim",ico:"🎒",short:"5 ابتدائي",name:"الخامس الابتدائي",color:"#0d9488",subs:["عربي","إنجليزي","رياضيات","علوم","دراسات"]},
+  {id:3,stage:"prim",ico:"🎒",short:"6 ابتدائي",name:"السادس الابتدائي",color:"#16a34a",subs:["عربي","إنجليزي","رياضيات","علوم","دراسات"]},
+  {id:4,stage:"prep",ico:"📘",short:"1 إعدادي",name:"الأول الإعدادي",color:"#d97706",subs:["عربي","إنجليزي","رياضيات","علوم","دراسات"]},
+  {id:5,stage:"prep",ico:"📘",short:"2 إعدادي",name:"الثاني الإعدادي",color:"#e11d48",subs:["عربي","إنجليزي","رياضيات","علوم","دراسات"]},
+  {id:6,stage:"prep",ico:"📘",short:"3 إعدادي",name:"الثالث الإعدادي",color:"#7c3aed",subs:["عربي","إنجليزي","رياضيات","علوم","دراسات"]},
+  {id:7,stage:"sec",ico:"🎓",short:"1 ثانوي",name:"الأول الثانوي",color:"#0891b2",subs:["عربي","إنجليزي","رياضيات","فيزياء","كيمياء","أحياء","تاريخ"]},
+  {id:8,stage:"sec",ico:"🎓",short:"2 ثانوي",name:"الثاني الثانوي",color:"#db2777",subs:["عربي","إنجليزي","رياضيات","فيزياء","كيمياء","أحياء","جغرافيا"]},
+  {id:9,stage:"sec",ico:"🎓",short:"3 ثانوي",name:"الثالث الثانوي",color:"#3730a3",subs:["عربي","إنجليزي","رياضيات","فيزياء","كيمياء","أحياء","تاريخ"]}
+];
+
+function renderGradesButtons(){
+  const gBox=document.getElementById("grades-box");
+  gBox.innerHTML="";
+  BASE_GRADES.forEach(g=>{
+    const btn=document.createElement("button");
+    btn.type="button";
+    btn.className="g-btn";
+    btn.style.background=g.color;
+    btn.innerHTML=`
+      <span class="g-btn-title"><span class="g-btn-ico">${g.ico}</span><span>${g.name}</span></span>
+      <span class="g-btn-arrow">◀</span>
+    `;
+    btn.onclick=()=>{
+      unlockAudio();
+      playSoftTap();
+      selGrade=g;
+      const pill=document.getElementById("selected-grade-pill");
+      pill.textContent=`${g.ico} ${g.name}`;
+      pill.style.background=g.color;
+      const inp=document.getElementById("stu-code");
+      inp.value="";
+      inp.placeholder="••••••";
+      document.getElementById("code-err").classList.add("hide");
+      goStep("step-code");
+      setTimeout(()=>inp.focus(),150);
+    };
+    gBox.appendChild(btn);
+  });
+}
+
+function updateStartScreenMeta(){
+  const effectiveCount = (selGrade && selSub)
+    ? getModelQuestions(selGrade, selSub, selModel || 1).length
+    : Number(teacherCfg.qCount || 10);
+  const qCntEl = document.getElementById("start-q-count");
+  if(qCntEl) qCntEl.textContent = formatQCountArabic(effectiveCount);
+  const durEl = document.getElementById("start-exam-dur");
+  if(durEl) durEl.textContent = formatDurationArabic(teacherCfg.durationSec);
+}
+
+function applyTeacherCfgToUI(){
+  const lockedScreen = document.getElementById("platform-locked-screen");
+  const mainCard = document.getElementById("main-card");
+  document.getElementById("locked-msg-title").textContent = (teacherCfg.lockReason && teacherCfg.lockReason.trim()) ? teacherCfg.lockReason.trim() : "المنصة مغلقة حالياً";
+
+  // تحديث شريط نظام الأسئلة داخل شاشة الامتحان وصفحة بدء الامتحان
+  const modReqEl = document.getElementById("mod-preview-req");
+  if(modReqEl) modReqEl.textContent = teacherCfg.allRequired ? "📌 جميع الأسئلة إجبارية" : "📋 الأسئلة اختيارية";
+  updateStartScreenMeta();
+
+  if(teacherCfg.platformLocked){
+    lockedScreen.classList.remove("hide");
+    mainCard.classList.add("hide");
+  }else{
+    lockedScreen.classList.add("hide");
+    mainCard.classList.remove("hide");
+  }
+  renderGradesButtons();
+}
+
+const SUB_META={
+  "عربي":{ico:"📖",bg:"linear-gradient(135deg,#2563eb,#1d4ed8)"},
+  "إنجليزي":{ico:"🔤",bg:"linear-gradient(135deg,#7c3aed,#6d28d9)"},
+  "رياضيات":{ico:"🔢",bg:"linear-gradient(135deg,#16a34a,#15803d)"},
+  "علوم":{ico:"🔬",bg:"linear-gradient(135deg,#0891b2,#0e7490)"},
+  "دراسات":{ico:"🌍",bg:"linear-gradient(135deg,#d97706,#b45309)"},
+  "فيزياء":{ico:"⚡",bg:"linear-gradient(135deg,#2563eb,#1e40af)"},
+  "كيمياء":{ico:"🧪",bg:"linear-gradient(135deg,#0d9488,#0f766e)"},
+  "أحياء":{ico:"🧬",bg:"linear-gradient(135deg,#16a34a,#166534)"},
+  "تاريخ":{ico:"🏛️",bg:"linear-gradient(135deg,#b45309,#92400e)"},
+  "جغرافيا":{ico:"🗺️",bg:"linear-gradient(135deg,#db2777,#be185d)"}
+};
+
+const BANK={
+  "عربي":[
+    {s:"all",q:"ما جمع كلمة (كتاب)؟",o:["كتب","كتابات","كتّاب","كتبة"],c:0,e:"جمع (كتاب) هو (كُتُب)."},
+    {s:"all",q:"ما ضد كلمة (كبير)؟",o:["طويل","صغير","واسع","قريب"],c:1,e:"مضاد (كبير) هو (صغير)."},
+    {s:"all",q:"ما نوع الكلمة التالية: (يجتهدُ)؟",o:["اسم","فعل مضارع","حرف جر","فعل أمر"],c:1,e:"(يجتهدُ) فعل مضارع."},
+    {s:"all",q:"أي الجمل التالية جملة اسمية؟",o:["كتب الطالب الدرس","العلمُ نورٌ","اذهب إلى المدرسة","يشرح المعلم الدرس"],c:1,e:"(العلمُ نورٌ) تبدأ باسم فهي جملة اسمية."},
+    {s:"all",q:"ما مفرد كلمة (أقلام)؟",o:["قلم","قلمان","مقلمة","أقاليم"],c:0,e:"مفرد (أقلام) هو (قلم)."},
+    {s:"all",q:"الهمزة في كلمة (أحمد) همزة:",o:["وصل","قطع","متطرفة","متوسطة"],c:1,e:"همزة قطع."},
+    {s:"all",q:"مرادف كلمة (المثابرة):",o:["الكسل","المواظبة والاجتهاد","التردد","النسيان"],c:1,e:"المواظبة والاجتهاد."},
+    {s:"all",q:"أي الكلمات التالية مثنى؟",o:["عثمان","رمضان","طالبان","جيران"],c:2,e:"(طالبان) تدل على اثنين."},
+    {s:"all",q:"كلمة (السماء) تبدأ بلام:",o:["قمرية","شمسية","أصلية","حرف جر"],c:1,e:"السين من الحروف الشمسية."},
+    {s:"all",q:"مرادف كلمة (يُشيد):",o:["يهدم","يبني","يترك","يغلق"],c:1,e:"يُشيد بمعنى يبني."},
+    {s:"all",q:"جمع كلمة (صديق):",o:["صديقات","أصدقاء","صادقون","صداقات"],c:1,e:"جمع صديق أصدقاء."},
+    {s:"all",q:"مضاد كلمة (الأمل):",o:["الرجاء","اليأس","العمل","الفرح"],c:1,e:"مضاد الأمل اليأس."},
+    {s:"all",q:"(هؤلاء طلاب مجتهدون) كلمة (هؤلاء):",o:["اسم موصول","اسم إشارة","ضمير غائب","حرف عطف"],c:1,e:"هؤلاء اسم إشارة للجمع."},
+    {s:"all",q:"(الذي) من:",o:["أسماء الإشارة","الأسماء الموصولة","الضمائر","حروف الجر"],c:1,e:"الذي اسم موصول للمفرد المذكر."},
+    {s:"all",q:"علامة الترقيم المناسبة بعد السؤال:",o:["النقطة (.)","علامة الاستفهام (؟)","الفاصلة (،)","النقطتان (:)"],c:1,e:"نضع علامة الاستفهام في نهاية السؤال."},
+    {s:"all",q:"الفعل (اقرأ) فعل:",o:["ماضٍ","مضارع","أمر","ناقص"],c:2,e:"اقرأ فعل أمر."},
+    {s:"all",q:"كلمة (القمر) اللام فيها:",o:["شمسية","قمرية","زائدة","جر"],c:1,e:"القاف من الحروف القمرية (ابغ حجك وخف عقيمه)."},
+    {s:"all",q:"مفرد كلمة (علماء):",o:["عالم","معلوم","علم","معلم"],c:0,e:"مفرد علماء عالم."},
+    {s:"all",q:"(نحن نحب الوطن) كلمة (نحن) ضمير:",o:["غائب","مخاطب","متكلم","متصل"],c:2,e:"نحن ضمير متكلم للجمع."},
+    {s:"all",q:"مضاد كلمة (الصدق):",o:["الأمانة","الكذب","الوفاء","الإخلاص"],c:1,e:"مضاد الصدق الكذب."},
+    {s:"prim",q:"إعراب كلمة (التلميذُ) في جملة: (نجح التلميذُ):",o:["مبتدأ مرفوع","فاعل مرفوع","مفعول به منصوب","خبر مرفوع"],c:1,e:"التلميذُ هو من قام بالفعل فهو فاعل مرفوع."},
+    {s:"prim",q:"حرف الجر في جملة: (وضعتُ القلمَ في الحقيبة):",o:["وضعتُ","القلمَ","في","الحقيبة"],c:2,e:"(في) حرف جر."},
+    {s:"prim",q:"نوع الجمع في كلمة (المعلمون):",o:["جمع تكسير","جمع مؤنث سالم","جمع مذكر سالم","مثنى"],c:2,e:"ينتهي بواو ونون فهو جمع مذكر سالم."},
+    {s:"prim",q:"علامة رفع المبتدأ والخبر المفردين هي:",o:["الفتحة","الضمة","الكسرة","السكون"],c:1,e:"المفرد يُرفع بالضمة."},
+    {s:"prim",q:"إعراب (الدرسَ) في: (كتب الطالبُ الدرسَ):",o:["فاعل مرفوع","مفعول به منصوب","مبتدأ مرفوع","اسم مجرور"],c:1,e:"الدرسَ وقع عليه الفعل فهو مفعول به منصوب."},
+    {s:"prim",q:"جمع المؤنث السالم يُرفع وعلامة رفعه:",o:["الألف","الضمة","الواو","الكسرة"],c:1,e:"يُرفع جمع المؤنث السالم بالضمة."},
+    {s:"prim",q:"(المهندسان بارعان) علامة رفع المبتدأ هنا:",o:["الضمة","الألف","الواو","الفتحة"],c:1,e:"مثنى يُرفع بالألف."},
+    {s:"prim",q:"ظرف الزمان في: (نذهب إلى المدرسة صباحًا):",o:["نذهب","المدرسة","صباحًا","إلى"],c:2,e:"صباحًا ظرف زمان منصوب."},
+    {s:"prim",q:"ظرف المكان في: (العصفور فوق الشجرة):",o:["العصفور","فوق","الشجرة","في"],c:1,e:"فوق ظرف مكان."},
+    {s:"prim",q:"(أنتِ تلميذة مهذبة) (أنتِ) ضمير:",o:["متكلم","مخاطب","غائب","إشارة"],c:1,e:"أنتِ ضمير مخاطب للمفردة المؤنثة."},
+    {s:"prim",q:"نوع الجمع في (المكتبات):",o:["جمع مذكر سالم","جمع مؤنث سالم","جمع تكسير","مثنى"],c:1,e:"ينتهي بألف وتاء فهو جمع مؤنث سالم."},
+    {s:"prim",q:"الاسم المجرور في: (سلمتُ على المعلمِ):",o:["سلمتُ","على","المعلمِ","التاء"],c:2,e:"المعلمِ اسم مجرور بعلى وعلامة جره الكسرة."},
+    {s:"prep",q:"إعراب (مجتهدًا) في: (أصبح الطالبُ مجتهدًا):",o:["اسم أصبح مرفوع","خبر أصبح منصوب","حال منصوب","نعت منصوب"],c:1,e:"خبر أصبح منصوب."},
+    {s:"prep",q:"في جملة (إنَّ العلمَ نافعٌ)، كلمة (العلمَ) تُعرب:",o:["مبتدأ مرفوع","اسم إنَّ منصوب","خبر إنَّ مرفوع","فاعل مرفوع"],c:1,e:"اسم إنَّ منصوب."},
+    {s:"prep",q:"الفعل (كتبَ) فعل:",o:["مثال","أجوف","صحيح سالم","ناقص"],c:2,e:"حروفه خالية من العلة والهمز والتضعيف."},
+    {s:"prep",q:"إعراب (مسرورًا) في: (عاد الجنديُّ مسرورًا):",o:["مفعول به","حال منصوبة","نعت مرفوع","مضاف إليه"],c:1,e:"تجيب عن سؤال (كيف؟) فهي حال منصوبة."},
+    {s:"prep",q:"(كم كتابًا قرأت؟) نوع (كم) هنا:",o:["خبرية","استفهامية","شرطية","موصولة"],c:1,e:"تمييزها مفرد منصوب فهي كم استفهامية."},
+    {s:"prep",q:"الفعل (قال) فعل معتل:",o:["مثال","أجوف","ناقص","لفيف"],c:1,e:"وسطه حرف علة فهو أجوف."},
+    {s:"prep",q:"الفعل (وعد) فعل معتل:",o:["مثال","أجوف","ناقص","سالم"],c:0,e:"أوله حرف علة فهو مثال."},
+    {s:"prep",q:"إعراب (المجتهدُ) في: (الطالبُ المجتهدُ محبوبٌ):",o:["خبر مرفوع","نعت مرفوع","حال منصوب","مضاف إليه"],c:1,e:"نعت مرفوع يتبع المنعوت."},
+    {s:"prep",q:"(لا) في (لا تهمل دروسك) أداة:",o:["نفي","نهي جازمة","عطف","استفهام"],c:1,e:"لا الناهية تجزم الفعل المضارع."},
+    {s:"prep",q:"المفعول المطلق في: (انطلق الصاروخ انطلاقًا):",o:["الصاروخ","انطلق","انطلاقًا","سريعًا"],c:2,e:"انطلاقًا مفعول مطلق منصوب."},
+    {s:"prep",q:"علامة جزم الفعل المضارع صحيح الآخر:",o:["الضمة","الفتحة","السكون","حذف النون"],c:2,e:"يُجزم بالسكون."},
+    {s:"prep",q:"الأسماء الخمسة تُرفع وعلامة رفعها:",o:["الألف","الواو","الياء","الضمة"],c:1,e:"تُرفع بالواو وتُنصب بالألف وتُجر بالياء."},
+    {s:"sec",q:"نوع التشبيه في: (الجنديُّ كالأسد في الشجاعة):",o:["بليغ","مفصل","مجمل","ضمني"],c:1,e:"ذُكرت أركان التشبيه الأربعة فهو تشبيه مفصل."},
+    {s:"sec",q:"(رأيتُ أسدًا يطلق النار) اللون البياني في (أسدًا):",o:["تشبيه بليغ","استعارة تصريحية","استعارة مكنية","مجاز مرسل"],c:1,e:"استعارة تصريحية."},
+    {s:"sec",q:"المحسن البديعي بين (الليل) و(النهار):",o:["جناس تام","طباق إيجاب","سجع","تورية"],c:1,e:"طباق إيجاب."},
+    {s:"sec",q:"إعراب (يُهملَ) في: (لن يُهملَ الطالبُ واجبَه):",o:["مرفوع بالضمة","منصوب بالفتحة","مجزوم بالسكون","مبني على الفتح"],c:1,e:"منصوب بعد (لن)."},
+    {s:"sec",q:"كلمة (الاستقامة) مصدر لفعل:",o:["رباعي","خماسي","سداسي","ثلاثي"],c:2,e:"مصدر الفعل السداسي (استقام)."},
+    {s:"sec",q:"نوع التشبيه في: (العلمُ نورٌ):",o:["مفصل","مجمل","بليغ","تمثيلي"],c:2,e:"تشبيه بليغ (المشبه والمشبه به فقط)."},
+    {s:"sec",q:"(ابتسم الحظ لنا) اللون البياني:",o:["تشبيه بليغ","استعارة مكنية","استعارة تصريحية","جناس"],c:1,e:"استعارة مكنية حيث شبه الحظ بإنسان يبتسم."},
+    {s:"sec",q:"اسم الفاعل من الفعل (كتب):",o:["مكتوب","كاتب","كتابة","مكتب"],c:1,e:"كاتب على وزن فاعل."},
+    {s:"sec",q:"اسم المفعول من الفعل (فُهِم):",o:["فاهم","مفهوم","فهيم","تفاهم"],c:1,e:"مفهوم على وزن مفعول."},
+    {s:"sec",q:"(ما أجملَ السماءَ!) أسلوب:",o:["مدح","تعجب","تفضيل","شرط"],c:1,e:"أسلوب تعجب على صيغة ما أفعله."},
+    {s:"sec",q:"كلمة (انطلاق) مصدر لفعل:",o:["رباعي","خماسي","سداسي","ثلاثي"],c:1,e:"مصدر الفعل الخماسي (انطلق)."},
+    {s:"sec",q:"المحسن البديعي في اتفاق فواصل النثر:",o:["التصريع","السجع","الطباق","الالتفات"],c:1,e:"السجع يختص بالنثر."}
+  ],
+  "إنجليزي":[
+    {s:"all",q:"Choose the plural of (Book):",o:["Books","Bookes","Book","Booking"],c:0,e:"الجمع الصحيح هو Books."},
+    {s:"all",q:"She _____ to school every day.",o:["go","goes","going","gone"],c:1,e:"مع She في المضارع البسيط نستخدم goes."},
+    {s:"all",q:"The opposite of (Big) is _____.",o:["Tall","Small","Fast","Happy"],c:1,e:"عكس Big هو Small."},
+    {s:"all",q:"_____ are you from? - I am from Egypt.",o:["What","Where","When","Who"],c:1,e:"نستخدم Where للسؤال عن المكان."},
+    {s:"all",q:"Yesterday, I _____ my homework.",o:["do","does","did","doing"],c:2,e:"في الماضي نستخدم did."},
+    {s:"all",q:"They are playing football _____.",o:["yesterday","now","last week","ago"],c:1,e:"المضارع المستمر يدل على الآن now."},
+    {s:"all",q:"The opposite of (Hot) is _____.",o:["Warm","Cold","Fast","New"],c:1,e:"عكس Hot هو Cold."},
+    {s:"all",q:"He _____ a clever student.",o:["am","is","are","were"],c:1,e:"المفرد المذكر He يأخذ is."},
+    {s:"all",q:"We _____ to the zoo last Friday.",o:["go","goes","went","going"],c:2,e:"last Friday تدل على الماضي البسيط went."},
+    {s:"all",q:"_____ is your favorite color?",o:["Who","What","Where","When"],c:1,e:"للسؤال عن الأشياء نستخدم What."},
+    {s:"all",q:"I have _____ apple in my bag.",o:["a","an","the","two"],c:1,e:"apple تبدأ بحرف متحرك فتأخذ an."},
+    {s:"all",q:"They _____ happy yesterday.",o:["was","were","are","is"],c:1,e:"الجمع في الماضي يأخذ were."},
+    {s:"all",q:"Look! The bird is _____ in the sky.",o:["fly","flies","flying","flew"],c:2,e:"بعد Look نستخدم مضارع مستمر flying."},
+    {s:"all",q:"The plural of (Child) is _____.",o:["Childs","Children","Childes","Childrens"],c:1,e:"جمع شاذ Children."},
+    {s:"all",q:"My father _____ in a bank.",o:["work","works","working","worked to"],c:1,e:"المفرد الغائب يأخذ s في المضارع البسيط."},
+    {s:"all",q:"Can you _____ English?",o:["speaks","speaking","speak","spoke"],c:2,e:"بعد can يأتي الفعل في المصدر speak."},
+    {s:"all",q:"The opposite of (Fast) is _____.",o:["Quick","Slow","High","Short"],c:1,e:"عكس Fast هو Slow."},
+    {s:"all",q:"_____ old are you? - I am twelve.",o:["What","How","Who","Where"],c:1,e:"How old للسؤال عن العمر."},
+    {s:"all",q:"She didn't _____ TV last night.",o:["watched","watch","watches","watching"],c:1,e:"بعد didn't يأتي المصدر watch."},
+    {s:"all",q:"Cairo is the _____ of Egypt.",o:["village","capital","river","sea"],c:1,e:"القاهرة عاصمة مصر capital."},
+    {s:"prim",q:"There _____ three apples on the table.",o:["is","are","am","was"],c:1,e:"الجمع يأخذ are."},
+    {s:"prim",q:"A _____ works in a hospital.",o:["teacher","doctor","farmer","baker"],c:1,e:"الطبيب doctor يعمل في المستشفى."},
+    {s:"prim",q:"We can see with our _____.",o:["ears","eyes","nose","hands"],c:1,e:"نرى بأعيننا eyes."},
+    {s:"prim",q:"Ahmed is _____ than Ali.",o:["tall","taller","tallest","the tallest"],c:1,e:"في المقارنة نستخدم taller than."},
+    {s:"prim",q:"A _____ grows crops on the farm.",o:["doctor","farmer","pilot","nurse"],c:1,e:"الفلاح farmer يزرع المحاصيل."},
+    {s:"prim",q:"There are seven days in a _____.",o:["month","week","year","hour"],c:1,e:"الأسبوع week به 7 أيام."},
+    {s:"prim",q:"We hear with our _____.",o:["eyes","ears","mouth","feet"],c:1,e:"نسمع بآذاننا ears."},
+    {s:"prim",q:"A fish lives in the _____.",o:["sky","water","desert","tree"],c:1,e:"السمكة تعيش في الماء water."},
+    {s:"prim",q:"The lion is a _____ animal.",o:["pet","wild","farm","small"],c:1,e:"الأسد حيوان بري مفترس wild."},
+    {s:"prim",q:"I drink _____ in the morning.",o:["bread","milk","rice","meat"],c:1,e:"نشرب اللبن milk."},
+    {s:"prim",q:"January is the _____ month of the year.",o:["second","first","last","third"],c:1,e:"يناير هو الشهر الأول first."},
+    {s:"prim",q:"The sun rises in the _____.",o:["west","east","north","south"],c:1,e:"تشرق الشمس من الشرق east."},
+    {s:"prep",q:"While I _____ TV, the phone rang.",o:["watch","watched","was watching","am watching"],c:2,e:"ماضي مستمر was watching."},
+    {s:"prep",q:"If you study hard, you _____ high marks.",o:["get","will get","got","getting"],c:1,e:"حالة If الأولى تأخذ will + المصدر."},
+    {s:"prep",q:"The Pyramids _____ by the ancient Egyptians.",o:["built","were built","are building","build"],c:1,e:"مبني للمجهول في الماضي were built."},
+    {s:"prep",q:"She has lived in Cairo _____ 2018.",o:["for","since","ago","yet"],c:1,e:"نستخدم since قبل السنة."},
+    {s:"prep",q:"You _____ smoke in hospitals.",o:["must","mustn't","should","can"],c:1,e:"للمنع نستخدم mustn't."},
+    {s:"prep",q:"Mount Everest is the _____ mountain in the world.",o:["high","higher","highest","most high"],c:2,e:"صيغة التفضيل the highest."},
+    {s:"prep",q:"I have _____ finished my homework.",o:["yet","just","ago","since"],c:1,e:"just تأتي في المضارع التام المثبت."},
+    {s:"prep",q:"He used to _____ football when he was young.",o:["plays","played","play","playing"],c:2,e:"used to يأتي بعدها المصدر."},
+    {s:"prep",q:"Neither Ali nor Omar _____ absent today.",o:["are","is","were","have"],c:1,e:"الفعل يتبع الفاعل الأقرب Omar فيأخذ is."},
+    {s:"prep",q:"A _____ is a person who designs buildings.",o:["surgeon","architect","mechanic","chemist"],c:1,e:"المهندس المعماري architect."},
+    {s:"prep",q:"We should _____ plastic and paper to protect nature.",o:["pollute","recycle","waste","burn"],c:1,e:"إعادة التدوير recycle."},
+    {s:"prep",q:"She has been studying English _____ five years.",o:["since","for","ago","already"],c:1,e:"مدة زمنية كاملة تأخذ for."},
+    {s:"sec",q:"By the time we arrived, the train _____.",o:["leaves","has left","had left","is leaving"],c:2,e:"ماضي تام had left."},
+    {s:"sec",q:"The boy _____ won the prize is my cousin.",o:["which","who","whose","where"],c:1,e:"للعاقل نستخدم who."},
+    {s:"sec",q:"He suggested _____ to the museum.",o:["go","to go","going","went"],c:2,e:"بعد suggest نضع ing."},
+    {s:"sec",q:"If I _____ you, I would accept this offer.",o:["am","was","were","had been"],c:2,e:"نستخدم If I were you."},
+    {s:"sec",q:"Renewable energy is _____ friendly.",o:["environment","environmental","environmentally","environments"],c:2,e:"نستخدم الظرف environmentally."},
+    {s:"sec",q:"Hardly _____ he arrived when it started to rain.",o:["has","had","did","was"],c:1,e:"صيغة التقديم بعد Hardly تأخذ had."},
+    {s:"sec",q:"I wish I _____ harder for last week's exam.",o:["study","studied","had studied","will study"],c:2,e:"الندم في الماضي يأخذ ماضي تام had studied."},
+    {s:"sec",q:"The report _____ by the manager tomorrow.",o:["will sign","will be signed","signed","is signing"],c:1,e:"مستقبل مبني للمجهول will be signed."},
+    {s:"sec",q:"She avoided _____ mistakes in the final test.",o:["make","to make","making","made"],c:2,e:"الفعل avoid يتبعه verb + ing."},
+    {s:"sec",q:"This is the house _____ I was born.",o:["which","where","who","whose"],c:1,e:"للمكان نستخدم where."},
+    {s:"sec",q:"Not only _____ he smart, but he is also hardworking.",o:["he is","is he","was he","he was"],c:1,e:"تقديم الفعل المساعد بعد Not only."},
+    {s:"sec",q:"Global warming is a serious _____ facing our planet.",o:["solution","issue","benefit","reward"],c:1,e:"issue تعني قضية أو مشكلة خطيرة."}
+  ],
+  "رياضيات":[
+    {s:"all",q:"ما ناتج: 25 × 4 ؟",o:["80","90","100","120"],c:2,e:"25 × 4 = 100."},
+    {s:"all",q:"محيط مربع طول ضلعه 5 سم يساوي:",o:["10 سم","20 سم","25 سم","15 سم"],c:1,e:"5 × 4 = 20 سم."},
+    {s:"all",q:"أي الأعداد التالية عدد أولي؟",o:["4","9","7","15"],c:2,e:"العدد 7 عدد أولي."},
+    {s:"all",q:"قيمة الرقم 6 في العدد 36,412 هي:",o:["60","600","6,000","60,000"],c:2,e:"في خانة الآلاف = 6,000."},
+    {s:"all",q:"نصف العدد 48 يساوي:",o:["22","24","26","18"],c:1,e:"48 ÷ 2 = 24."},
+    {s:"all",q:"مجموع قياسات زوايا المثلث الداخلة يساوي:",o:["90°","180°","270°","360°"],c:1,e:"180 درجة."},
+    {s:"all",q:"العدد الزوجي الوحيد الأولي هو:",o:["1","2","4","6"],c:1,e:"العدد 2."},
+    {s:"all",q:"ناتج: 150 ÷ 5 يساوي:",o:["20","25","30","35"],c:2,e:"150 ÷ 5 = 30."},
+    {s:"all",q:"محيط مستطيل طوله 6 سم وعرضه 4 سم:",o:["10 سم","20 سم","24 سم","12 سم"],c:1,e:"(6 + 4) × 2 = 20 سم."},
+    {s:"all",q:"3 ساعات تساوي كم دقيقة؟",o:["120","150","180","200"],c:2,e:"3 × 60 = 180 دقيقة."},
+    {s:"all",q:"المضاعف المشترك الأصغر للعددين 3 و 4:",o:["7","12","24","1"],c:1,e:"12."},
+    {s:"all",q:"ربع العدد 100 يساوي:",o:["20","25","50","75"],c:1,e:"100 ÷ 4 = 25."},
+    {s:"all",q:"مجموع قياسات زوايا الشكل الرباعي:",o:["180°","270°","360°","540°"],c:2,e:"360 درجة."},
+    {s:"all",q:"العنصر المحايد الجمعي هو:",o:["1","0","-1","10"],c:1,e:"الصفر (0)."},
+    {s:"all",q:"العنصر المحايد الضربي هو:",o:["0","1","2","10"],c:1,e:"الواحد (1)."},
+    {s:"all",q:"ناتج: 12 × 12 يساوي:",o:["124","144","164","132"],c:1,e:"144."},
+    {s:"all",q:"2 كيلومتر تساوي كم متر؟",o:["200","2,000","20,000","20"],c:1,e:"2,000 متر."},
+    {s:"prim",q:"مساحة مستطيل طوله 7 سم وعرضه 4 سم:",o:["11 سم²","22 سم²","28 سم²","14 سم²"],c:2,e:"7 × 4 = 28 سم²."},
+    {s:"prim",q:"الكسر العشري المكافئ لـ 1/2 هو:",o:["0.2","0.5","0.25","0.75"],c:1,e:"النصف = 0.5."},
+    {s:"prim",q:"العامل المشترك الأكبر للعددين 12 و 18:",o:["2","3","6","12"],c:2,e:"العامل المشترك الأكبر هو 6."},
+    {s:"prim",q:"الكسر 3/4 في صورة نسبة مئوية:",o:["25%","50%","75%","80%"],c:2,e:"75%."},
+    {s:"prim",q:"مساحة مربع طول ضلعه 6 سم:",o:["12 سم²","24 سم²","36 سم²","18 سم²"],c:2,e:"6 × 6 = 36 سم²."},
+    {s:"prim",q:"تقريب العدد 4,680 لأقرب ألف:",o:["4,000","4,700","5,000","4,600"],c:2,e:"5,000."},
+    {s:"prim",q:"حجم مكعب طول حرفه 3 سم:",o:["9 سم³","18 سم³","27 سم³","12 سم³"],c:2,e:"3 × 3 × 3 = 27 سم³."},
+    {s:"prim",q:"1.5 + 2.5 يساوي:",o:["3","3.5","4","4.5"],c:2,e:"4."},
+    {s:"prim",q:"الزاوية القائمة قياسها:",o:["45°","90°","180°","360°"],c:1,e:"90 درجة."},
+    {s:"prim",q:"عدد أوجه المكعب يساوي:",o:["4","6","8","12"],c:1,e:"6 أوجه."},
+    {s:"prim",q:"النسبة بين 15 و 25 في أبسط صورة:",o:["3 : 5","5 : 3","1 : 5","3 : 4"],c:0,e:"بالقسمة على 5 = 3 : 5."},
+    {s:"prim",q:"محيط دائرة طول قطرها 14 سم (ط = 22/7):",o:["22 سم","44 سم","88 سم","154 سم"],c:1,e:"22/7 × 14 = 44 سم."},
+    {s:"prep",q:"إذا كان 2س + 3 = 11 ، فإن س =",o:["3","4","5","7"],c:1,e:"2س = 8 ← س = 4."},
+    {s:"prep",q:"الجذر التربيعي الموجب للعدد 64:",o:["6","7","8","9"],c:2,e:"8 × 8 = 64."},
+    {s:"prep",q:"إذا كان احتمال نجاح طالب 0.85، فاحتمال عدم نجاحه:",o:["0.15","0.25","0.85","1"],c:0,e:"1 - 0.85 = 0.15."},
+    {s:"prep",q:"في المثلث القائم، مربع الوتر يساوي:",o:["الفرق بين الضلعين","مجموع مربعي ضلعي القائمة","نصف المحيط","ضرب الضلعين"],c:1,e:"نظرية فيثاغورس."},
+    {s:"prep",q:"الوسيط للقيم (7 ، 3 ، 9 ، 5 ، 11) هو:",o:["5","7","9","3"],c:1,e:"بعد الترتيب (3، 5، 7، 9، 11) الوسيط = 7."},
+    {s:"prep",q:"المعكوس الجمعي للعدد -5 هو:",o:["-5","5","1/5","0"],c:1,e:"5."},
+    {s:"prep",q:"المعكوس الضربي للعدد 2/3 هو:",o:["-2/3","3/2","1","0"],c:1,e:"3/2."},
+    {s:"prep",q:"الوسط الحسابي للأعداد (4 ، 6 ، 8) هو:",o:["5","6","7","18"],c:1,e:"(4+6+8)÷3 = 6."},
+    {s:"prep",q:"قياس الزاوية الخارجة عن المثلث المتساوي الأضلاع:",o:["60°","90°","120°","180°"],c:2,e:"120 درجة."},
+    {s:"prep",q:"س² - 9 = (س - 3)(.....):",o:["س - 3","س + 3","س + 9","س - 9"],c:1,e:"فرق بين مربعين (س - 3)(س + 3)."},
+    {s:"prep",q:"الجذر التكعيبي للعدد 27 هو:",o:["9","3","6","2"],c:1,e:"3 × 3 × 3 = 27."},
+    {s:"prep",q:"صورة النقطة (2 ، -3) بالانعكاس في محور السينات:",o:["(-2 ، -3)","(2 ، 3)","(-2 ، 3)","(-3 ، 2)"],c:1,e:"نغير إشارة الصادات فتصبح (2 ، 3)."},
+    {s:"sec",q:"قيمة جا 30° + جتا 60° تساوي:",o:["0.5","1","1.5","2"],c:1,e:"0.5 + 0.5 = 1."},
+    {s:"sec",q:"ميل المستقيم المار بـ (1، 2) و (3، 6):",o:["1","2","3","4"],c:1,e:"(6-2)/(3-1) = 2."},
+    {s:"sec",q:"مشتقة الدالة د(س) = س³ هي:",o:["س²","3س","3س²","س³"],c:2,e:"3س²."},
+    {s:"sec",q:"عدد حلول س² + 4 = 0 في ح:",o:["صفر","1","2","لا نهائي"],c:0,e:"صفر."},
+    {s:"sec",q:"مصفوفة 2×3 مضروبة في 3×4 تكون على النظم:",o:["3×3","2×4","4×2","2×3"],c:1,e:"2×4."},
+    {s:"sec",q:"قيمة ظا 45° تساوي:",o:["0","1","0.5","غير معرف"],c:1,e:"ظا 45° = 1."},
+    {s:"sec",q:"لوغاريتم 100 للأساس 10 يساوي:",o:["1","2","10","100"],c:1,e:"10² = 100 ← الناتج 2."},
+    {s:"sec",q:"نهاية (س² - 4)/(س - 2) عندما س ← 2:",o:["0","2","4","غير موجودة"],c:2,e:"س + 2 عند س=2 تساوي 4."},
+    {s:"sec",q:"إذا كان المتجه أ = (3 ، 4) فإن معيار أ =",o:["7","5","12","25"],c:1,e:"الجذر التربيعي لـ (9+16) = 5."},
+    {s:"sec",q:"قيمة ت² في الأعداد المركبة تساوي:",o:["1","-1","ت","-ت"],c:1,e:"ت² = -1."},
+    {s:"sec",q:"مضروب العدد 4 (4!) يساوي:",o:["12","16","24","4"],c:2,e:"4 × 3 × 2 × 1 = 24."},
+    {s:"sec",q:"تكامل 2س بالنسبة إلى س هو:",o:["2","س² + ث","2س² + ث","س + ث"],c:1,e:"س² + ث."}
+  ],
+  "علوم":[
+    {s:"all",q:"المصدر الرئيسي للضوء والحرارة على الأرض:",o:["القمر","الشمس","النجوم","الكهرباء"],c:1,e:"الشمس هي المصدر الرئيسي."},
+    {s:"all",q:"العملية التي يصنع بها النبات غذاءه:",o:["التنفس","البناء الضوئي","التبخر","الإنبات"],c:1,e:"البناء الضوئي."},
+    {s:"all",q:"وحدة قياس الكتلة:",o:["المتر","الكيلوجرام","الثانية","اللتر"],c:1,e:"الكيلوجرام."},
+    {s:"all",q:"المادة التي لها شكل ثابت وحجم ثابت:",o:["الصلبة","السائلة","الغازية","البلازما"],c:0,e:"المادة الصلبة."},
+    {s:"all",q:"العضو المسؤول عن ضخ الدم في الجسم:",o:["الرئتان","القلب","المعدة","الكبد"],c:1,e:"القلب."},
+    {s:"all",q:"يتكون الماء من هيدروجين و:",o:["كربون","أكسجين","نيتروجين","حديد"],c:1,e:"الأكسجين (H₂O)."},
+    {s:"all",q:"تحول المادة من الحالة السائلة إلى الغازية بالتسخين:",o:["الانصهار","التبخر","التكثف","التجمد"],c:1,e:"التبخر."},
+    {s:"all",q:"تحول المادة من الحالة الصلبة إلى السائلة:",o:["التجمد","الانصهار","التكثف","التسامي"],c:1,e:"الانصهار."},
+    {s:"all",q:"القوة التي تجذب الأجسام نحو مركز الأرض:",o:["الاحتكاك","الجاذبية الأرضية","المغناطيسية","الدفع"],c:1,e:"الجاذبية الأرضية."},
+    {s:"all",q:"عدد كواكب المجموعة الشمسية:",o:["7","8","9","10"],c:1,e:"8 كواكب."},
+    {s:"all",q:"أقرب كوكب إلى الشمس هو:",o:["الزهرة","عطارد","الأرض","المريخ"],c:1,e:"عطارد."},
+    {s:"all",q:"الغاز الذي يمتصه النبات في البناء الضوئي:",o:["الأكسجين","ثاني أكسيد الكربون","النيتروجين","الهيليوم"],c:1,e:"ثاني أكسيد الكربون."},
+    {s:"all",q:"الجهاز المسؤول عن هضم الطعام:",o:["التنفسي","الهضمي","الدوري","العصبي"],c:1,e:"الجهاز الهضمي."},
+    {s:"all",q:"العضو المسؤول عن تبادل الغازات والتنفس:",o:["المعدة","الرئتان","الكلية","الكبد"],c:1,e:"الرئتان."},
+    {s:"all",q:"الخشب والبلاستيك من المواد:",o:["الموصلة للحرارة","العازلة للحرارة","المغناطيسية","السائلة"],c:1,e:"عازلة للحرارة."},
+    {s:"all",q:"الأقطاب المغناطيسية المتشابهة:",o:["تتجاذب","تتنافر","لا تتأثر","تنصهر"],c:1,e:"تتنافر والمختلفة تتجاذب."},
+    {s:"all",q:"وحدة قياس درجة الحرارة الشائعة:",o:["النيوتن","الدرجة السيليزية","الجول","الأمبير"],c:1,e:"الدرجة السيليزية (°C)."},
+    {s:"all",q:"الضوء يسير في خطوط:",o:["منحنية","مستقيمة","دائرية","متعرجة"],c:1,e:"مستقيمة."},
+    {s:"all",q:"أكبر كواكب المجموعة الشمسية حجمًا:",o:["زحل","المشتري","الأرض","نبتون"],c:1,e:"المشتري."},
+    {s:"all",q:"يُسمى كوكب المريخ بالكوكب:",o:["الأزرق","الأحمر","الأخضر","الأصفر"],c:1,e:"الأحمر لغنى تربته بأكاسيد الحديد."},
+    {s:"prim",q:"النحاس والألومنيوم من المواد:",o:["العازلة","الموصلة للكهرباء","الغازية","الشفافة"],c:1,e:"جيدة التوصيل للكهرباء."},
+    {s:"prim",q:"الجزء المسؤول عن امتصاص الماء في النبات:",o:["الساق","الأوراق","الجذر","الزهرة"],c:2,e:"الجذر."},
+    {s:"prim",q:"تتحول الطاقة في المصباح الكهربائي إلى طاقة:",o:["كيميائية","ضوئية وحرارية","وضع","مغناطيسية"],c:1,e:"ضوئية وحرارية."},
+    {s:"prim",q:"الغاز الأكبر نسبة في الهواء الجوي:",o:["الأكسجين","النيتروجين","ثاني أكسيد الكربون","الهيدروجين"],c:1,e:"النيتروجين 78%."},
+    {s:"prim",q:"تكيف الجمل للعيش في الصحراء بوجود:",o:["خياشيم","خف عريض وسنام","زعانف","ريش كثيف"],c:1,e:"خف عريض وسنام لتخزين الدهون."},
+    {s:"prim",q:"الخفاش ينشط في:",o:["الصباح","الليل","الظهيرة","العصر"],c:1,e:"حيوان ليلي."},
+    {s:"prim",q:"المادة التي تأخذ شكل الإناء الموضوعة فيه:",o:["الصلبة","السائلة","الحديد","الخشب"],c:1,e:"السائلة."},
+    {s:"prim",q:"الجزء الذي يثبت النبات في التربة:",o:["الأوراق","الجذر","الساق","الثمرة"],c:1,e:"الجذر."},
+    {s:"prim",q:"مركز التحكم الرئيسي في جسم الإنسان:",o:["القلب","المخ","المعدة","الرئة"],c:1,e:"المخ."},
+    {s:"prim",q:"تنتج الطاقة الشمسية من:",o:["الرياح","الشمس","الفحم","البترول"],c:1,e:"الشمس."},
+    {s:"prim",q:"الجهاز المسؤول عن نقل الدم في الجسم:",o:["الهضمي","الدوري","التنفسي","البولي"],c:1,e:"الجهاز الدوري."},
+    {s:"prim",q:"الأداة المستخدمة لقياس الكتلة:",o:["المسطرة","الميزان","الترمومتر","المخبار"],c:1,e:"الميزان."},
+    {s:"prep",q:"المسافة الكلية ÷ الزمن الكلي =",o:["العجلة","السرعة المتوسطة","القوة","الكثافة"],c:1,e:"السرعة المتوسطة."},
+    {s:"prep",q:"الصورة في المرآة المستوية تكون:",o:["حقيقية مقلوبة","تقديرية معتدلة مساوية للجسم","مصغرة","مكبرة"],c:1,e:"تقديرية معتدلة مساوية للجسم."},
+    {s:"prep",q:"يحدث التكاثر بالانشطار الثنائي في:",o:["الخميرة","الأميبا والبكتيريا","عفن الخبز","نجم البحر"],c:1,e:"الأميبا والبكتيريا."},
+    {s:"prep",q:"تُقاس شدة الصوت بوحدة:",o:["الهرتز","الديسيبل","المتر/ثانية","الجول"],c:1,e:"الديسيبل."},
+    {s:"prep",q:"تفرز الغدة الدرقية هرمون:",o:["الأنسولين","الثايروكسين","الأدرينالين","النمو"],c:1,e:"الثايروكسين."},
+    {s:"prep",q:"وحدة قياس التردد هي:",o:["الديسيبل","الهرتز","النيوتن","الأوم"],c:1,e:"الهرتز."},
+    {s:"prep",q:"المرآة المستخدمة في مصابيح السيارات الأمامية:",o:["مستوية","مقعرة","محدبة","عدسة مقعرة"],c:1,e:"مرآة مقعرة لعكس الضوء."},
+    {s:"prep",q:"يفرز البنكرياس هرمون:",o:["الثايروكسين","الأنسولين","النمو","الكالسيتونين"],c:1,e:"الأنسولين."},
+    {s:"prep",q:"عدد الكروموسومات في الخلية الجسدية للإنسان:",o:["23","46","44","22"],c:1,e:"46 كروموسوم (23 زوجًا)."},
+    {s:"prep",q:"يُستخدم الكلور في:",o:["صناعة الأسمدة","تطهير مياه الشرب","صناعة الزجاج","الوقود"],c:1,e:"تطهير المياه."},
+    {s:"prep",q:"تقع طبقة الأوزون في:",o:["التروبوسفير","الستراتوسفير","الميزوسفير","الثرموسفير"],c:1,e:"الستراتوسفير."},
+    {s:"prep",q:"الرابطة في جزيء الأكسجين O₂:",o:["أيونية","تساهمية ثنائية","تساهمية أحادية","فلزية"],c:1,e:"تساهمية ثنائية."}
+  ],
+  "دراسات":[
+    {s:"all",q:"أطول أنهار العالم ويمر في مصر:",o:["الفرات","النيل","دجلة","الأمازون"],c:1,e:"نهر النيل."},
+    {s:"all",q:"تقع مصر في الركن الشمالي الشرقي من قارة:",o:["آسيا","أفريقيا","أوروبا","أستراليا"],c:1,e:"قارة أفريقيا."},
+    {s:"all",q:"العاصمة الإدارية الجديدة تقع شرق مدينة:",o:["الإسكندرية","القاهرة","أسوان","المنصورة"],c:1,e:"شرق القاهرة."},
+    {s:"all",q:"يحد مصر من الشمال البحر:",o:["الأحمر","المتوسط","الميت","الأسود"],c:1,e:"البحر المتوسط."},
+    {s:"all",q:"بُني السد العالي في محافظة:",o:["الجيزة","أسوان","الأقصر","سوهاج"],c:1,e:"محافظة أسوان."},
+    {s:"all",q:"يحد مصر من الشرق البحر:",o:["المتوسط","الأحمر","الميت","العرب"],c:1,e:"البحر الأحمر."},
+    {s:"all",q:"تربط قناة السويس بين البحر الأحمر والبحر:",o:["الأسود","المتوسط","الميت","قزوين"],c:1,e:"البحر المتوسط."},
+    {s:"all",q:"تُعرف مصر بـ:",o:["هبة الفرات","هبة النيل","أرض الرافدين","بلاد الشام"],c:1,e:"هبة النيل."},
+    {s:"all",q:"تقع أهرامات الجيزة في الضفة الغربية لنهر:",o:["دجلة","النيل","الأردن","الفرات"],c:1,e:"نهر النيل."},
+    {s:"all",q:"من أشهر المحاصيل الصيفية في مصر:",o:["القمح","القطن والأرز","البرسيم","الفول"],c:1,e:"القطن والأرز."},
+    {s:"all",q:"عاصمة جمهورية مصر العربية:",o:["الإسكندرية","القاهرة","الجيزة","الأقصر"],c:1,e:"القاهرة."},
+    {s:"all",q:"تقع شبه جزيرة سيناء في قارة:",o:["أفريقيا","آسيا","أوروبا","أستراليا"],c:1,e:"قارة آسيا."},
+    {s:"all",q:"أكبر بحيرة عذبة في مصر:",o:["المنزلة","بحيرة ناصر","قارون","البرلس"],c:1,e:"بحيرة ناصر."},
+    {s:"all",q:"تشتهر محافظة دمياط بصناعة:",o:["السيارات","الأثاث والحلويات","الحديد","البترول"],c:1,e:"الأثاث."},
+    {s:"all",q:"يُعد من مصادر الطاقة المتجددة:",o:["الفحم","طاقة الرياح والشمس","البترول","الغاز الطبيعي"],c:1,e:"طاقة الرياح والشمس."},
+    {s:"all",q:"تقع مدينة الإسكندرية على ساحل البحر:",o:["الأحمر","المتوسط","الميت","الأسود"],c:1,e:"البحر المتوسط."},
+    {s:"all",q:"تُعد محافظة الأقصر مركزًا هامًا للسياحة:",o:["العلاجية","الثقافية والأثرية","الرياضية","التجارية"],c:1,e:"الثقافية والأثرية."},
+    {s:"all",q:"يُستخرج الفوسفات في مصر من:",o:["السكري","أبو طرطور","أم بجمة","المغارة"],c:1,e:"هضبة أبو طرطور."},
+    {s:"all",q:"قناة السويس الجديدة افتتحت عام:",o:["2011","2015","2018","2020"],c:1,e:"عام 2015م."},
+    {s:"all",q:"اللغة الرسمية لجمهورية مصر العربية:",o:["الإنجليزية","العربية","الفرنسية","الألمانية"],c:1,e:"اللغة العربية."},
+    {s:"prim",q:"أكبر محافظات مصر مساحة:",o:["القاهرة","الوادي الجديد","دمياط","الإسكندرية"],c:1,e:"الوادي الجديد."},
+    {s:"prim",q:"نُسبت الدولة الفاطمية إلى السيدة:",o:["خديجة","فاطمة الزهراء","عائشة","أسماء"],c:1,e:"فاطمة الزهراء."},
+    {s:"prim",q:"رمز تحديد الاتجاهات على الخريطة:",o:["مقياس الرسم","وردة البوصلة","عنوان الخريطة","الإحداثيات"],c:1,e:"وردة البوصلة."},
+    {s:"prim",q:"الأرض التي تحيط بها المياه من جميع الجهات:",o:["شبه جزيرة","جزيرة","هضبة","سهل"],c:1,e:"الجزيرة."},
+    {s:"prim",q:"الأرض المرتفعة ولها قمة يزيد ارتفاعها عن 1000 متر:",o:["التل","الجبل","السهل","الوادي"],c:1,e:"الجبل."},
+    {s:"prim",q:"أصغر محافظات مصر مساحة:",o:["الجيزة","دمياط","أسوان","مطروح"],c:1,e:"دمياط."},
+    {s:"prim",q:"الملك الذي بنى الهرم الأكبر بالجيزة:",o:["خفرع","خوفو","منكاورع","زوسر"],c:1,e:"الملك خوفو."},
+    {s:"prim",q:"المسؤول عن حفظ الأمن والنظام داخل المحافظة:",o:["الوزير","المحافظ","القاضي","المعلم"],c:1,e:"المحافظ."},
+    {s:"prim",q:"لون المسطحات المائية على الخريطة:",o:["الأخضر","الأزرق","الأصفر","البني"],c:1,e:"الأزرق."},
+    {s:"prim",q:"بنى جوهر الصقلي مدينة:",o:["الإسكندرية","القاهرة","أسوان","المنصورة"],c:1,e:"القاهرة."},
+    {s:"prim",q:"يُستخدم مقياس الرسم على الخريطة لحساب:",o:["الاتجاهات","المسافة على الطبيعة","درجة الحرارة","الوقت"],c:1,e:"المسافة على الطبيعة."},
+    {s:"prim",q:"النشاط الاقتصادي الخاص بزراعة الأرض وتربية الحيوان:",o:["الصناعة","الزراعة","التجارة","السياحة"],c:1,e:"الزراعة."},
+    {s:"prep",q:"مضيق يصل بين الخليج العربي وخليج عُمان:",o:["باب المندب","هرمز","جبل طارق","تيران"],c:1,e:"مضيق هرمز."},
+    {s:"prep",q:"قائد المسلمين في معركة حطين:",o:["قطز","صلاح الدين الأيوبي","بيبرس","عمرو بن العاص"],c:1,e:"صلاح الدين الأيوبي."},
+    {s:"prep",q:"تقع هضبة الشطوط في الجناح:",o:["الآسيوي","الأفريقي","الأوروبي","الجنوبي"],c:1,e:"الجناح الأفريقي."},
+    {s:"prep",q:"أول رئيس لجمهورية مصر العربية:",o:["جمال عبد الناصر","محمد نجيب","أنور السادات","سعد زغلول"],c:1,e:"محمد نجيب."},
+    {s:"prep",q:"أكبر دولة عربية منتجة للحديد:",o:["مصر","موريتانيا","الأردن","الكويت"],c:1,e:"موريتانيا."},
+    {s:"prep",q:"تقع جبال أطلس في:",o:["مصر","شمال غرب أفريقيا","اليمن","العراق"],c:1,e:"شمال غرب أفريقيا."},
+    {s:"prep",q:"أول الخلفاء الراشدين هو:",o:["عمر بن الخطاب","أبو بكر الصديق","عثمان بن عفان","علي بن أبي طالب"],c:1,e:"أبو بكر الصديق."},
+    {s:"prep",q:"انتصر المسلمون على الفرس في معركة:",o:["اليرموك","القادسية","حطين","عين جالوت"],c:1,e:"القادسية."},
+    {s:"prep",q:"أكبر الدول العربية مساحة:",o:["مصر","الجزائر","السعودية","السودان"],c:1,e:"الجزائر."},
+    {s:"prep",q:"مضيق يشرف عليه المغرب وإسبانيا:",o:["هرمز","جبل طارق","باب المندب","تيران"],c:1,e:"جبل طارق."},
+    {s:"prep",q:"نزل الوحي على الرسول ﷺ في غار:",o:["ثور","حراء","النور","أحد"],c:1,e:"غار حراء."},
+    {s:"prep",q:"أول سفير في الإسلام هو:",o:["بلال بن رباح","مصعب بن عمير","زيد بن حارثة","معاذ بن جبل"],c:1,e:"مصعب بن عمير."}
+  ],
+  "فيزياء":[
+    {s:"all",q:"وحدة قياس شدة التيار الكهربائي:",o:["الفولت","الأمبير","الأوم","الواط"],c:1,e:"الأمبير."},
+    {s:"all",q:"الكتلة × العجلة =",o:["الشغل","القوة","القدرة","الضغط"],c:1,e:"القوة."},
+    {s:"all",q:"تنتقل الحرارة في الفراغ عن طريق:",o:["التوصيل","الحمل","الإشعاع","الاحتكاك"],c:2,e:"الإشعاع."},
+    {s:"all",q:"وحدة قياس المقاومة الكهربائية:",o:["الأوم","الأمبير","الكولوم","الجول"],c:0,e:"الأوم."},
+    {s:"all",q:"سرعة الضوء في الفراغ:",o:["3×10⁸ م/ث","340 م/ث","1500 م/ث","9.8 م/ث²"],c:0,e:"3×10⁸ م/ث."},
+    {s:"all",q:"التردد × الطول الموجي =",o:["السعة","سرعة الموجة","الزمن الدوري","الشدة"],c:1,e:"سرعة انتشار الموجة."},
+    {s:"all",q:"في التوصيل على التوازي، المقاومة المكافئة:",o:["أكبر من أكبر مقاومة","أصغر من أصغر مقاومة","تساوي مجموعها","تساوي صفر"],c:1,e:"أصغر من أصغر مقاومة."},
+    {s:"all",q:"قاعدة تحديد اتجاه المجال المغناطيسي لسلك مستقيم:",o:["لنز","أمبير لليد اليمنى","فلمنج لليد اليسرى","أوم"],c:1,e:"قاعدة أمبير لليد اليمنى."},
+    {s:"all",q:"وحدة قياس الفيض المغناطيسي:",o:["التسلا","الويبر","الهنري","الفاراد"],c:1,e:"الويبر."},
+    {s:"all",q:"تتناسب طاقة الفوتون طرديًا مع:",o:["طوله الموجي","تردده","كتلته","مربع سرعته"],c:1,e:"تردده (E = hν)."},
+    {s:"all",q:"الكمية التي تُقاس بوحدة كجم.م/ث:",o:["الشغل","كمية التحرك","القدرة","الضغط"],c:1,e:"كمية التحرك."},
+    {s:"all",q:"في المانومتر، ارتفاع الزئبق في الفرع الخالص يعني ضغط الغاز:",o:["أقل من الجوي","أكبر من الضغط الجوي","يساوي الجوي","يساوي صفر"],c:1,e:"أكبر من الضغط الجوي."},
+    {s:"all",q:"وحدة قياس فرق الجهد الكهربائي:",o:["الأمبير","الفولت","الأوم","التسلا"],c:1,e:"الفولت."},
+    {s:"all",q:"القوة × الإزاحة في نفس الاتجاه =",o:["القدرة","الشغل","الضغط","العزم"],c:1,e:"الشغل."},
+    {s:"all",q:"مقلوب الزمن الدوري يساوي:",o:["الطول الموجي","التردد","السعة","السرعة"],c:1,e:"التردد."},
+    {s:"all",q:"وحدة قياس كثافة الفيض المغناطيسي:",o:["الويبر","التسلا","الأوم","الفاراد"],c:1,e:"التسلا."},
+    {s:"all",q:"الجهاز الذي يحول الطاقة الحركية إلى كهربائية:",o:["المحرك","الدينامو (المولد)","المحول","الجلفانومتر"],c:1,e:"الدينامو."},
+    {s:"all",q:"مجموع التيارات الداخلة عند نقطة في دائرة مغلقة يساوي الخارجة:",o:["قانون أوم","قانون كيرشوف الأول","قانون فاراداي","قانون لنز"],c:1,e:"قانون كيرشوف الأول."},
+    {s:"all",q:"تتوقف المقاومة النوعية لمادة موصل على:",o:["طوله","نوع المادة ودرجة الحرارة","مساحة مقطعه","شدة التيار"],c:1,e:"نوع المادة ودرجة الحرارة."},
+    {s:"all",q:"وحدة قياس معامل الحث الذاتي:",o:["الفاراد","الهنري","الويبر","التسلا"],c:1,e:"الهنري."},
+    {s:"all",q:"الضغط عند نقطة في باطن سائل يتناسب طرديًا مع:",o:["مساحة القاعدة","عمق النقطة وكثافة السائل","حجم الإناء","شكل الإناء"],c:1,e:"P = ρgh."},
+    {s:"all",q:"الجهاز المستخدم لقياس الضغط الجوي:",o:["المانومتر","البارومتر الزئبقي","الأميتر","الفولتميتر"],c:1,e:"البارومتر."},
+    {s:"all",q:"قانون بقاء الطاقة ينص على أن الطاقة:",o:["تفنى","لا تفنى ولا تستحدث من عدم","تزداد تلقائيًا","تتلاشى"],c:1,e:"لا تفنى ولا تستحدث من عدم."},
+    {s:"all",q:"في التوصيل على التوالي، تكون شدة التيار:",o:["مختلفة في كل مقاومة","ثابتة في جميع المقاومات","تساوي صفرًا","تتضاعف"],c:1,e:"ثابتة في جميع المقاومات."},
+    {s:"all",q:"وحدة قياس القدرة الكهربائية:",o:["الجول","الواط","الكولوم","الأوم"],c:1,e:"الواط."},
+    {s:"all",q:"تُستخدم القاعدة لتحديد اتجاه القوة المغناطيسية على سلك:",o:["أمبير","فلمنج لليد اليسرى","لنز","باسكال"],c:1,e:"فلمنج لليد اليسرى."},
+    {s:"all",q:"الكمية الفيزيائية القياسية من بين الآتي:",o:["السرعة المتجهة","الكتلة","القوة","العجلة"],c:1,e:"الكتلة كمية قياسية."},
+    {s:"all",q:"عجلة السقوط الحر على سطح الأرض تقريبًا:",o:["3.14 م/ث²","9.8 م/ث²","340 م/ث²","100 م/ث²"],c:1,e:"9.8 م/ث²."},
+    {s:"all",q:"تزداد مقاومة موصل معدني عند:",o:["نقص طوله","زيادة درجة حرارته","زيادة مساحته","تبريده"],c:1,e:"زيادة درجة حرارته."},
+    {s:"all",q:"قانون فاراداي يفسر ظاهرة:",o:["الانكسار","الحث الكهرومغناطيسي","الحيود","التداخل"],c:1,e:"الحث الكهرومغناطيسي."},
+    {s:"all",q:"المحول الكهربائي يعمل على التيار:",o:["المستمر فقط","المتردد","الساكن","البطاريات"],c:1,e:"التيار المتردد."},
+    {s:"all",q:"أشعة الليزر تتميز بأنها:",o:["متشتتة","نقية الطيف ومترابطة","متعددة الألوان","بطيئة"],c:1,e:"نقية الطيف ومترابطة."}
+  ],
+  "كيمياء":[
+    {s:"all",q:"الرمز الكيميائي للصوديوم:",o:["So","Na","S","K"],c:1,e:"Na."},
+    {s:"all",q:"الرقم الهيدروجيني (pH) للمحلول المتعادل:",o:["0","7","14","3"],c:1,e:"7."},
+    {s:"all",q:"الغاز اللازم للتنفس والاحتراق:",o:["النيتروجين","الأكسجين","الهيليوم","الأرجون"],c:1,e:"الأكسجين."},
+    {s:"all",q:"عدد البروتونات في نواة الذرة:",o:["العدد الكتلي","العدد الذري","النيوترونات","التكافؤ"],c:1,e:"العدد الذري."},
+    {s:"all",q:"يتكون جزيء الماء من هيدروجين و:",o:["كربون","أكسجين","نيتروجين","كبريت"],c:1,e:"أكسجين (H₂O)."},
+    {s:"all",q:"الرابطة في كلوريد الصوديوم NaCl:",o:["تساهمية","أيونية","تناسقية","فلزية"],c:1,e:"رابطة أيونية."},
+    {s:"all",q:"عدد أفوجادرو يساوي:",o:["6.02 × 10²³","3 × 10⁸","1.6 × 10⁻¹⁹","9.8"],c:0,e:"6.02 × 10²³."},
+    {s:"all",q:"التفاعل الذي تنطلق منه حرارة للوسط المحيط:",o:["ماص للحرارة","طارد للحرارة","متزن","انعكاسي"],c:1,e:"طارد للحرارة."},
+    {s:"all",q:"الصيغة العامة للألكانات:",o:["CnH2n","CnH2n+2","CnH2n-2","CnHn"],c:1,e:"CnH2n+2."},
+    {s:"all",q:"عنصر في المجموعة 1A والدورة الثالثة:",o:["Li","Na","K","Mg"],c:1,e:"الصوديوم Na (11)."},
+    {s:"all",q:"عملية الأكسدة ينتج عنها:",o:["اكتساب إلكترونات","فقد إلكترونات","نقص الشحنة","زيادة السالبة"],c:1,e:"فقد إلكترونات."},
+    {s:"all",q:"دور العامل الحفاز في التفاعل:",o:["زيادة طاقة التنشيط","تقليل طاقة التنشيط وزيادة السرعة","تغيير النواتج","إيقاف التفاعل"],c:1,e:"تقليل طاقة التنشيط."},
+    {s:"all",q:"الرمز الكيميائي للحديد:",o:["Ir","Fe","F","Hd"],c:1,e:"Fe."},
+    {s:"all",q:"المحلول الذي قيمة pH له أقل من 7 يكون:",o:["قاعديًا","حمضيًا","متعادلًا","ملحيًا"],c:1,e:"حمضيًا."},
+    {s:"all",q:"أبسط مركب هيدروكربوني أليفاتي:",o:["الإيثان","الميثان CH₄","البروبان","البنزين"],c:1,e:"الميثان."},
+    {s:"all",q:"الغاز النبيل من العناصر التالية:",o:["الكلور","الأرجون Ar","الصوديوم","الأكسجين"],c:1,e:"الأرجون."},
+    {s:"all",q:"عدد التأكسد للأكسجين في معظم مركباته:",o:["+2","-2","+1","-1"],c:1,e:"-2."},
+    {s:"all",q:"الحمض الموجود في بطارية السيارة:",o:["الهيدروكلوريك","الكبريتيك H₂SO₄","النيتريك","الأسيتيك"],c:1,e:"حمض الكبريتيك."},
+    {s:"all",q:"تسمى عناصر المجموعة 7A بـ:",o:["الأقلاء","الهالوجينات","الغازات النبيلة","اللانثانيدات"],c:1,e:"الهالوجينات."},
+    {s:"all",q:"عملية الاختزال يصاحبها:",o:["فقد إلكترونات","اكتساب إلكترونات","زيادة عدد التأكسد","تآكل"],c:1,e:"اكتساب إلكترونات."},
+    {s:"all",q:"المول من أي غاز في الظروف القياسية (STP) يشغل حجمًا:",o:["11.2 لتر","22.4 لتر","44.8 لتر","1 لتر"],c:1,e:"22.4 لتر."},
+    {s:"all",q:"الصيغة الكيميائية لكربونات الكالسيوم:",o:["CaO","CaCO₃","CaCl₂","Ca(OH)₂"],c:1,e:"CaCO₃."},
+    {s:"all",q:"الرابطة بين ذرتي الهيدروجين في H₂:",o:["أيونية","تساهمية أحادية","تناسقية","هيدروجينية"],c:1,e:"تساهمية أحادية."},
+    {s:"all",q:"البنزين العطري صيغته الجزيئية:",o:["C₆H₁₂","C₆H₆","C₆H₁₄","C₅H₁₀"],c:1,e:"C₆H₆."},
+    {s:"all",q:"الجهاز المستخدم لقياس الأس الهيدروجيني بدقة:",o:["البارومتر","جهاز pH الرقمي","الأميتر","المانومتر"],c:1,e:"جهاز pH الرقمي."},
+    {s:"all",q:"الفلز السائل في درجة حرارة الغرفة:",o:["البروم","الزئبق Hg","الصوديوم","الحديد"],c:1,e:"الزئبق."},
+    {s:"all",q:"اللافلز السائل في درجة حرارة الغرفة:",o:["الزئبق","البروم Br","اليود","الفلور"],c:1,e:"البروم."},
+    {s:"all",q:"تُحفظ فلزات الأقلاء مثل الصوديوم تحت سطح:",o:["الماء","الكيروسين","الحمض","الكحول"],c:1,e:"الكيروسين لمنع تفاعلها مع الهواء والرطوبة."},
+    {s:"all",q:"التفاعل بين حمض وقاعدة لإنتاج ملح وماء:",o:["أكسدة","تعادل","احتراق","بلمرة"],c:1,e:"تفاعل التعادل."},
+    {s:"all",q:"الصيغة العامة للألكينات:",o:["CnH2n+2","CnH2n","CnH2n-2","CnHn"],c:1,e:"CnH2n."},
+    {s:"all",q:"قاعدة لوشاتيليه تصف تأثير التغير في العوامل على:",o:["سرعة الضوء","النظام المتزن","الكتلة الذرية","الكثافة"],c:1,e:"النظام الكيميائي المتزن."},
+    {s:"all",q:"يُستخدم الكربون النشط في:",o:["الوقود","امتصاص الغازات والسموم","التوصيل","اللحام"],c:1,e:"امتصاص الغازات والسموم."}
+  ],
+  "أحياء":[
+    {s:"all",q:"وحدة بناء جسم الكائن الحي:",o:["النسيج","الخلية","العضو","الجهاز"],c:1,e:"الخلية."},
+    {s:"all",q:"مصنع إنتاج الطاقة في الخلية:",o:["الريبوسوم","الميتوكوندريا","الفجوة","الجدار الخلوي"],c:1,e:"الميتوكوندريا."},
+    {s:"all",q:"فصيلة الدم المعطي العام:",o:["A","B","AB","O"],c:3,e:"فصيلة O."},
+    {s:"all",q:"يتم امتصاص معظم الغذاء المهضوم في:",o:["المعدة","الأمعاء الدقيقة","المريء","البلعوم"],c:1,e:"الأمعاء الدقيقة."},
+    {s:"all",q:"الحمض النووي الحامل للمعلومات الوراثية:",o:["ATP","DNA","NADP","HCl"],c:1,e:"DNA."},
+    {s:"all",q:"تتميز الخلية النباتية بوجود:",o:["النواة","الجدار الخلوي والبلاستيدات الخضراء","الغشاء البلازمي","السيتوبلازم"],c:1,e:"الجدار الخلوي والبلاستيدات الخضراء."},
+    {s:"all",q:"الإنزيم الذي يهضم النشا في الفم:",o:["الببسين","الأميليز","الليبيز","التربسين"],c:1,e:"الأميليز."},
+    {s:"all",q:"الأوعية التي تحمل الدم من القلب للجسم:",o:["الأوردة","الشرايين","اللمفاوية","الحويصلات"],c:1,e:"الشرايين."},
+    {s:"all",q:"الوحدة الوظيفية للكلية:",o:["الحويصلة","النفرون","الخلية العصبية","الخملة"],c:1,e:"النفرون."},
+    {s:"all",q:"الخلايا المنتجة للأجسام المضادة:",o:["التائية السامة","البائية (B)","القاتلة","البلعمية"],c:1,e:"الخلايا البائية (B)."},
+    {s:"all",q:"قاعدة توجد في RNA ولا توجد في DNA:",o:["الأدنين","اليوراسيل","الجوانين","السيتوزين"],c:1,e:"اليوراسيل."},
+    {s:"all",q:"مفصل واسع الحركة في جميع الاتجاهات:",o:["الكوع","مفصل الكتف","الركبة","الجمجمة"],c:1,e:"مفصل الكتف."},
+    {s:"all",q:"فصيلة الدم المستقبل العام:",o:["A","B","AB","O"],c:2,e:"فصيلة AB."},
+    {s:"all",q:"العضية المسؤولة عن تخليق البروتين في الخلية:",o:["الميتوكوندريا","الريبوسوم","الليسوسوم","الفجوة"],c:1,e:"الريبوسوم."},
+    {s:"all",q:"عدد فقرات العمود الفقري في الإنسان:",o:["26","33","24","30"],c:1,e:"33 فقرة."},
+    {s:"all",q:"الإنزيم الذي يهضم البروتين في المعدة:",o:["الأميليز","الببسين","الليبيز","المالتيز"],c:1,e:"الببسين."},
+    {s:"all",q:"تُسمى عملة الطاقة في الخلية:",o:["DNA","ATP","RNA","ADP"],c:1,e:"ATP."},
+    {s:"all",q:"النسيج المسؤول عن نقل الماء والأملاح في النبات:",o:["اللحاء","الخشب","البرانشيمي","الكولنشيمي"],c:1,e:"الخشب."},
+    {s:"all",q:"النسيج المسؤول عن نقل الغذاء الجاهز في النبات:",o:["الخشب","اللحاء","البشرة","القشرة"],c:1,e:"اللحاء."},
+    {s:"all",q:"الغدة المايسترو في جسم الإنسان:",o:["الدرقية","الغدة النخامية","الكظرية","البنكرياس"],c:1,e:"الغدة النخامية."},
+    {s:"all",q:"خلايا الدم المسؤولة عن نقل الأكسجين:",o:["البيضاء","خلايا الدم الحمراء","الصفائح","البلازما"],c:1,e:"خلايا الدم الحمراء لاحتوائها على الهيموجلوبين."},
+    {s:"all",q:"الصفائح الدموية لها دور رئيسي في:",o:["المناعة","تجلط الدم","نقل الغذاء","الهضم"],c:1,e:"تجلط الدم."},
+    {s:"all",q:"عدد حجرات قلب الإنسان:",o:["2","4","3","5"],c:1,e:"4 حجرات (أذينان وبطينان)."},
+    {s:"all",q:"المؤسس الأول لعلم الوراثة:",o:["داروين","جريجور مندل","باستير","فلمنج"],c:1,e:"جريجور مندل."},
+    {s:"all",q:"تحدث عملية البناء الضوئي داخل:",o:["الميتوكوندريا","البلاستيدات الخضراء","النواة","الريبوسوم"],c:1,e:"البلاستيدات الخضراء."},
+    {s:"all",q:"يربط العضلات بالعظام:",o:["الرباط","الوتر","الغضروف","المفصل"],c:1,e:"الوتر."},
+    {s:"all",q:"يربط العظام ببعضها عند المفاصل:",o:["الوتر","الرباط","العضلة","الجلد"],c:1,e:"الرباط."},
+    {s:"all",q:"الغدة التي تفرز هرمون الأدرينالين:",o:["النخامية","الغدة الكظرية","الدرقية","الصنوبرية"],c:1,e:"الغدة الكظرية."},
+    {s:"all",q:"وحدة بناء البروتين هي:",o:["السكريات الأحادية","الأحماض الأمينية","الأحماض الدهنية","النيوكليوتيدات"],c:1,e:"الأحماض الأمينية."},
+    {s:"all",q:"وحدة بناء الأحماض النووية (DNA و RNA):",o:["الحمض الأميني","النيوكليوتيدة","الجلوكوز","الجليسرول"],c:1,e:"النيوكليوتيدة."},
+    {s:"all",q:"الهرمون المسؤول عن خفض نسبة السكر في الدم:",o:["الجلوكاجون","الأنسولين","الثايروكسين","الأدرينالين"],c:1,e:"الأنسولين."},
+    {s:"all",q:"تُسمى الخلايا العصبية بـ:",o:["النفرونات","العصبونات","الخملات","الأهداب"],c:1,e:"العصبونات."}
+  ],
+  "تاريخ":[
+    {s:"all",q:"قائد معركة عين جالوت:",o:["صلاح الدين","سيف الدين قطز","بيبرس","عرابي"],c:1,e:"سيف الدين قطز."},
+    {s:"all",q:"افتتحت قناة السويس عام:",o:["1859م","1869م","1882م","1956م"],c:1,e:"1869م."},
+    {s:"all",q:"مؤسس الدولة الطولونية:",o:["أحمد بن طولون","جوهر الصقلي","عمرو بن العاص","محمد علي"],c:0,e:"أحمد بن طولون."},
+    {s:"all",q:"تولى محمد علي حكم مصر عام:",o:["1798م","1805م","1840م","1882م"],c:1,e:"1805م."},
+    {s:"all",q:"انتصر الجيش المصري في حرب أكتوبر عام:",o:["1956م","1967م","1973م","1982م"],c:2,e:"1973م."},
+    {s:"all",q:"وحد الملك مينا القطرين عام:",o:["4242 ق.م","3200 ق.م","2500 ق.م","1500 ق.م"],c:1,e:"3200 ق.م."},
+    {s:"all",q:"قائد الحملة الفرنسية على مصر 1798م:",o:["كليبر","نابليون بونابرت","مينو","نلسون"],c:1,e:"نابليون بونابرت."},
+    {s:"all",q:"أنشأ الخديوي إسماعيل صندوق الدين عام:",o:["1869م","1876م","1879م","1882م"],c:1,e:"1876م."},
+    {s:"all",q:"تأسست جامعة الدول العربية عام:",o:["1936م","1945م","1952م","1956م"],c:1,e:"1945م."},
+    {s:"all",q:"أول عاصمة إسلامية لمصر:",o:["القطائع","الفسطاط","العسكر","القاهرة"],c:1,e:"الفسطاط."},
+    {s:"all",q:"نُفي سعد زغلول في المرة الأولى إلى:",o:["سيشل","مالطا","سيلان","قبرص"],c:1,e:"مالطا."},
+    {s:"all",q:"أُعلن تأميم قناة السويس عام:",o:["1952م","1956م","1967م","1973م"],c:1,e:"1956م."},
+    {s:"all",q:"فاتح مصر في عهد الخليفة عمر بن الخطاب:",o:["خالد بن الوليد","عمرو بن العاص","سعد بن أبي وقاص","أبو عبيدة"],c:1,e:"عمرو بن العاص."},
+    {s:"all",q:"مؤسس الدولة الأيوبية في مصر:",o:["نور الدين محمود","صلاح الدين الأيوبي","الظاهر بيبرس","قطز"],c:1,e:"صلاح الدين الأيوبي."},
+    {s:"all",q:"عقد صلح الرملة عام 1192م بين صلاح الدين و:",o:["لويس التاسع","ريتشارد قلب الأسد","نابليون","كليبر"],c:1,e:"ريتشارد قلب الأسد."},
+    {s:"all",q:"قائد الثورة العرابية في مصر:",o:["مصطفى كامل","أحمد عرابي","محمد فريد","سعد زغلول"],c:1,e:"أحمد عرابي."},
+    {s:"all",q:"أسس جريدة اللواء عام 1900م:",o:["سعد زغلول","مصطفى كامل","أحمد لطفي السيد","محمد عبده"],c:1,e:"مصطفى كامل."},
+    {s:"all",q:"صدر تصريح 28 فبراير عام:",o:["1919م","1922م","1936م","1952م"],c:1,e:"1922م."},
+    {s:"all",q:"وقعت معاهدة السلام بين مصر وإسرائيل عام:",o:["1973م","1979م","1982م","1989م"],c:1,e:"1979م."},
+    {s:"all",q:"عادت طابا إلى السيادة المصرية بالتحكيم الدولي عام:",o:["1982م","1989م","1979م","1991م"],c:1,e:"1989م."},
+    {s:"all",q:"الملك الذي طرد الهكسوس من مصر:",o:["رمسيس الثاني","أحمس الأول","تحتمس الثالث","مينا"],c:1,e:"أحمس الأول."},
+    {s:"all",q:"قائد معركة مجدو الشهيرة في مصر القديمة:",o:["خوفو","تحتمس الثالث","إخناتون","توت عنخ آمون"],c:1,e:"تحتمس الثالث."},
+    {s:"all",q:"أول من دعا إلى عبادة إله واحد (آتون) في مصر القديمة:",o:["رمسيس الثاني","أمنحتب الرابع (إخناتون)","زوسر","سنفرو"],c:1,e:"إخناتون."},
+    {s:"all",q:"بنى هرم سقارة المدرج:",o:["خوفو","زوسر","خفرع","منكاورع"],c:1,e:"الملك زوسر."},
+    {s:"all",q:"موقعة حطين كانت عام:",o:["1099م","1187م","1260م","1517م"],c:1,e:"1187م."},
+    {s:"all",q:"أصبحت مصر ولاية عثمانية بعد معركة:",o:["مرج دابق","الريدانية 1517م","جالديران","نوارين"],c:1,e:"الريدانية 1517م."},
+    {s:"all",q:"أصدر الخديوي سعيد اللائحة السعيدية عام:",o:["1854م","1858م","1863م","1876م"],c:1,e:"1858م."},
+    {s:"all",q:"حادثة دنشواي وقعت عام:",o:["1882م","1906م","1919م","1952م"],c:1,e:"1906م."},
+    {s:"all",q:"أول دستور لمصر بعد تصريح 28 فبراير صدر عام:",o:["1922م","1923م","1930م","1956م"],c:1,e:"دستور 1923م."},
+    {s:"all",q:"قامت ثورة 23 يوليو عام:",o:["1948م","1952م","1956م","1967م"],c:1,e:"1952م."},
+    {s:"all",q:"أُنشئت القناطر الخيرية في عهد:",o:["إسماعيل","محمد علي","سعيد","توفيق"],c:1,e:"محمد علي."},
+    {s:"all",q:"تم اكتشاف حجر رشيد أثناء:",o:["الاحتلال البريطاني","الحملة الفرنسية","الحكم العثماني","عهد إسماعيل"],c:1,e:"الحملة الفرنسية على مصر."}
+  ],
+  "جغرافيا":[
+    {s:"all",q:"أكبر قارات العالم مساحة:",o:["أفريقيا","آسيا","أمريكا الشمالية","أوروبا"],c:1,e:"آسيا."},
+    {s:"all",q:"يمر خط الاستواء في منتصف قارة:",o:["أوروبا","أفريقيا","أستراليا","أنتاركتيكا"],c:1,e:"أفريقيا."},
+    {s:"all",q:"مضيق يربط البحر الأحمر وخليج عدن:",o:["هرمز","باب المندب","جبل طارق","البسفور"],c:1,e:"باب المندب."},
+    {s:"all",q:"أعلى قمة جبلية في العالم:",o:["إيفرست","كلمنجارو","سانت كاترين","الألب"],c:0,e:"إيفرست."},
+    {s:"all",q:"تُلقب هضبة التبت بـ:",o:["سقف العالم","قلب أفريقيا","أرض الفيروز","سلة الغذاء"],c:0,e:"سقف العالم."},
+    {s:"all",q:"أعلى قمة جبلية في مصر:",o:["العوينات","سانت كاترين","الشايب","موسى"],c:1,e:"سانت كاترين."},
+    {s:"all",q:"المنبع الاستوائي لنهر النيل هو بحيرة:",o:["تانا","فيكتوريا","ناصر","قارون"],c:1,e:"فيكتوريا."},
+    {s:"all",q:"الفرق بين المواليد والوفيات يُسمى:",o:["الكثافة","الزيادة الطبيعية","الهجرة","التركيب العمري"],c:1,e:"الزيادة الطبيعية."},
+    {s:"all",q:"من المحافظات الجاذبة للسكان في مصر:",o:["المنوفية","القاهرة والإسكندرية","سوهاج","قنا"],c:1,e:"القاهرة والإسكندرية."},
+    {s:"all",q:"سبب تركز السكان في الوادي والدلتا:",o:["المناخ","التربة الخصبة والمياه العذبة","التعدين","الغابات"],c:1,e:"التربة الخصبة والمياه العذبة."},
+    {s:"all",q:"تلبية احتياجات الحاضر دون الإضرار بالمستقبل:",o:["الصناعية","التنمية المستدامة","البشرية","الزراعية"],c:1,e:"التنمية المستدامة."},
+    {s:"all",q:"أكبر بحيرة صناعية عذبة في مصر:",o:["المنزلة","بحيرة ناصر","البرلس","إدكو"],c:1,e:"بحيرة ناصر."},
+    {s:"all",q:"أصغر قارات العالم مساحة:",o:["أوروبا","أستراليا","أنتاركتيكا","أمريكا الجنوبية"],c:1,e:"أستراليا."},
+    {s:"all",q:"أكبر محيطات العالم مساحة:",o:["الأطلنطي","المحيط الهادي","الهندي","المتجمد الشمالي"],c:1,e:"المحيط الهادي."},
+    {s:"all",q:"تقع هضبة الجلف الكبير في:",o:["سيناء","الصحراء الغربية","الصحراء الشرقية","الدلتا"],c:1,e:"جنوب غرب الصحراء الغربية."},
+    {s:"all",q:"منخفض الفيوم يتصل بنهر النيل عن طريق:",o:["ترعة الإسماعيلية","بحر يوسف","ترعة المحمودية","ترعة الإبراهيمية"],c:1,e:"بحر يوسف."},
+    {s:"all",q:"المنبع الموسمي لنهر النيل هو بحيرة:",o:["فيكتوريا","تانا بإثيوبيا","ألبرت","كيوجا"],c:1,e:"بحيرة تانا."},
+    {s:"all",q:"تقع جبال البحر الأحمر في:",o:["سيناء","الصحراء الشرقية","الصحراء الغربية","الوادي"],c:1,e:"الصحراء الشرقية."},
+    {s:"all",q:"خط الطول الرئيسي (درجته صفر) هو خط:",o:["الاستواء","جرينتش","السرطان","الجدي"],c:1,e:"خط جرينتش."},
+    {s:"all",q:"دائرة العرض الرئيسية (درجتها صفر):",o:["مدار السرطان","دائرة الاستواء","مدار الجدي","الدائرة القطبية"],c:1,e:"دائرة الاستواء."},
+    {s:"all",q:"يمر مدار السرطان في جنوب:",o:["أوروبا","مصر","أستراليا","أنتاركتيكا"],c:1,e:"جنوب مصر."},
+    {s:"all",q:"يُعد من العوامل البشرية المؤثرة في توزيع السكان:",o:["التضاريس","النشاط الاقتصادي والنقل","المناخ","التربة"],c:1,e:"النشاط الاقتصادي والنقل."},
+    {s:"all",q:"انتقال السكان من دولة إلى أخرى يُسمى:",o:["هجرة داخلية","هجرة خارجية","زيادة طبيعية","كثافة"],c:1,e:"هجرة خارجية."},
+    {s:"all",q:"تُعرف قارة أنتاركتيكا بالقارة:",o:["السمراء","القطبية الجنوبية","العجوز","الجديدة"],c:1,e:"القطبية الجنوبية."},
+    {s:"all",q:"يفصل قارة آسيا عن قارة أوروبا جبال:",o:["الألب","أورال","الهيمالايا","الأنديز"],c:1,e:"جبال أورال."},
+    {s:"all",q:"أطول سلسلة جبلية في أمريكا الجنوبية:",o:["روكي","الأنديز","أطلس","الحجاز"],c:1,e:"جبال الأنديز."},
+    {s:"all",q:"تقع محمية رأس محمد في:",o:["مرسى مطروح","جنوب سيناء","أسوان","الفيوم"],c:1,e:"جنوب سيناء."},
+    {s:"all",q:"يتركز استخراج البترول في مصر في منطقة:",o:["الدلتا","خليج السويس","الفيوم","الأقصر"],c:1,e:"خليج السويس."},
+    {s:"all",q:"يُستخرج الفحم في مصر من جبل:",o:["علبة","المغارة بشمال سيناء","الشايب","العوينات"],c:1,e:"جبل المغارة."},
+    {s:"all",q:"عدد محافظات مصر يساوي:",o:["25","27","29","30"],c:1,e:"27 محافظة."},
+    {s:"all",q:"أكثر شهور السنة حرارة في مصر:",o:["يناير","يوليو وأغسطس","مارس","نوفمبر"],c:1,e:"يوليو وأغسطس."},
+    {s:"all",q:"تسقط الأمطار الشتوية على الساحل الشمالي لمصر بسبب الرياح:",o:["التجارية","العكسية الغربية","القطبية","الموسمية"],c:1,e:"الرياح العكسية الغربية."}
+  ]
+};
+
+function buildExtraQuestions(sub, stage, seed){
+  const list=[];
+  const r=(n)=>((seed*9301+49297+n*233)%233280)/233280;
+  if(sub==="رياضيات"){
+    const a=Math.floor(r(1)*18)+6, b=Math.floor(r(2)*9)+3, prod=a*b;
+    list.push({q:`ما ناتج: ${a} × ${b} ؟`,o:[`${prod-b}`,`${prod}`,`${prod+a}`,`${prod+b}`],c:1,e:`${a} × ${b} = ${prod}.`});
+    const side=Math.floor(r(3)*11)+4;
+    list.push({q:`مربع طول ضلعه ${side} سم، مساحته:`,o:[`${side*4} سم²`,`${side*side} سم²`,`${side*2} سم²`,`${side*side+4} سم²`],c:1,e:`${side} × ${side} = ${side*side} سم².`});
+    const x=Math.floor(r(4)*9)+2, cVal=Math.floor(r(5)*10)+3, res=3*x+cVal;
+    list.push({q:`إذا كانت 3س + ${cVal} = ${res} ، فما قيمة س؟`,o:[`${x-1}`,`${x}`,`${x+1}`,`${x+2}`],c:1,e:`س = ${x}.`});
+    const p1=Math.floor(r(6)*40)+15, p2=Math.floor(r(7)*35)+10;
+    list.push({q:`ما ناتج: ${p1} + ${p2} ؟`,o:[`${p1+p2-10}`,`${p1+p2}`,`${p1+p2+10}`,`${p1+p2+2}`],c:1,e:`${p1} + ${p2} = ${p1+p2}.`});
+    const w=Math.floor(r(8)*6)+3, l=w+4;
+    list.push({q:`مستطيل طوله ${l} سم وعرضه ${w} سم، محيطه:`,o:[`${l*w} سم`,`${(l+w)*2} سم`,`${l+w} سم`,`${(l+w)*2+4} سم`],c:1,e:`(${l} + ${w}) × 2 = ${(l+w)*2} سم.`});
+  }else if(sub==="علوم"||sub==="فيزياء"){
+    const m=Math.floor(r(1)*8)+2, a=Math.floor(r(2)*6)+2;
+    list.push({q:`جسم كتلته ${m} كجم وعجلته ${a} م/ث²، القوة =`,o:[`${m+a} نيوتن`,`${m*a} نيوتن`,`${m*a*2} نيوتن`,`${Math.abs(m-a)} نيوتن`],c:1,e:`القوة = ${m} × ${a} = ${m*a} نيوتن.`});
+    const v=Math.floor(r(3)*10)+5, t=Math.floor(r(4)*5)+2;
+    list.push({q:`جسم يتحرك بسرعة منتظمة ${v} م/ث لمدة ${t} ثوانٍ، المسافة =`,o:[`${v+t} متر`,`${v*t} متر`,`${v*t+5} متر`,`${Math.abs(v-t)} متر`],c:1,e:`المسافة = ${v} × ${t} = ${v*t} متر.`});
+  }
+  return list;
+}
+
+function getCombinedBankFor(grade, sub){
+  const customMatches = customBank
+    .filter(item => item.sub === sub && (item.gradeId === grade.id || (item.scope === "stage" && item.stage === grade.stage)))
+    .map(item => ({
+      isCustom: true,
+      id: item.id,
+      q: item.q,
+      o: item.o,
+      c: item.c,
+      e: item.e || "إجابة صحيحة.",
+      disabled: false
+    }));
+
+  const rawList = BANK[sub] || BANK["عربي"];
+  const builtInMatches = [];
+  rawList.forEach((q, idx) => {
+    if(q.s === "all" || q.s === grade.stage){
+      const bKey = `${sub}_${idx}`;
+      builtInMatches.push({
+        isCustom: false,
+        bKey: bKey,
+        q: q.q,
+        o: q.o,
+        c: q.c,
+        e: q.e,
+        disabled: !!disabledBankKeys[bKey]
+      });
+    }
+  });
+
+  return [...customMatches, ...builtInMatches];
+}
+
+function getModelQuestions(grade, sub, modelNum){
+  const combined = getCombinedBankFor(grade, sub).filter(q => !q.disabled);
+  const extras = buildExtraQuestions(sub, grade.stage, grade.id*100 + modelNum);
+  const pool = [...combined, ...extras];
+  let seed=grade.id*10007 + modelNum*7919 + sub.split("").reduce((a,c)=>a+c.charCodeAt(0),0);
+  const nextRand=()=>{seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296;};
+  const ordered = [...pool];
+  if(teacherCfg.shuffleQs){
+    for(let i=ordered.length-1;i>0;i--){
+      const j=Math.floor(nextRand()*(i+1));
+      [ordered[i],ordered[j]]=[ordered[j],ordered[i]];
+    }
+  }
+  const count = Math.min(Number(teacherCfg.qCount || 10), ordered.length);
+  return ordered.slice(0, count).map(q=>{
+    const correctTxt = q.o[q.c];
+    const optsCopy = [...q.o];
+    if(teacherCfg.shuffleQs){
+      for(let i=optsCopy.length-1;i>0;i--){
+        const j=Math.floor(nextRand()*(i+1));
+        [optsCopy[i],optsCopy[j]]=[optsCopy[j],optsCopy[i]];
+      }
+    }
+    return {
+      q: q.q,
+      o: optsCopy,
+      c: optsCopy.indexOf(correctTxt),
+      e: q.e
+    };
+  });
+}
+
+function getModelInfo(num){
+  if(num<=20) return {cat:"train",tag:"نموذج تدريبي",cls:"t-train"};
+  if(num<=35) return {cat:"prac",tag:"امتحان تطبيقي",cls:"t-prac"};
+  if(num<=50) return {cat:"comp",tag:"امتحان شامل",cls:"t-comp"};
+  return {cat:"extra",tag:"نموذج إضافي ⭐",cls:"t-extra"};
+}
+
+let selGrade=null, curCode="", selSub="", selModel=1, activeFilter="all", curQuestions=[];
+let userAns=[], timerInt=null, timeLeft=1800, questionTimerInt=null, activeQIdx=0, qTimeLeft=60, qCards=[], qExpired=[];
+let isExamActive=false, exitCount=0, lastExitTs=0, baseInnerW=window.innerWidth;
+let solvedMap={};
+let lastReportPlainText="";
+
+try{
+  const saved=localStorage.getItem("home_exams_solved_v1");
+  if(saved) solvedMap=JSON.parse(saved)||{};
+}catch(e){}
+
+function saveSolved(key, data){
+  solvedMap[key]=data;
+  try{localStorage.setItem("home_exams_solved_v1",JSON.stringify(solvedMap));}catch(e){}
+}
+
+// ===== الصوتيات (السارينة + مؤثرات الطالب اللطيفة) =====
+let audioCtx=null, sirenOsc=null, sirenGain=null, sirenSweepInt=null, isSirenPlaying=false;
+function unlockAudio(){
+  try{
+    if(!audioCtx){
+      const AC=window.AudioContext||window.webkitAudioContext;
+      if(AC) audioCtx=new AC();
+    }
+    if(audioCtx && audioCtx.state==="suspended") audioCtx.resume();
+  }catch(e){}
+}
+
+function playSoftTap(){
+  if(!studentPrefs.clickSfx) return;
+  try{
+    unlockAudio();
+    if(!audioCtx) return;
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(580, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(760, audioCtx.currentTime + 0.06);
+    g.gain.setValueAtTime(0.06, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.07);
+    osc.connect(g);
+    g.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.075);
+  }catch(e){}
+}
+
+function playSuccessChime(){
+  if(!studentPrefs.clickSfx) return;
+  try{
+    unlockAudio();
+    if(!audioCtx) return;
+    const notes = [523.25, 659.25, 783.99, 1046.5];
+    notes.forEach((freq, idx) => {
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = "triangle";
+      const start = audioCtx.currentTime + idx * 0.09;
+      osc.frequency.setValueAtTime(freq, start);
+      g.gain.setValueAtTime(0.09, start);
+      g.gain.exponentialRampToValueAtTime(0.001, start + 0.28);
+      osc.connect(g);
+      g.connect(audioCtx.destination);
+      osc.start(start);
+      osc.stop(start + 0.3);
+    });
+  }catch(e){}
+}
+
+function launchConfetti(){
+  const colors = ["#2563eb","#16a34a","#f59e0b","#ec4899","#8b5cf6","#06b6d4"];
+  for(let i=0;i<36;i++){
+    const el = document.createElement("div");
+    el.className = "confetti-piece";
+    el.style.left = Math.random()*100 + "vw";
+    el.style.background = colors[i % colors.length];
+    el.style.animationDelay = (Math.random()*0.55) + "s";
+    el.style.animationDuration = (1.8 + Math.random()*1.1) + "s";
+    document.body.appendChild(el);
+    setTimeout(()=> el.remove(), 3200);
+  }
+}
+
+function startSiren(forceTest=false){
+  if(!forceTest && !teacherCfg.sirenSound) return;
+  try{
+    unlockAudio();
+    if(!audioCtx || isSirenPlaying) return;
+    isSirenPlaying=true;
+    sirenOsc=audioCtx.createOscillator();
+    sirenGain=audioCtx.createGain();
+    sirenOsc.type="sawtooth";
+    sirenOsc.frequency.setValueAtTime(720, audioCtx.currentTime);
+    sirenGain.gain.setValueAtTime(0.01, audioCtx.currentTime);
+    sirenGain.gain.exponentialRampToValueAtTime(0.32, audioCtx.currentTime + 0.08);
+    sirenOsc.connect(sirenGain);
+    sirenGain.connect(audioCtx.destination);
+    sirenOsc.start();
+    let high=false;
+    sirenSweepInt=setInterval(()=>{
+      if(!audioCtx || !sirenOsc) return;
+      high=!high;
+      sirenOsc.frequency.exponentialRampToValueAtTime(high?1180:680, audioCtx.currentTime + 0.35);
+    }, 380);
+  }catch(e){}
+}
+function stopSiren(){
+  isSirenPlaying=false;
+  clearInterval(sirenSweepInt);
+  sirenSweepInt=null;
+  try{
+    if(sirenOsc){sirenOsc.stop();sirenOsc.disconnect();sirenOsc=null;}
+    if(sirenGain){sirenGain.disconnect();sirenGain=null;}
+  }catch(e){}
+}
+
+function normDigits(s){
+  return String(s||"").trim()
+    .replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))
+    .replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+    .replace(/\s+/g,"");
+}
+
+function goStep(stepId){
+  ["step-grades","step-code","step-subjects","step-models","step-start","step-exam","step-result"].forEach(id=>{
+    document.getElementById(id).classList.toggle("hide",id!==stepId);
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+// ===== نظام الحماية وإنذار الخروج =====
+function triggerViolation(){
+  if(!isExamActive) return;
+  const limit = Number(teacherCfg.strictnessLimit || 2);
+  if(limit >= 99) return;
+
+  const now=Date.now();
+  if(now-lastExitTs<900) return;
+  lastExitTs=now;
+  exitCount++;
+
+  document.getElementById("privacy-shield").classList.remove("hide");
+  startSiren(false);
+
+  const exactWarning = "تم رصد محاولة خروجك من الامتحان، إذا تكررت سيتم إغلاق الامتحان فوراً";
+
+  if(exitCount < limit){
+    const strip = document.getElementById("exit-strip");
+    strip.textContent = `🚨 تحذير: ${exactWarning}!`;
+    strip.classList.remove("hide");
+    document.getElementById("modal-title-txt").textContent="🚨 تحذير!";
+    document.getElementById("modal-body-txt").textContent=exactWarning;
+    document.getElementById("modal-attempt-badge").textContent=`المحاولة المسجلة: ${exitCount} من ${limit}`;
+    document.getElementById("exit-modal").classList.remove("hide");
+  }else{
+    document.getElementById("exit-modal").classList.add("hide");
+    setTimeout(()=>{
+      stopSiren();
+      document.getElementById("privacy-shield").classList.add("hide");
+    }, 2000);
+    submitExam(true);
+  }
+}
+
+document.addEventListener("visibilitychange",()=>{ if(document.hidden && isExamActive) triggerViolation(); });
+window.addEventListener("blur",()=>{ if(isExamActive) triggerViolation(); });
+window.addEventListener("pagehide",()=>{ if(isExamActive) triggerViolation(); });
+window.addEventListener("beforeprint",(e)=>{ if(isExamActive && teacherCfg.antiCopy){ e.preventDefault(); triggerViolation(); } });
+window.addEventListener("resize",()=>{
+  if(!isExamActive) return;
+  if(Math.abs(window.innerWidth - baseInnerW) > 60){ baseInnerW=window.innerWidth; triggerViolation(); }
+});
+document.addEventListener("keydown",(e)=>{
+  if(!isExamActive || !teacherCfg.antiCopy) return;
+  const k=(e.key||"").toLowerCase();
+  if(e.key==="PrintScreen" || e.keyCode===44 || (e.metaKey&&e.shiftKey&&(k==="3"||k==="4"||k==="5")) || ((e.ctrlKey||e.metaKey)&&(k==="p"||k==="s"||k==="u"||k==="c")) || e.key==="F12"){
+    e.preventDefault();
+    triggerViolation();
+  }
+});
+["contextmenu","copy","cut","dragstart"].forEach(evt=>{
+  document.addEventListener(evt,(e)=>{ if(isExamActive && teacherCfg.antiCopy) e.preventDefault(); });
+});
+document.getElementById("btn-close-modal").onclick=()=>{
+  stopSiren();
+  document.getElementById("exit-modal").classList.add("hide");
+  document.getElementById("privacy-shield").classList.add("hide");
+};
+
+// ===== التحقق من الكود والانتقال للمواد =====
+function handleCodeLogin(){
+  unlockAudio();
+  const c=normDigits(document.getElementById("stu-code").value);
+  document.getElementById("stu-code").value=c;
+  const err=document.getElementById("code-err");
+  err.classList.add("hide");
+
+  if(!isValidStudentCode(c)){
+    err.textContent="⚠️ الكود غير صحيح";
+    err.classList.remove("hide");
+    return;
+  }
+  if(!selGrade){
+    goStep("step-grades");
+    return;
+  }
+
+  playSoftTap();
+  curCode=c;
+
+  const gBadge=document.getElementById("grade-badge");
+  gBadge.textContent=`${selGrade.ico} ${selGrade.name}`;
+  gBadge.style.background=selGrade.color;
+
+  const sBox=document.getElementById("subjects-box");
+  sBox.innerHTML="";
+  selGrade.subs.forEach(sub=>{
+    const meta=SUB_META[sub]||{ico:"📘",bg:"linear-gradient(135deg,#2563eb,#1d4ed8)"};
+    const sb=document.createElement("button");
+    sb.type="button";
+    sb.className="s-card";
+    sb.style.background=meta.bg;
+    sb.innerHTML=`<span class="s-ico">${meta.ico}</span><strong>${sub}</strong>`;
+    sb.onclick=()=>{unlockAudio();playSoftTap();openModelsList(sub);};
+    sBox.appendChild(sb);
+  });
+  goStep("step-subjects");
+}
+
+document.getElementById("btn-login").onclick=handleCodeLogin;
+document.getElementById("stu-code").addEventListener("keydown",(e)=>{
+  if(e.key==="Enter") handleCodeLogin();
+});
+
+function openModelsList(sub){
+  selSub=sub;
+  activeFilter="all";
+  document.querySelectorAll("#mod-filters .flt-btn").forEach(b=>b.classList.toggle("act",b.dataset.f==="all"));
+  const mb=document.getElementById("mod-grade-badge");
+  mb.textContent=`${sub} • ${selGrade.name}`;
+  mb.style.background=selGrade.color;
+  renderModelsGrid();
+  goStep("step-models");
+}
+
+function openStartExamScreen(sub, modelNum){
+  selSub = sub;
+  selModel = modelNum;
+  isExamActive = false;
+  clearInterval(timerInt);
+  clearInterval(questionTimerInt);
+
+  if(teacherCfg.startScreenEnabled === false){
+    startExam(sub, modelNum);
+    return;
+  }
+
+  const labelNum = modelNum<=20 ? `نموذج ${modelNum}` : (modelNum<=50 ? `امتحان ${modelNum-20}` : `إضافي ${modelNum-50}`);
+  const sb = document.getElementById("start-mod-badge");
+  sb.textContent = `${sub} • ${labelNum}`;
+  sb.style.background = selGrade ? selGrade.color : "#1d4ed8";
+  updateStartScreenMeta();
+  goStep("step-start");
+}
+
+function renderModelsGrid(){
+  const mBox=document.getElementById("models-box");
+  mBox.innerHTML="";
+
+  for(let i=1;i<=65;i++){
+    const info=getModelInfo(i);
+    if(activeFilter!=="all" && info.cat!==activeFilter) continue;
+
+    const key=`${curCode}_${selGrade.id}_${selSub}_${i}`;
+    const doneData=solvedMap[key];
+    const labelNum = i<=20 ? `نموذج ${i}` : (i<=50 ? `امتحان ${i-20}` : `إضافي ${i-50}`);
+
+    const btn=document.createElement("button");
+    btn.type="button";
+    btn.className="m-card"+(info.cat==="extra"?" extra-card":"")+(doneData?" done":"");
+    btn.innerHTML=`
+      <span class="m-num">${labelNum}</span>
+      <span class="m-tag ${info.cls}">${info.tag}</span>
+      ${doneData?`<span class="m-score">✔ تم الحل</span>`:""}
+    `;
+    btn.onclick=()=>{
+      unlockAudio();
+      playSoftTap();
+      openStartExamScreen(selSub, i);
+    };
+    mBox.appendChild(btn);
+  }
+}
+
+document.querySelectorAll("#mod-filters .flt-btn").forEach(btn=>{
+  btn.onclick=()=>{
+    activeFilter=btn.dataset.f;
+    document.querySelectorAll("#mod-filters .flt-btn").forEach(b=>b.classList.toggle("act",b===btn));
+    renderModelsGrid();
+  };
+});
+
+function updateExamProgressUI(){
+  const total = curQuestions.length;
+  const answeredCount = userAns.filter(v => v !== null).length;
+  const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+
+  document.getElementById("ex-prog-label").textContent = `تم حل ${answeredCount} من ${total}`;
+  document.getElementById("ex-prog-pct").textContent = `${pct}%`;
+  document.getElementById("ex-prog-fill").style.width = `${pct}%`;
+
+  const pillsBar = document.getElementById("q-pills-bar");
+  pillsBar.innerHTML = "";
+  curQuestions.forEach((_, idx) => {
+    const pill = document.createElement("span");
+    pill.className = "q-pill";
+    if(qExpired[idx] && userAns[idx] === null) pill.classList.add("exp");
+    else if(userAns[idx] !== null) pill.classList.add("ans");
+    else if(idx === activeQIdx) pill.classList.add("curr");
+    pill.textContent = String(idx + 1);
+    pillsBar.appendChild(pill);
+  });
+}
+
+function startExam(sub, modelNum){
+  unlockAudio();
+  stopSiren();
+  selSub=sub;
+  selModel=modelNum;
+  baseInnerW=window.innerWidth;
+  const labelNum = modelNum<=20 ? `نموذج ${modelNum}` : (modelNum<=50 ? `امتحان ${modelNum-20}` : `إضافي ${modelNum-50}`);
+  curQuestions=getModelQuestions(selGrade, sub, modelNum);
+  userAns=Array(curQuestions.length).fill(null);
+
+  exitCount=0;
+  lastExitTs=0;
+  isExamActive=true;
+  document.getElementById("exit-strip").classList.add("hide");
+  document.getElementById("unanswered-strip").classList.add("hide");
+  document.getElementById("exit-modal").classList.add("hide");
+  document.getElementById("privacy-shield").classList.add("hide");
+
+  document.getElementById("ex-title").textContent=`${sub} — ${labelNum}`;
+
+  // تحديث شريط نظام الأسئلة داخل الامتحان فقط
+  const modReqEl = document.getElementById("mod-preview-req");
+  if(modReqEl) modReqEl.textContent = teacherCfg.allRequired ? "📌 جميع الأسئلة إجبارية" : "📋 الأسئلة اختيارية";
+
+  // تحديث العلامة المائية بدون الكود
+  const bgWm = document.getElementById("exam-bg-wm");
+  const wmLine = `الامتحانات الإلكترونية`;
+  bgWm.innerHTML = Array(7).fill(`<span>${wmLine}</span>`).join("");
+
+  clearInterval(questionTimerInt);
+  const qDur = Number(teacherCfg.qDurationSec || 0);
+  activeQIdx=0;
+  qTimeLeft=qDur;
+  qCards=[];
+  qExpired=Array(curQuestions.length).fill(false);
+
+  const qBox=document.getElementById("questions-box");
+  qBox.innerHTML="";
+
+  function handleAllQuestionsFinished(){
+    activeQIdx=-1;
+    updateExamProgressUI();
+    const anyVisible=qExpired.some(exp=>!exp);
+    if(!anyVisible){
+      submitExam(false);
+      return;
+    }
+    if(!document.getElementById("all-q-done-note")){
+      const note=document.createElement("div");
+      note.id="all-q-done-note";
+      note.className="ok-banner";
+      note.style.marginTop="8px";
+      note.textContent='✅ اضغط "تسليم الامتحان" بالأسفل';
+      qBox.appendChild(note);
+    }
+  }
+
+  function activateQuestion(idx){
+    clearInterval(questionTimerInt);
+    if(idx>=curQuestions.length){
+      handleAllQuestionsFinished();
+      return;
+    }
+    activeQIdx=idx;
+    updateExamProgressUI();
+    const card=qCards[idx];
+    card.classList.remove("hide");
+    const tmrEl=card.querySelector(".q-tmr");
+
+    if(qDur <= 0){
+      tmrEl.classList.add("hide");
+      return;
+    }
+
+    qTimeLeft=qDur;
+    tmrEl.classList.remove("hide","low","done");
+    const initMm=String(Math.floor(qDur/60)).padStart(2,"0");
+    const initSs=String(qDur%60).padStart(2,"0");
+    tmrEl.textContent=`⏳ ${initMm}:${initSs}`;
+
+    questionTimerInt=setInterval(()=>{
+      if(!isExamActive){
+        clearInterval(questionTimerInt);
+        return;
+      }
+      qTimeLeft--;
+      const mm=String(Math.floor(Math.max(0,qTimeLeft)/60)).padStart(2,"0");
+      const ss=String(Math.max(0,qTimeLeft)%60).padStart(2,"0");
+      tmrEl.textContent=`⏳ ${mm}:${ss}`;
+      if(qTimeLeft<=15) tmrEl.classList.add("low");
+      if(qTimeLeft<=0){
+        clearInterval(questionTimerInt);
+        if(userAns[idx]===null){
+          qExpired[idx]=true;
+          card.classList.add("hide");
+        }
+        activateQuestion(idx+1);
+      }
+    },1000);
+  }
+
+  curQuestions.forEach((item,qi)=>{
+    const card=document.createElement("div");
+    const hideInitially = (qDur > 0 && qi > 0);
+    card.className="q-box"+(hideInitially?" hide":"");
+
+    const wm=document.createElement("div");
+    wm.className="q-wm";
+    wm.innerHTML=`<span>${wmLine}</span><span>${selGrade.name}</span><span>${wmLine}</span>`;
+    card.appendChild(wm);
+
+    const headRow=document.createElement("div");
+    headRow.className="q-head-row";
+
+    const title=document.createElement("div");
+    title.className="q-t";
+    title.textContent=`${qi+1}. ${item.q}`;
+    headRow.appendChild(title);
+
+    const qTmr=document.createElement("span");
+    qTmr.className="q-tmr" + (qDur <= 0 ? " hide" : "");
+    qTmr.textContent="⏳ 01:00";
+    headRow.appendChild(qTmr);
+
+    card.appendChild(headRow);
+
+    item.o.forEach((optTxt,oi)=>{
+      const opt=document.createElement("div");
+      opt.className="opt";
+      opt.innerHTML=`<span class="rad"></span><span>${optTxt}</span>`;
+      opt.onclick=()=>{
+        if(qExpired[qi]) return;
+        playSoftTap();
+        userAns[qi]=oi;
+        card.classList.remove("highlight-req");
+        document.getElementById("unanswered-strip").classList.add("hide");
+        card.querySelectorAll(".opt").forEach((el,idx)=>el.classList.toggle("sel",idx===oi));
+        updateExamProgressUI();
+
+        if(qDur > 0 && qi===activeQIdx){
+          clearInterval(questionTimerInt);
+          qTmr.classList.remove("low");
+          qTmr.classList.add("done");
+          qTmr.textContent="✔";
+          activateQuestion(qi+1);
+        }
+      };
+      card.appendChild(opt);
+    });
+    qCards.push(card);
+    qBox.appendChild(card);
+  });
+
+  if(curQuestions.length>0) activateQuestion(0);
+  updateExamProgressUI();
+
+  clearInterval(timerInt);
+  timeLeft = Number(teacherCfg.durationSec || 1800);
+  const badge=document.getElementById("tmr-badge");
+  badge.classList.remove("low");
+  const initM=String(Math.floor(timeLeft/60)).padStart(2,"0");
+  const initS=String(Math.max(0,timeLeft)%60).padStart(2,"0");
+  document.getElementById("ex-timer").textContent=`${initM}:${initS}`;
+
+  timerInt=setInterval(()=>{
+    timeLeft--;
+    const m=String(Math.floor(Math.max(0,timeLeft)/60)).padStart(2,"0");
+    const s=String(Math.max(0,timeLeft)%60).padStart(2,"0");
+    document.getElementById("ex-timer").textContent=`${m}:${s}`;
+    if(timeLeft<=120) badge.classList.add("low");
+    if(timeLeft<=0) submitExam(false, true);
+  },1000);
+
+  goStep("step-exam");
+}
+
+function buildSimpleReport(sub, gradeName, stuCode, modelLabel, pct, score, qs, answers){
+  const totalQ = Array.isArray(qs) ? qs.length : 0;
+  let badgeTitle="", overview="", strength="";
+
+  if(pct >= 80){
+    badgeTitle = "🌟 المستوى قوي وفهمك ممتاز";
+    overview = "مستواك قوي وفهمك ممتاز، إجاباتك تدل على تركيز عالٍ واستيعاب جيد جداً للأفكار.";
+    strength = "فهم ممتاز للدروس وأداء قوي في حل الأسئلة بدقة.";
+  }else if(pct >= 50){
+    badgeTitle = "🌟 مستوى جيد وفهمك ممتاز";
+    overview = "أنت فاهم الدرس بشكل جيد ومستواك كويس في حل الأسئلة، استمر على هذا الأداء الطيب.";
+    strength = "استيعاب جيد للأفكار وتجاوب مميز في حل الأسئلة.";
+  }else{
+    badgeTitle = "🌟 مستوى طيب وفهم جيد";
+    overview = "أنت فاهم أساسيات الدرس وكويس في حل الأسئلة، ومع الاستمرار سيزداد مستواك قوة وتفوقاً.";
+    strength = "فهم جيد لأفكار المادة وتفاعل إيجابي مع أسئلة النموذج.";
+  }
+
+  const gradeLinePlain = teacherCfg.showGrades ? `\n• الدرجة: ${score} من ${totalQ} (${pct}%)` : "";
+
+  lastReportPlainText =
+`📋 تقرير المستوى / كود ${stuCode}
+• الصف: ${gradeName}
+• المادة: ${sub} (${modelLabel})${gradeLinePlain}
+• التقييم العام: ${badgeTitle} — ${overview}
+• ملخص المستوى: ${strength}`;
+
+  let gradeCardHtml = "";
+  if(teacherCfg.showGrades){
+    gradeCardHtml = `
+      <div class="grade-score-card">
+        <div class="grade-score-lbl">🎯 درجة الامتحان</div>
+        <div class="grade-score-val">${score} <span>من ${totalQ}</span></div>
+        <div class="grade-score-pct">النسبة المئوية: ${pct}%</div>
+      </div>
+    `;
+  }
+
+  let reviewHtml = "";
+  if(teacherCfg.showCorrectWrong && Array.isArray(qs) && qs.length > 0){
+    const wrongCount = totalQ - score;
+    const itemsHtml = qs.map((q, idx) => {
+      const chosenIdx = answers[idx];
+      const isCorrect = (chosenIdx === q.c);
+      const chosenTxt = (chosenIdx !== null && chosenIdx !== undefined && q.o[chosenIdx] !== undefined)
+        ? q.o[chosenIdx]
+        : "لم تتم الإجابة";
+      const correctTxt = q.o[q.c];
+      return `
+        <div class="rev-q-item ${isCorrect ? '' : 'is-wrong'}">
+          <div class="rev-q-top">
+            <div class="rev-q-title">${idx + 1}. ${q.q}</div>
+            <span class="rev-badge ${isCorrect ? 'ok' : 'bad'}">${isCorrect ? '✅ صحيحة' : '❌ خطأ'}</span>
+          </div>
+          <div class="rev-ans-line ${isCorrect ? 'ok-txt' : 'bad-txt'}">• إجابتك: ${chosenTxt}</div>
+          ${!isCorrect ? `<div class="rev-ans-line ok-txt">• الإجابة الصحيحة: ${correctTxt}</div>` : ''}
+          ${q.e ? `<div class="rev-exp">💡 ${q.e}</div>` : ''}
+        </div>
+      `;
+    }).join("");
+
+    reviewHtml = `
+      <div class="rev-section">
+        <div class="rev-sec-head">
+          <span class="rev-sec-title">📝 مراجعة الأسئلة الصحيحة والخطأ</span>
+          <div class="rev-counts">
+            <span class="rev-cnt-ok">✅ صح: ${score}</span>
+            <span class="rev-cnt-err">❌ خطأ: ${wrongCount}</span>
+          </div>
+        </div>
+        ${itemsHtml}
+      </div>
+    `;
+  }
+
+  const box = document.getElementById("student-report-box");
+  box.innerHTML = `
+    ${gradeCardHtml}
+    <div class="rep-badge-row"><span class="rep-badge">${badgeTitle}</span></div>
+    <div class="rep-item"><strong>🌟 التقييم العام</strong>${overview}</div>
+    <div class="rep-item strong"><strong>💪 ملخص المستوى</strong>${strength}</div>
+    ${reviewHtml}
+    <div class="rep-actions-grid">
+      <button type="button" class="btn-copy-rep" id="btn-copy-report">📋 نسخ التقرير</button>
+      <button type="button" class="btn-wa-rep" id="btn-wa-report">📲 إرسال واتساب</button>
+    </div>
+  `;
+
+  document.getElementById("btn-copy-report").onclick = () => {
+    const btn = document.getElementById("btn-copy-report");
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(lastReportPlainText).then(()=>{
+        btn.textContent = "✅ تم النسخ!";
+        setTimeout(()=>{ btn.textContent = "📋 نسخ التقرير"; }, 2000);
+      });
+    }
+  };
+
+  document.getElementById("btn-wa-report").onclick = () => {
+    const url = "https://wa.me/?text=" + encodeURIComponent(lastReportPlainText);
+    window.open(url, "_blank");
+  };
+}
+
+function submitExam(forcedByExit=false, timeExpired=false){
+  // التحقق من إلزامية الأسئلة عند التسليم اليدوي
+  if(!forcedByExit && !timeExpired && teacherCfg.allRequired){
+    const firstMissingIdx = curQuestions.findIndex((_, idx) => !qExpired[idx] && userAns[idx] === null);
+    if(firstMissingIdx !== -1){
+      const strip = document.getElementById("unanswered-strip");
+      strip.textContent = `📌 جميع الأسئلة إجبارية! يرجى الإجابة على السؤال رقم (${firstMissingIdx + 1}) قبل تسليم الامتحان.`;
+      strip.classList.remove("hide");
+      const targetCard = qCards[firstMissingIdx];
+      if(targetCard){
+        targetCard.classList.remove("hide");
+        targetCard.classList.add("highlight-req");
+        targetCard.scrollIntoView({behavior:"smooth", block:"center"});
+      }
+      return;
+    }
+  }
+
+  isExamActive=false;
+  clearInterval(timerInt);
+  clearInterval(questionTimerInt);
+  if(!forcedByExit){
+    stopSiren();
+    document.getElementById("exit-modal").classList.add("hide");
+    document.getElementById("privacy-shield").classList.add("hide");
+    playSuccessChime();
+    launchConfetti();
+  }
+
+  document.getElementById("ok-banner").classList.toggle("hide", forcedByExit);
+  document.getElementById("closed-banner").classList.toggle("hide", !forcedByExit);
+
+  const qs=curQuestions;
+  let score=0;
+  qs.forEach((q,i)=>{if(userAns[i]===q.c)score++;});
+  const pct=Math.round((score/qs.length)*100);
+  const labelNum = selModel<=20 ? `نموذج ${selModel}` : (selModel<=50 ? `امتحان ${selModel-20}` : `إضافي ${selModel-50}`);
+
+  saveSolved(`${curCode}_${selGrade.id}_${selSub}_${selModel}`, {done:true});
+
+  document.getElementById("hero-stu-title").textContent = `📋 تقرير المستوى / كود ${curCode}`;
+  document.getElementById("res-meta").textContent = `${selSub} (${labelNum}) • ${selGrade.name}`;
+
+  buildSimpleReport(selSub, selGrade.name, curCode, labelNum, pct, score, qs, userAns);
+
+  goStep("step-result");
+}
+
+// ===== كماليات الطالب (الوضع الليلي + تكبير/تصغير الخط + الصوت) =====
+document.getElementById("btn-theme-toggle").onclick = () => {
+  studentPrefs.darkMode = !studentPrefs.darkMode;
+  saveStudentPrefs();
+  playSoftTap();
+};
+document.getElementById("btn-font-up").onclick = () => {
+  studentPrefs.qScale = Math.min(1.3, Number(((studentPrefs.qScale || 1) + 0.1).toFixed(2)));
+  saveStudentPrefs();
+  playSoftTap();
+};
+document.getElementById("btn-font-down").onclick = () => {
+  studentPrefs.qScale = Math.max(0.85, Number(((studentPrefs.qScale || 1) - 0.1).toFixed(2)));
+  saveStudentPrefs();
+  playSoftTap();
+};
+document.getElementById("btn-click-sfx").onclick = () => {
+  studentPrefs.clickSfx = !studentPrefs.clickSfx;
+  saveStudentPrefs();
+  if(studentPrefs.clickSfx) playSoftTap();
+};
+
+// ===== بوابة الرقم السري ولوحة إعدادات المستر + بنك الأسئلة =====
+let qbSelectedGradeId = 1;
+let qbSelectedSub = "";
+
+function openTeacherPinPrompt(){
+  const pinInp = document.getElementById("teacher-pin-inp");
+  const pinErr = document.getElementById("teacher-pin-err");
+  pinInp.value = "";
+  pinErr.classList.add("hide");
+  document.getElementById("teacher-pin-modal").classList.remove("hide");
+  setTimeout(()=>pinInp.focus(), 120);
+}
+
+function verifyTeacherPin(){
+  const entered = normDigits(document.getElementById("teacher-pin-inp").value);
+  const pinErr = document.getElementById("teacher-pin-err");
+  if(entered !== String(teacherCfg.pin)){
+    pinErr.textContent = "⛔ هذا القسم مخصص للمستر فقط وليس للطلاب";
+    pinErr.classList.remove("hide");
+    document.getElementById("teacher-pin-inp").value = "";
+    document.getElementById("teacher-pin-inp").focus();
+    return;
+  }
+  pinErr.classList.add("hide");
+  document.getElementById("teacher-pin-modal").classList.add("hide");
+  switchTeacherTab("settings");
+  renderTeacherExamSettings();
+  renderQuestionBankManager();
+  document.getElementById("teacher-modal").classList.remove("hide");
+}
+
+function switchTeacherTab(tabName){
+  const isSettings = (tabName === "settings");
+  document.getElementById("tab-exam-settings").classList.toggle("act", isSettings);
+  document.getElementById("tab-qbank-manager").classList.toggle("act", !isSettings);
+  document.getElementById("panel-exam-settings").classList.toggle("hide", !isSettings);
+  document.getElementById("panel-qbank-manager").classList.toggle("hide", isSettings);
+}
+
+document.getElementById("tab-exam-settings").onclick = () => switchTeacherTab("settings");
+document.getElementById("tab-qbank-manager").onclick = () => {
+  switchTeacherTab("qbank");
+  renderQuestionBankManager();
+};
+
+function renderTeacherExamSettings(){
+  const lockBtn = document.getElementById("ctrl-platform-lock");
+  lockBtn.textContent = teacherCfg.platformLocked ? "🔒 مغلقة" : "🔓 مفتوحة";
+  lockBtn.className = "tp-toggle " + (teacherCfg.platformLocked ? "tp-off" : "tp-on");
+  document.getElementById("ctrl-lock-reason").value = teacherCfg.lockReason || "";
+
+  const startScrBtn = document.getElementById("ctrl-start-screen");
+  if(startScrBtn){
+    const enabled = teacherCfg.startScreenEnabled !== false;
+    startScrBtn.textContent = enabled ? "✅ مفعلة" : "متوقفة";
+    startScrBtn.className = "tp-toggle " + (enabled ? "tp-on" : "tp-warn");
+  }
+
+  document.getElementById("ctrl-duration").value = String(teacherCfg.durationSec || 1800);
+
+  const reqBtn = document.getElementById("ctrl-all-required");
+  reqBtn.textContent = teacherCfg.allRequired ? "✅ إجبارية (إلزام الكل)" : "اختيارية";
+  reqBtn.className = "tp-toggle " + (teacherCfg.allRequired ? "tp-on" : "tp-warn");
+
+  document.getElementById("ctrl-q-duration").value = String(teacherCfg.qDurationSec ?? 60);
+  document.getElementById("ctrl-q-count").value = String(teacherCfg.qCount || 10);
+
+  const shufBtn = document.getElementById("ctrl-shuffle-qs");
+  shufBtn.textContent = teacherCfg.shuffleQs ? "🔀 عشوائي لكل طالب" : "📋 ترتيب ثابت";
+  shufBtn.className = "tp-toggle " + (teacherCfg.shuffleQs ? "tp-on" : "tp-warn");
+
+  document.getElementById("ctrl-exit-alarm").value = String(teacherCfg.strictnessLimit || 2);
+
+  const sirenBtn = document.getElementById("ctrl-siren-sound");
+  sirenBtn.textContent = teacherCfg.sirenSound ? "🚨 صفارة مفعلة" : "🔇 صامت (بدون صفارة)";
+  sirenBtn.className = "tp-toggle " + (teacherCfg.sirenSound ? "tp-on" : "tp-off");
+
+  const copyBtn = document.getElementById("ctrl-anti-copy");
+  copyBtn.textContent = teacherCfg.antiCopy ? "مفعل" : "متوقف";
+  copyBtn.className = "tp-toggle " + (teacherCfg.antiCopy ? "tp-on" : "tp-off");
+
+  const gradesBtn = document.getElementById("ctrl-show-grades");
+  if(gradesBtn){
+    const sg = !!teacherCfg.showGrades;
+    gradesBtn.textContent = sg ? "✅ مفعلة (تظهر الدرجة)" : "🙈 مخفية";
+    gradesBtn.className = "tp-toggle " + (sg ? "tp-on" : "tp-off");
+  }
+
+  const ansBtn = document.getElementById("ctrl-show-answers");
+  if(ansBtn){
+    const sa = !!teacherCfg.showCorrectWrong;
+    ansBtn.textContent = sa ? "✅ مفعلة (تظهر المراجعة)" : "🙈 مخفية";
+    ansBtn.className = "tp-toggle " + (sa ? "tp-on" : "tp-off");
+  }
+
+  document.getElementById("stat-solved-cnt").textContent = String(Object.keys(solvedMap).length);
+  document.getElementById("stat-custom-cnt").textContent = String(customBank.length);
+}
+
+function renderQuestionBankManager(){
+  const selEl = document.getElementById("qb-grade-select");
+  selEl.innerHTML = BASE_GRADES.map(g => `<option value="${g.id}">${g.ico} ${g.name}</option>`).join("");
+  selEl.value = String(qbSelectedGradeId);
+
+  const chipsBox = document.getElementById("qb-grade-chips");
+  chipsBox.innerHTML = BASE_GRADES.map(g => `
+    <button type="button" class="qb-g-chip ${g.id===qbSelectedGradeId?'act':''}" data-gid="${g.id}">${g.short}</button>
+  `).join("");
+
+  chipsBox.querySelectorAll(".qb-g-chip").forEach(ch => {
+    ch.onclick = () => {
+      qbSelectedGradeId = Number(ch.dataset.gid);
+      qbSelectedSub = "";
+      renderQuestionBankManager();
+    };
+  });
+
+  const activeGrade = BASE_GRADES.find(g => g.id === qbSelectedGradeId) || BASE_GRADES[0];
+
+  if(!qbSelectedSub){
+    document.getElementById("qb-subjects-list-view").classList.remove("hide");
+    document.getElementById("qb-subject-detail-view").classList.add("hide");
+
+    const listBox = document.getElementById("qb-sub-list-box");
+    listBox.innerHTML = activeGrade.subs.map(sub => {
+      const meta = SUB_META[sub] || {ico:"📘"};
+      const allQs = getCombinedBankFor(activeGrade, sub);
+      const activeCount = allQs.filter(x => !x.disabled).length;
+      return `
+        <div class="qb-sub-row">
+          <div class="qb-sub-info">
+            <span class="qb-sub-ico">${meta.ico}</span>
+            <div>
+              <div class="qb-sub-name">${sub}</div>
+              <div class="qb-sub-cnt">${activeCount} سؤال متاح في البنك</div>
+            </div>
+          </div>
+          <div class="qb-sub-acts">
+            <button type="button" class="qb-btn-view" data-sub="${sub}">👁️ الأسئلة</button>
+            <button type="button" class="qb-btn-add" data-sub="${sub}">➕ إضافة</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    listBox.querySelectorAll(".qb-btn-view").forEach(btn => {
+      btn.onclick = () => {
+        qbSelectedSub = btn.dataset.sub;
+        renderQuestionBankDetail(false);
+      };
+    });
+    listBox.querySelectorAll(".qb-btn-add").forEach(btn => {
+      btn.onclick = () => {
+        qbSelectedSub = btn.dataset.sub;
+        renderQuestionBankDetail(true);
+      };
+    });
+  }else{
+    renderQuestionBankDetail(false);
+  }
+}
+
+document.getElementById("qb-grade-select").onchange = (e) => {
+  qbSelectedGradeId = Number(e.target.value);
+  qbSelectedSub = "";
+  renderQuestionBankManager();
+};
+
+function renderQuestionBankDetail(openAddForm){
+  const activeGrade = BASE_GRADES.find(g => g.id === qbSelectedGradeId) || BASE_GRADES[0];
+  document.getElementById("qb-subjects-list-view").classList.add("hide");
+  document.getElementById("qb-subject-detail-view").classList.remove("hide");
+
+  const allQs = getCombinedBankFor(activeGrade, qbSelectedSub);
+  const activeCount = allQs.filter(x => !x.disabled).length;
+
+  document.getElementById("qb-detail-title").textContent = `📚 بنك ${qbSelectedSub} — ${activeGrade.name}`;
+  document.getElementById("qb-detail-sub").textContent = `إجمالي الأسئلة المفعّلة: ${activeCount} سؤالاً`;
+
+  const formBox = document.getElementById("qb-add-form");
+  if(openAddForm){
+    formBox.classList.remove("hide");
+  }
+
+  const qListBox = document.getElementById("qb-questions-list-box");
+  const letters = ["أ","ب","ج","د"];
+  qListBox.innerHTML = allQs.map((item, i) => `
+    <div class="qb-q-item ${item.isCustom?'is-custom':''} ${item.disabled?'is-disabled':''}">
+      <div class="qb-q-top">
+        <div class="qb-q-txt">${i+1}. ${item.q} ${item.isCustom?'<span style="color:#fbbf24;font-size:.72rem">(سؤال مضاف)</span>':''}</div>
+        ${item.isCustom
+          ? `<button type="button" class="tp-toggle tp-off btn-del-custom-q" data-id="${item.id}" style="padding:3px 8px;font-size:.7rem">حذف</button>`
+          : `<button type="button" class="tp-toggle ${item.disabled?'tp-off':'tp-on'} btn-tog-builtin-q" data-bkey="${item.bKey}" style="padding:3px 8px;font-size:.7rem">${item.disabled?'معطل':'مفعل'}</button>`
+        }
+      </div>
+      <div class="qb-opts-mini">
+        ${item.o.map((opt, oi) => `<div class="${oi===item.c?'qb-opt-ok':''}">${letters[oi]}) ${opt} ${oi===item.c?'✔':''}</div>`).join("")}
+      </div>
+    </div>
+  `).join("");
+
+  qListBox.querySelectorAll(".btn-del-custom-q").forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.id;
+      customBank = customBank.filter(x => String(x.id) !== String(id));
+      saveCustomBank();
+      applyTeacherCfgToUI();
+      renderQuestionBankDetail(false);
+    };
+  });
+
+  qListBox.querySelectorAll(".btn-tog-builtin-q").forEach(btn => {
+    btn.onclick = () => {
+      const k = btn.dataset.bkey;
+      if(disabledBankKeys[k]) delete disabledBankKeys[k];
+      else disabledBankKeys[k] = true;
+      saveDisabledBank();
+      applyTeacherCfgToUI();
+      renderQuestionBankDetail(false);
+    };
+  });
+}
+
+document.getElementById("btn-qb-toggle-add").onclick = () => {
+  document.getElementById("qb-add-form").classList.toggle("hide");
+};
+
+document.getElementById("btn-qb-back-list").onclick = () => {
+  qbSelectedSub = "";
+  document.getElementById("qb-add-form").classList.add("hide");
+  renderQuestionBankManager();
+};
+
+document.getElementById("btn-qb-save-q").onclick = () => {
+  const activeGrade = BASE_GRADES.find(g => g.id === qbSelectedGradeId) || BASE_GRADES[0];
+  const qTxt = document.getElementById("qb-new-q").value.trim();
+  const o0 = document.getElementById("qb-opt-0").value.trim();
+  const o1 = document.getElementById("qb-opt-1").value.trim();
+  const o2 = document.getElementById("qb-opt-2").value.trim();
+  const o3 = document.getElementById("qb-opt-3").value.trim();
+  const cIdx = Number(document.getElementById("qb-correct-idx").value);
+  const scopeVal = document.getElementById("qb-scope-sel").value;
+  const expTxt = document.getElementById("qb-new-exp").value.trim();
+
+  if(!qTxt || !o0 || !o1 || !o2 || !o3){
+    alert("⚠️ يرجى كتابة السؤال والاختيارات الأربعة كاملة.");
+    return;
+  }
+
+  customBank.unshift({
+    id: Date.now() + "_" + Math.floor(Math.random()*1000),
+    gradeId: activeGrade.id,
+    stage: activeGrade.stage,
+    scope: scopeVal,
+    sub: qbSelectedSub,
+    q: qTxt,
+    o: [o0, o1, o2, o3],
+    c: cIdx,
+    e: expTxt || `الإجابة الصحيحة هي: ${[o0,o1,o2,o3][cIdx]}`
+  });
+  saveCustomBank();
+  applyTeacherCfgToUI();
+
+  document.getElementById("qb-new-q").value = "";
+  document.getElementById("qb-opt-0").value = "";
+  document.getElementById("qb-opt-1").value = "";
+  document.getElementById("qb-opt-2").value = "";
+  document.getElementById("qb-opt-3").value = "";
+  document.getElementById("qb-new-exp").value = "";
+  document.getElementById("qb-add-form").classList.add("hide");
+
+  renderQuestionBankDetail(false);
+};
+
+// ===== أحداث إعدادات المستر =====
+document.getElementById("ctrl-platform-lock").onclick = () => {
+  teacherCfg.lockReason = document.getElementById("ctrl-lock-reason").value.trim() || "المنصة مغلقة حالياً";
+  teacherCfg.platformLocked = !teacherCfg.platformLocked;
+  saveTeacherCfg(teacherCfg.platformLocked ? "🔒 تم إغلاق المنصة" : "🔓 تم فتح المنصة");
+  renderTeacherExamSettings();
+};
+document.getElementById("ctrl-lock-reason").oninput = (e) => {
+  teacherCfg.lockReason = e.target.value.trim();
+  saveTeacherCfg();
+};
+document.getElementById("ctrl-start-screen").onclick = () => {
+  teacherCfg.startScreenEnabled = !(teacherCfg.startScreenEnabled !== false);
+  saveTeacherCfg(teacherCfg.startScreenEnabled ? "🚀 تم تفعيل صفحة بدء الامتحان" : "تم إيقاف صفحة بدء الامتحان");
+  renderTeacherExamSettings();
+};
+document.getElementById("ctrl-duration").onchange = (e) => {
+  teacherCfg.durationSec = Number(e.target.value);
+  saveTeacherCfg(`⏱️ مدة الامتحان الآن: ${formatDurationArabic(teacherCfg.durationSec)}`);
+};
+document.getElementById("ctrl-all-required").onclick = () => {
+  teacherCfg.allRequired = !teacherCfg.allRequired;
+  saveTeacherCfg(teacherCfg.allRequired ? "✅ تم تفعيل إلزامية جميع الأسئلة" : "تم جعل الأسئلة اختيارية");
+  renderTeacherExamSettings();
+};
+document.getElementById("ctrl-q-duration").onchange = (e) => {
+  teacherCfg.qDurationSec = Number(e.target.value);
+  saveTeacherCfg("⏳ تم تحديث تايمر كل سؤال");
+};
+document.getElementById("ctrl-q-count").onchange = (e) => {
+  teacherCfg.qCount = Number(e.target.value);
+  saveTeacherCfg("🔢 تم تحديث عدد الأسئلة");
+};
+document.getElementById("ctrl-shuffle-qs").onclick = () => {
+  teacherCfg.shuffleQs = !teacherCfg.shuffleQs;
+  saveTeacherCfg(teacherCfg.shuffleQs ? "🔀 تم تفعيل الترتيب العشوائي" : "📋 تم تثبيت ترتيب الأسئلة");
+  renderTeacherExamSettings();
+};
+document.getElementById("ctrl-show-grades").onclick = () => {
+  teacherCfg.showGrades = !teacherCfg.showGrades;
+  saveTeacherCfg(teacherCfg.showGrades ? "🎯 تم تفعيل عرض الدرجات للطالب" : "🙈 تم إخفاء الدرجات عن الطالب");
+  renderTeacherExamSettings();
+};
+document.getElementById("ctrl-show-answers").onclick = () => {
+  teacherCfg.showCorrectWrong = !teacherCfg.showCorrectWrong;
+  saveTeacherCfg(teacherCfg.showCorrectWrong ? "✅ تم تفعيل عرض الأسئلة الصحيحة والخطأ" : "🙈 تم إخفاء مراجعة الأسئلة");
+  renderTeacherExamSettings();
+};
+document.getElementById("ctrl-exit-alarm").onchange = (e) => {
+  teacherCfg.strictnessLimit = Number(e.target.value);
+  saveTeacherCfg("🚨 تم تحديث نظام إنذار الخروج");
+};
+document.getElementById("ctrl-siren-sound").onclick = () => {
+  teacherCfg.sirenSound = !teacherCfg.sirenSound;
+  if(!teacherCfg.sirenSound) stopSiren();
+  saveTeacherCfg(teacherCfg.sirenSound ? "🚨 تم تفعيل صوت الصفارة" : "🔇 تم كتم صوت الصفارة");
+  renderTeacherExamSettings();
+};
+document.getElementById("btn-test-siren").onclick = () => {
+  startSiren(true);
+  setTimeout(()=> stopSiren(), 1400);
+};
+document.getElementById("ctrl-anti-copy").onclick = () => {
+  teacherCfg.antiCopy = !teacherCfg.antiCopy;
+  saveTeacherCfg(teacherCfg.antiCopy ? "🛡️ تم تفعيل منع التصوير والنسخ" : "تم إيقاف منع النسخ");
+  renderTeacherExamSettings();
+};
+document.getElementById("btn-copy-all-codes").onclick = () => {
+  const codes = [];
+  for(let k = MIN_STU_CODE; k <= MAX_STU_CODE; k++) codes.push(String(k));
+  const txt = codes.join("\n");
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(()=> showSettingsToast("📋 تم نسخ جميع الأكواد (100001 إلى 100800)"));
+  }else{
+    showSettingsToast("🎫 الأكواد: من 100001 إلى 100800");
+  }
+};
+document.getElementById("btn-reset-solved").onclick = () => {
+  solvedMap = {};
+  try{localStorage.removeItem("home_exams_solved_v1");}catch(e){}
+  renderTeacherExamSettings();
+  showSettingsToast("🔄 تم تصفير سجل حلول الطلاب بنجاح");
+};
+document.getElementById("btn-save-new-pin").onclick = () => {
+  const newPin = normDigits(document.getElementById("ctrl-new-pin").value);
+  if(newPin.length < 4){
+    showSettingsToast("⚠️ اكتب رقماً سرياً من 4 أرقام على الأقل");
+    return;
+  }
+  teacherCfg.pin = newPin;
+  document.getElementById("ctrl-new-pin").value = "";
+  saveTeacherCfg("🔑 تم تغيير الرقم السري للمستر");
+};
+
+document.getElementById("btn-verify-pin").onclick = verifyTeacherPin;
+document.getElementById("teacher-pin-inp").addEventListener("keydown", (e) => {
+  if(e.key === "Enter") verifyTeacherPin();
+});
+document.getElementById("btn-cancel-pin").onclick = () => document.getElementById("teacher-pin-modal").classList.add("hide");
+document.getElementById("btn-close-teacher-modal").onclick = () => {
+  stopSiren();
+  document.getElementById("teacher-modal").classList.add("hide");
+};
+document.getElementById("btn-external-teacher").onclick = openTeacherPinPrompt;
+if(window.location.hash === "#master") openTeacherPinPrompt();
+
+document.getElementById("btn-start-exam-now").onclick = () => {
+  unlockAudio();
+  playSoftTap();
+  startExam(selSub, selModel);
+};
+document.getElementById("btn-back-from-start").onclick = () => {
+  playSoftTap();
+  renderModelsGrid();
+  goStep("step-models");
+};
+
+document.getElementById("btn-submit").onclick=()=>submitExam(false, false);
+document.getElementById("btn-back-grades").onclick=()=>goStep("step-grades");
+document.getElementById("btn-back-code").onclick=()=>{ document.getElementById("stu-code").value=""; goStep("step-code"); };
+document.getElementById("btn-back-to-subs").onclick=()=>goStep("step-subjects");
+document.getElementById("btn-back-models").onclick=()=>{ isExamActive=false; stopSiren(); clearInterval(timerInt); clearInterval(questionTimerInt); renderModelsGrid(); goStep("step-models"); };
+document.getElementById("btn-other-model").onclick=()=>{ renderModelsGrid(); goStep("step-models"); };
+document.getElementById("btn-other-sub").onclick=()=>goStep("step-subjects");
+document.getElementById("btn-home").onclick=()=>goStep("step-grades");
+
+applyStudentPrefsToUI();
+applyTeacherCfgToUI();
+</script>
+</body>
+</html>
