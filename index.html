@@ -174,40 +174,37 @@ body.dark-mode .opt.sel{color:#93c5fd;background:rgba(59,130,246,.22)}
 .opt.sel .rad{border-color:#2563eb;background:#2563eb}
 .opt.sel .rad::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
 
-/* شاشة النتيجة والتقرير */
+/* شاشة النتيجة والدرجات والأسئلة الصح والخطأ */
 .ok-banner{background:#f0fdf4;border:2px solid #22c55e;color:#15803d;border-radius:16px;padding:14px;text-align:center;font-size:1.12rem;font-weight:900;margin-bottom:14px}
 .closed-banner{background:#fef2f2;border:2px solid #ef4444;color:#991b1b;border-radius:16px;padding:14px;text-align:center;font-size:1rem;font-weight:900;margin-bottom:14px}
 
-.report-header-card{background:linear-gradient(135deg,#0f172a 0%,#1d4ed8 60%,#2563eb 100%);color:#fff;border-radius:18px;padding:18px 14px;text-align:center;margin-bottom:14px;border-bottom:4px solid #f59e0b}
-.report-header-card h2{font-size:1.26rem;font-weight:900;margin-bottom:4px}
+.report-header-card{background:linear-gradient(135deg,#0f172a 0%,#1d4ed8 60%,#2563eb 100%);color:#fff;border-radius:18px;padding:16px 14px;text-align:center;margin-bottom:14px;border-bottom:4px solid #f59e0b}
+.report-header-card h2{font-size:1.24rem;font-weight:900;margin-bottom:4px}
 .report-header-card p{font-size:.9rem;color:#dbeafe;font-weight:800}
 
 .rep-card{background:var(--bg-soft);border:2px solid #93c5fd;border-radius:18px;padding:14px;margin-bottom:16px}
-.rep-badge-row{text-align:center;margin-bottom:12px}
-.rep-badge{display:inline-block;background:#0f766e;color:#fff;font-size:.9rem;font-weight:900;padding:6px 15px;border-radius:99px}
-.rep-item{background:var(--bg-card);border-radius:14px;padding:12px 14px;margin-bottom:9px;border-right:5px solid #2563eb;font-size:.95rem;line-height:1.6;color:var(--text-sub);font-weight:700}
-.rep-item strong{display:block;font-size:1.03rem;font-weight:900;margin-bottom:3px;color:var(--text-main)}
-.rep-item.strong{border-right-color:#16a34a}
 
 /* بطاقة الدرجات ومراجعة الأسئلة الصحيحة والخطأ */
-.grade-score-card{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;border-radius:16px;padding:14px 12px;text-align:center;margin-bottom:12px;border:2px solid #93c5fd;box-shadow:0 6px 16px rgba(37,99,235,.22)}
-.grade-score-lbl{font-size:.86rem;font-weight:800;color:#dbeafe;margin-bottom:2px}
-.grade-score-val{font-size:1.75rem;font-weight:900;color:#fde047;line-height:1.2}
-.grade-score-val span{font-size:1.05rem;color:#fff;font-weight:800}
-.grade-score-pct{display:inline-block;margin-top:5px;background:rgba(255,255,255,.16);padding:3px 12px;border-radius:99px;font-size:.84rem;font-weight:900;color:#fff}
+.grade-score-card{color:#fff;border-radius:18px;padding:18px 14px;text-align:center;margin-bottom:14px;border:2.5px solid rgba(255,255,255,.45);box-shadow:0 8px 20px rgba(15,23,42,.22)}
+.grade-score-lbl{font-size:.9rem;font-weight:900;color:rgba(255,255,255,.92);margin-bottom:4px}
+.grade-score-val{font-size:2.05rem;font-weight:900;color:#fff;line-height:1.2;text-shadow:0 2px 6px rgba(0,0,0,.22)}
+.grade-score-val span{font-size:1.12rem;color:rgba(255,255,255,.92);font-weight:800}
+.grade-score-meta{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.grade-score-pct{background:rgba(0,0,0,.24);padding:4px 13px;border-radius:99px;font-size:.86rem;font-weight:900;color:#fff}
+.grade-level-pill{background:#fff;color:#0f172a;padding:4px 14px;border-radius:99px;font-size:.88rem;font-weight:900;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 
-.rev-section{margin-top:12px;border-top:2px dashed var(--border-col);padding-top:12px}
+.rev-section{margin-top:6px}
 .rev-sec-head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:10px;flex-wrap:wrap}
-.rev-sec-title{font-size:1rem;font-weight:900;color:var(--text-main)}
-.rev-counts{display:flex;gap:6px;font-size:.78rem;font-weight:900}
-.rev-cnt-ok{background:#dcfce7;color:#166534;padding:3px 9px;border-radius:99px}
-.rev-cnt-err{background:#fee2e2;color:#991b1b;padding:3px 9px;border-radius:99px}
-.rev-q-item{background:var(--bg-card);border:1.5px solid var(--border-col);border-right:5px solid #16a34a;border-radius:13px;padding:11px 12px;margin-bottom:9px;font-size:.88rem;line-height:1.55}
+.rev-sec-title{font-size:1.02rem;font-weight:900;color:var(--text-main)}
+.rev-counts{display:flex;gap:6px;font-size:.8rem;font-weight:900}
+.rev-cnt-ok{background:#dcfce7;color:#166534;padding:4px 10px;border-radius:99px}
+.rev-cnt-err{background:#fee2e2;color:#991b1b;padding:4px 10px;border-radius:99px}
+.rev-q-item{background:var(--bg-card);border:1.5px solid var(--border-col);border-right:5px solid #16a34a;border-radius:13px;padding:11px 12px;margin-bottom:9px;font-size:.89rem;line-height:1.55}
 .rev-q-item.is-wrong{border-right-color:#dc2626;background:rgba(254,242,242,.45)}
 body.dark-mode .rev-q-item.is-wrong{background:rgba(127,29,29,.18)}
 .rev-q-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px}
 .rev-q-title{font-weight:900;color:var(--text-main);flex:1}
-.rev-badge{font-size:.74rem;font-weight:900;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.rev-badge{font-size:.75rem;font-weight:900;padding:2px 9px;border-radius:99px;white-space:nowrap}
 .rev-badge.ok{background:#dcfce7;color:#15803d}
 .rev-badge.bad{background:#fee2e2;color:#b91c1c}
 .rev-ans-line{font-weight:800;color:var(--text-sub);margin-top:3px}
@@ -215,11 +212,21 @@ body.dark-mode .rev-q-item.is-wrong{background:rgba(127,29,29,.18)}
 body.dark-mode .rev-ans-line.ok-txt{color:#4ade80}
 .rev-ans-line.bad-txt{color:#dc2626}
 body.dark-mode .rev-ans-line.bad-txt{color:#f87171}
-.rev-exp{margin-top:5px;font-size:.82rem;color:var(--text-muted);background:var(--bg-soft);padding:6px 9px;border-radius:9px}
+.rev-exp{margin-top:6px;font-size:.82rem;color:var(--text-muted);background:var(--bg-soft);padding:6px 9px;border-radius:9px}
 
-.rep-actions-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.btn-copy-rep{width:100%;background:#16a34a;color:#fff;border:none;border-radius:13px;padding:13px 10px;font-size:.92rem;font-weight:900;cursor:pointer}
-.btn-wa-rep{width:100%;background:#0d9488;color:#fff;border:none;border-radius:13px;padding:13px 10px;font-size:.92rem;font-weight:900;cursor:pointer}
+/* دليل ألوان مستوى الطالب في الآخر */
+.level-legend-box{margin-top:16px;padding-top:14px;border-top:2px dashed var(--border-col)}
+.level-legend-title{font-size:1rem;font-weight:900;color:var(--text-main);margin-bottom:10px;text-align:center}
+.level-legend-list{display:grid;gap:8px}
+.lvl-row{background:var(--bg-card);border:1.5px solid var(--border-col);border-radius:13px;padding:10px 12px;display:flex;align-items:center;gap:10px;transition:transform .15s}
+.lvl-row.is-current{border-width:2.5px;transform:scale(1.01)}
+.lvl-swatch{width:28px;height:28px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.95rem;font-weight:900;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.lvl-info{flex:1;min-width:0}
+.lvl-top-line{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.lvl-name{font-size:.94rem;font-weight:900}
+.lvl-range{font-size:.76rem;font-weight:900;padding:2px 8px;border-radius:99px;color:#fff}
+.lvl-desc{font-size:.81rem;font-weight:700;color:var(--text-sub);margin-top:2px;line-height:1.45}
+.lvl-you-tag{font-size:.72rem;font-weight:900;background:#0f172a;color:#fde047;padding:2px 8px;border-radius:99px;white-space:nowrap}
 
 /* لوحة تحكم المستر */
 .teacher-modal-wrap{position:fixed;inset:0;background:rgba(2,6,23,.88);z-index:9990;overflow-y:auto;padding:16px 10px 40px;display:flex;justify-content:center;align-items:flex-start}
@@ -322,7 +329,7 @@ body.dark-mode .rev-ans-line.bad-txt{color:#f87171}
       <span id="theme-toggle-txt">الوضع الليلي</span>
     </button>
     <button type="button" id="btn-external-teacher" class="top-pill-btn teacher-btn" title="خاص بالمستر">
-      <span class="top-pill-ico">👑</span>
+      <span class="top-pill-ico">🎛️</span>
       <span>تحكم المستر</span>
     </button>
   </div>
@@ -458,19 +465,19 @@ body.dark-mode .rev-ans-line.bad-txt{color:#f87171}
         <div id="unanswered-strip" class="unanswered-strip hide"></div>
 
         <div style="display:grid;gap:10px;margin-top:16px">
-          <button type="button" id="btn-submit" class="btn-big">✅ تسليم الامتحان</button>
+          <button type="button" id="btn-submit" class="btn-big">✅ تسليم الامتحان وعرض الدرجة</button>
           <button type="button" id="btn-back-models" class="btn-o" style="width:100%">رجوع</button>
         </div>
       </div>
     </section>
 
-    <!-- الخطوة 6: النتيجة والتقرير -->
+    <!-- الخطوة 6: النتيجة والدرجات والأسئلة الصحيحة والخطأ وألوان المستوى -->
     <section id="step-result" class="hide">
       <div id="ok-banner" class="ok-banner">🎉 أحسنت! تم التسليم بنجاح</div>
       <div id="closed-banner" class="closed-banner hide">⚠️ تم إغلاق الامتحان فوراً بسبب تكرار محاولة الخروج وحفظ إجاباتك.</div>
 
       <div class="report-header-card">
-        <h2 id="hero-stu-title">📋 تقرير المستوى</h2>
+        <h2 id="hero-stu-title">🎯 نتيجة الامتحان</h2>
         <p id="res-meta"></p>
       </div>
 
@@ -505,7 +512,7 @@ body.dark-mode .rev-ans-line.bad-txt{color:#f87171}
 <div id="teacher-modal" class="teacher-modal-wrap hide" role="dialog" aria-modal="true">
   <div class="teacher-panel">
     <div class="tp-header">
-      <h3>👑 لوحة تحكم المستر</h3>
+      <h3>🎛️ لوحة تحكم المستر</h3>
       <button type="button" id="btn-close-teacher-modal" class="tp-close">إغلاق ✕</button>
     </div>
 
@@ -541,21 +548,6 @@ body.dark-mode .rev-ans-line.bad-txt{color:#f87171}
         <div class="tp-ctrl-row">
           <span>🔀 ترتيب الأسئلة والاختيارات:</span>
           <button type="button" id="ctrl-shuffle-qs" class="tp-toggle tp-on">🔀 عشوائي لكل طالب</button>
-        </div>
-      </div>
-
-      <!-- بطاقة: إعدادات النتيجة وتقرير الطالب -->
-      <div class="tp-group-card">
-        <div class="tp-sec-title"><span>📊 إعدادات النتيجة وتقرير الطالب</span></div>
-
-        <div class="tp-ctrl-row">
-          <span>🎯 عرض الدرجات للطالب:</span>
-          <button type="button" id="ctrl-show-grades" class="tp-toggle tp-off">🙈 مخفية</button>
-        </div>
-
-        <div class="tp-ctrl-row">
-          <span>✅ عرض الأسئلة الصحيحة والخطأ:</span>
-          <button type="button" id="ctrl-show-answers" class="tp-toggle tp-off">🙈 مخفية</button>
         </div>
       </div>
 
@@ -716,8 +708,8 @@ const DEFAULT_CFG = {
   strictnessLimit: 2,
   sirenSound: true,
   antiCopy: true,
-  showGrades: false,
-  showCorrectWrong: false
+  showGrades: true,
+  showCorrectWrong: true
 };
 
 let teacherCfg = JSON.parse(JSON.stringify(DEFAULT_CFG));
@@ -733,8 +725,8 @@ try{
   teacherCfg.allRequired = true;
   teacherCfg.qDurationSec = 60;
   teacherCfg.qCount = 30;
-  if(typeof teacherCfg.showGrades !== "boolean") teacherCfg.showGrades = false;
-  if(typeof teacherCfg.showCorrectWrong !== "boolean") teacherCfg.showCorrectWrong = false;
+  teacherCfg.showGrades = true;
+  teacherCfg.showCorrectWrong = true;
 
   const savedCustom = localStorage.getItem("elec_exams_custom_bank_v1");
   if(savedCustom) customBank = JSON.parse(savedCustom)||[];
@@ -796,6 +788,8 @@ function saveTeacherCfg(toastMsg){
   teacherCfg.allRequired = true;
   teacherCfg.qDurationSec = 60;
   teacherCfg.qCount = 30;
+  teacherCfg.showGrades = true;
+  teacherCfg.showCorrectWrong = true;
   try{localStorage.setItem("home_exams_teacher_cfg_v3", JSON.stringify(teacherCfg));}catch(e){}
   applyTeacherCfgToUI();
   if(toastMsg) showSettingsToast(toastMsg);
@@ -874,7 +868,6 @@ function applyTeacherCfgToUI(){
   const mainCard = document.getElementById("main-card");
   document.getElementById("locked-msg-title").textContent = (teacherCfg.lockReason && teacherCfg.lockReason.trim()) ? teacherCfg.lockReason.trim() : "المنصة مغلقة حالياً";
 
-  // تحديث شريط نظام الأسئلة داخل شاشة الامتحان وصفحة بدء الامتحان
   const modReqEl = document.getElementById("mod-preview-req");
   if(modReqEl) modReqEl.textContent = teacherCfg.allRequired ? "📌 جميع الأسئلة إجبارية" : "📋 الأسئلة اختيارية";
   updateStartScreenMeta();
@@ -1437,7 +1430,6 @@ let selGrade=null, curCode="", selSub="", selModel=1, activeFilter="all", curQue
 let userAns=[], timerInt=null, timeLeft=1800, questionTimerInt=null, activeQIdx=0, qTimeLeft=60, qCards=[], qExpired=[];
 let isExamActive=false, exitCount=0, lastExitTs=0, baseInnerW=window.innerWidth;
 let solvedMap={};
-let lastReportPlainText="";
 
 try{
   const saved=localStorage.getItem("home_exams_solved_v1");
@@ -1777,11 +1769,9 @@ function startExam(sub, modelNum){
 
   document.getElementById("ex-title").textContent=`${sub} — ${labelNum}`;
 
-  // تحديث شريط نظام الأسئلة داخل الامتحان فقط
   const modReqEl = document.getElementById("mod-preview-req");
   if(modReqEl) modReqEl.textContent = teacherCfg.allRequired ? "📌 جميع الأسئلة إجبارية" : "📋 الأسئلة اختيارية";
 
-  // تحديث العلامة المائية بدون الكود
   const bgWm = document.getElementById("exam-bg-wm");
   const wmLine = `الامتحانات الإلكترونية`;
   bgWm.innerHTML = Array(7).fill(`<span>${wmLine}</span>`).join("");
@@ -1809,7 +1799,7 @@ function startExam(sub, modelNum){
       note.id="all-q-done-note";
       note.className="ok-banner";
       note.style.marginTop="8px";
-      note.textContent='✅ اضغط "تسليم الامتحان" بالأسفل';
+      note.textContent='✅ اضغط "تسليم الامتحان وعرض الدرجة" بالأسفل';
       qBox.appendChild(note);
     }
   }
@@ -1933,108 +1923,155 @@ function startExam(sub, modelNum){
   goStep("step-exam");
 }
 
-function buildSimpleReport(sub, gradeName, stuCode, modelLabel, pct, score, qs, answers){
+// ===== مستويات الطالب والألوان المميزة لكل مستوى =====
+const STUDENT_LEVELS = [
+  {
+    key: "excellent",
+    name: "ممتاز",
+    colorName: "اللون الأخضر",
+    dot: "🟢",
+    color: "#16a34a",
+    bgGrad: "linear-gradient(135deg,#15803d,#16a34a)",
+    rangeTxt: "85% فأكثر",
+    minPct: 85,
+    desc: "يشير اللون الأخضر إلى مستوى ممتاز وإتقان كامل لأفكار الامتحان."
+  },
+  {
+    key: "vgood",
+    name: "جيد جداً",
+    colorName: "اللون الأزرق",
+    dot: "🔵",
+    color: "#2563eb",
+    bgGrad: "linear-gradient(135deg,#1d4ed8,#2563eb)",
+    rangeTxt: "من 75% إلى 84%",
+    minPct: 75,
+    desc: "يشير اللون الأزرق إلى مستوى جيد جداً وفهم قوي لمعظم الأسئلة."
+  },
+  {
+    key: "good",
+    name: "جيد",
+    colorName: "اللون البنفسجي",
+    dot: "🟣",
+    color: "#7c3aed",
+    bgGrad: "linear-gradient(135deg,#6d28d9,#7c3aed)",
+    rangeTxt: "من 65% إلى 74%",
+    minPct: 65,
+    desc: "يشير اللون البنفسجي إلى مستوى جيد واستيعاب مناسب لأساسيات الدرس."
+  },
+  {
+    key: "pass",
+    name: "مقبول",
+    colorName: "اللون البرتقالي",
+    dot: "🟠",
+    color: "#d97706",
+    bgGrad: "linear-gradient(135deg,#b45309,#d97706)",
+    rangeTxt: "من 50% إلى 64%",
+    minPct: 50,
+    desc: "يشير اللون البرتقالي إلى مستوى مقبول واجتياز الحد الأدنى مع الحاجة لمراجعة إضافية."
+  },
+  {
+    key: "weak",
+    name: "ضعيف",
+    colorName: "اللون الأحمر",
+    dot: "🔴",
+    color: "#dc2626",
+    bgGrad: "linear-gradient(135deg,#b91c1c,#dc2626)",
+    rangeTxt: "أقل من 50%",
+    minPct: 0,
+    desc: "يشير اللون الأحمر إلى مستوى ضعيف ويحتاج إلى إعادة مذاكرة الدرس وحل تدريبات أكثر."
+  }
+];
+
+function getStudentLevelInfo(pct){
+  for(const lvl of STUDENT_LEVELS){
+    if(pct >= lvl.minPct) return lvl;
+  }
+  return STUDENT_LEVELS[STUDENT_LEVELS.length - 1];
+}
+
+function buildExamResultView(pct, score, qs, answers){
   const totalQ = Array.isArray(qs) ? qs.length : 0;
-  let badgeTitle="", overview="", strength="";
+  const wrongCount = Math.max(0, totalQ - score);
+  const currentLvl = getStudentLevelInfo(pct);
 
-  if(pct >= 80){
-    badgeTitle = "🌟 المستوى قوي وفهمك ممتاز";
-    overview = "مستواك قوي وفهمك ممتاز، إجاباتك تدل على تركيز عالٍ واستيعاب جيد جداً للأفكار.";
-    strength = "فهم ممتاز للدروس وأداء قوي في حل الأسئلة بدقة.";
-  }else if(pct >= 50){
-    badgeTitle = "🌟 مستوى جيد وفهمك ممتاز";
-    overview = "أنت فاهم الدرس بشكل جيد ومستواك كويس في حل الأسئلة، استمر على هذا الأداء الطيب.";
-    strength = "استيعاب جيد للأفكار وتجاوب مميز في حل الأسئلة.";
-  }else{
-    badgeTitle = "🌟 مستوى طيب وفهم جيد";
-    overview = "أنت فاهم أساسيات الدرس وكويس في حل الأسئلة، ومع الاستمرار سيزداد مستواك قوة وتفوقاً.";
-    strength = "فهم جيد لأفكار المادة وتفاعل إيجابي مع أسئلة النموذج.";
-  }
+  const gradeCardHtml = `
+    <div class="grade-score-card" style="background:${currentLvl.bgGrad}">
+      <div class="grade-score-lbl">🎯 درجتك في الامتحان</div>
+      <div class="grade-score-val">${score} <span>من ${totalQ}</span></div>
+      <div class="grade-score-meta">
+        <span class="grade-score-pct">النسبة المئوية: ${pct}%</span>
+        <span class="grade-level-pill" style="color:${currentLvl.color}">${currentLvl.dot} مستواك: ${currentLvl.name}</span>
+      </div>
+    </div>
+  `;
 
-  const gradeLinePlain = teacherCfg.showGrades ? `\n• الدرجة: ${score} من ${totalQ} (${pct}%)` : "";
-
-  lastReportPlainText =
-`📋 تقرير المستوى / كود ${stuCode}
-• الصف: ${gradeName}
-• المادة: ${sub} (${modelLabel})${gradeLinePlain}
-• التقييم العام: ${badgeTitle} — ${overview}
-• ملخص المستوى: ${strength}`;
-
-  let gradeCardHtml = "";
-  if(teacherCfg.showGrades){
-    gradeCardHtml = `
-      <div class="grade-score-card">
-        <div class="grade-score-lbl">🎯 درجة الامتحان</div>
-        <div class="grade-score-val">${score} <span>من ${totalQ}</span></div>
-        <div class="grade-score-pct">النسبة المئوية: ${pct}%</div>
+  const itemsHtml = (Array.isArray(qs) ? qs : []).map((q, idx) => {
+    const chosenIdx = answers[idx];
+    const isCorrect = (chosenIdx === q.c);
+    const chosenTxt = (chosenIdx !== null && chosenIdx !== undefined && q.o[chosenIdx] !== undefined)
+      ? q.o[chosenIdx]
+      : "لم تتم الإجابة";
+    const correctTxt = q.o[q.c];
+    return `
+      <div class="rev-q-item ${isCorrect ? '' : 'is-wrong'}">
+        <div class="rev-q-top">
+          <div class="rev-q-title">${idx + 1}. ${q.q}</div>
+          <span class="rev-badge ${isCorrect ? 'ok' : 'bad'}">${isCorrect ? '✅ صحيحة' : '❌ خطأ'}</span>
+        </div>
+        <div class="rev-ans-line ${isCorrect ? 'ok-txt' : 'bad-txt'}">• إجابتك: ${chosenTxt}</div>
+        ${!isCorrect ? `<div class="rev-ans-line ok-txt">• الإجابة الصحيحة: ${correctTxt}</div>` : ''}
+        ${q.e ? `<div class="rev-exp">💡 ${q.e}</div>` : ''}
       </div>
     `;
-  }
+  }).join("");
 
-  let reviewHtml = "";
-  if(teacherCfg.showCorrectWrong && Array.isArray(qs) && qs.length > 0){
-    const wrongCount = totalQ - score;
-    const itemsHtml = qs.map((q, idx) => {
-      const chosenIdx = answers[idx];
-      const isCorrect = (chosenIdx === q.c);
-      const chosenTxt = (chosenIdx !== null && chosenIdx !== undefined && q.o[chosenIdx] !== undefined)
-        ? q.o[chosenIdx]
-        : "لم تتم الإجابة";
-      const correctTxt = q.o[q.c];
-      return `
-        <div class="rev-q-item ${isCorrect ? '' : 'is-wrong'}">
-          <div class="rev-q-top">
-            <div class="rev-q-title">${idx + 1}. ${q.q}</div>
-            <span class="rev-badge ${isCorrect ? 'ok' : 'bad'}">${isCorrect ? '✅ صحيحة' : '❌ خطأ'}</span>
-          </div>
-          <div class="rev-ans-line ${isCorrect ? 'ok-txt' : 'bad-txt'}">• إجابتك: ${chosenTxt}</div>
-          ${!isCorrect ? `<div class="rev-ans-line ok-txt">• الإجابة الصحيحة: ${correctTxt}</div>` : ''}
-          ${q.e ? `<div class="rev-exp">💡 ${q.e}</div>` : ''}
+  const reviewHtml = `
+    <div class="rev-section">
+      <div class="rev-sec-head">
+        <span class="rev-sec-title">📝 الأسئلة الصحيحة والخطأ</span>
+        <div class="rev-counts">
+          <span class="rev-cnt-ok">✅ صح: ${score}</span>
+          <span class="rev-cnt-err">❌ خطأ: ${wrongCount}</span>
         </div>
-      `;
-    }).join("");
+      </div>
+      ${itemsHtml}
+    </div>
+  `;
 
-    reviewHtml = `
-      <div class="rev-section">
-        <div class="rev-sec-head">
-          <span class="rev-sec-title">📝 مراجعة الأسئلة الصحيحة والخطأ</span>
-          <div class="rev-counts">
-            <span class="rev-cnt-ok">✅ صح: ${score}</span>
-            <span class="rev-cnt-err">❌ خطأ: ${wrongCount}</span>
+  const legendRowsHtml = STUDENT_LEVELS.map(lvl => {
+    const isCurr = (lvl.key === currentLvl.key);
+    return `
+      <div class="lvl-row ${isCurr ? 'is-current' : ''}" style="${isCurr ? `border-color:${lvl.color};box-shadow:0 0 0 2px ${lvl.color}33` : ''}">
+        <div class="lvl-swatch" style="background:${lvl.color}">${lvl.dot}</div>
+        <div class="lvl-info">
+          <div class="lvl-top-line">
+            <span class="lvl-name" style="color:${lvl.color}">${lvl.name} (${lvl.colorName})</span>
+            <div style="display:flex;align-items:center;gap:4px">
+              ${isCurr ? `<span class="lvl-you-tag">◀ مستواك الحالي</span>` : ''}
+              <span class="lvl-range" style="background:${lvl.color}">${lvl.rangeTxt}</span>
+            </div>
           </div>
+          <div class="lvl-desc">${lvl.desc}</div>
         </div>
-        ${itemsHtml}
       </div>
     `;
-  }
+  }).join("");
+
+  const legendHtml = `
+    <div class="level-legend-box">
+      <div class="level-legend-title">🎨 دليل ألوان مستوى الطالب</div>
+      <div class="level-legend-list">
+        ${legendRowsHtml}
+      </div>
+    </div>
+  `;
 
   const box = document.getElementById("student-report-box");
   box.innerHTML = `
     ${gradeCardHtml}
-    <div class="rep-badge-row"><span class="rep-badge">${badgeTitle}</span></div>
-    <div class="rep-item"><strong>🌟 التقييم العام</strong>${overview}</div>
-    <div class="rep-item strong"><strong>💪 ملخص المستوى</strong>${strength}</div>
     ${reviewHtml}
-    <div class="rep-actions-grid">
-      <button type="button" class="btn-copy-rep" id="btn-copy-report">📋 نسخ التقرير</button>
-      <button type="button" class="btn-wa-rep" id="btn-wa-report">📲 إرسال واتساب</button>
-    </div>
+    ${legendHtml}
   `;
-
-  document.getElementById("btn-copy-report").onclick = () => {
-    const btn = document.getElementById("btn-copy-report");
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(lastReportPlainText).then(()=>{
-        btn.textContent = "✅ تم النسخ!";
-        setTimeout(()=>{ btn.textContent = "📋 نسخ التقرير"; }, 2000);
-      });
-    }
-  };
-
-  document.getElementById("btn-wa-report").onclick = () => {
-    const url = "https://wa.me/?text=" + encodeURIComponent(lastReportPlainText);
-    window.open(url, "_blank");
-  };
 }
 
 function submitExam(forcedByExit=false, timeExpired=false){
@@ -2043,7 +2080,7 @@ function submitExam(forcedByExit=false, timeExpired=false){
     const firstMissingIdx = curQuestions.findIndex((_, idx) => !qExpired[idx] && userAns[idx] === null);
     if(firstMissingIdx !== -1){
       const strip = document.getElementById("unanswered-strip");
-      strip.textContent = `📌 جميع الأسئلة إجبارية! يرجى الإجابة على السؤال رقم (${firstMissingIdx + 1}) قبل تسليم الامتحان.`;
+      strip.textContent = `📌 جميع الأسئلة إجبارية! يرجى الإجابة على السؤال رقم (${firstMissingIdx + 1}) قبل تسليم الامتحان وعرض الدرجة.`;
       strip.classList.remove("hide");
       const targetCard = qCards[firstMissingIdx];
       if(targetCard){
@@ -2072,15 +2109,15 @@ function submitExam(forcedByExit=false, timeExpired=false){
   const qs=curQuestions;
   let score=0;
   qs.forEach((q,i)=>{if(userAns[i]===q.c)score++;});
-  const pct=Math.round((score/qs.length)*100);
+  const pct=qs.length>0 ? Math.round((score/qs.length)*100) : 0;
   const labelNum = selModel<=20 ? `نموذج ${selModel}` : (selModel<=50 ? `امتحان ${selModel-20}` : `إضافي ${selModel-50}`);
 
   saveSolved(`${curCode}_${selGrade.id}_${selSub}_${selModel}`, {done:true});
 
-  document.getElementById("hero-stu-title").textContent = `📋 تقرير المستوى / كود ${curCode}`;
+  document.getElementById("hero-stu-title").textContent = `🎯 نتيجة الامتحان / كود ${curCode}`;
   document.getElementById("res-meta").textContent = `${selSub} (${labelNum}) • ${selGrade.name}`;
 
-  buildSimpleReport(selSub, selGrade.name, curCode, labelNum, pct, score, qs, userAns);
+  buildExamResultView(pct, score, qs, userAns);
 
   goStep("step-result");
 }
@@ -2178,20 +2215,6 @@ function renderTeacherExamSettings(){
   const copyBtn = document.getElementById("ctrl-anti-copy");
   copyBtn.textContent = teacherCfg.antiCopy ? "مفعل" : "متوقف";
   copyBtn.className = "tp-toggle " + (teacherCfg.antiCopy ? "tp-on" : "tp-off");
-
-  const gradesBtn = document.getElementById("ctrl-show-grades");
-  if(gradesBtn){
-    const sg = !!teacherCfg.showGrades;
-    gradesBtn.textContent = sg ? "✅ مفعلة (تظهر الدرجة)" : "🙈 مخفية";
-    gradesBtn.className = "tp-toggle " + (sg ? "tp-on" : "tp-off");
-  }
-
-  const ansBtn = document.getElementById("ctrl-show-answers");
-  if(ansBtn){
-    const sa = !!teacherCfg.showCorrectWrong;
-    ansBtn.textContent = sa ? "✅ مفعلة (تظهر المراجعة)" : "🙈 مخفية";
-    ansBtn.className = "tp-toggle " + (sa ? "tp-on" : "tp-off");
-  }
 
   document.getElementById("stat-solved-cnt").textContent = String(Object.keys(solvedMap).length);
   document.getElementById("stat-custom-cnt").textContent = String(customBank.length);
@@ -2391,16 +2414,6 @@ document.getElementById("ctrl-start-screen").onclick = () => {
 document.getElementById("ctrl-shuffle-qs").onclick = () => {
   teacherCfg.shuffleQs = !teacherCfg.shuffleQs;
   saveTeacherCfg(teacherCfg.shuffleQs ? "🔀 تم تفعيل الترتيب العشوائي" : "📋 تم تثبيت ترتيب الأسئلة");
-  renderTeacherExamSettings();
-};
-document.getElementById("ctrl-show-grades").onclick = () => {
-  teacherCfg.showGrades = !teacherCfg.showGrades;
-  saveTeacherCfg(teacherCfg.showGrades ? "🎯 تم تفعيل عرض الدرجات للطالب" : "🙈 تم إخفاء الدرجات عن الطالب");
-  renderTeacherExamSettings();
-};
-document.getElementById("ctrl-show-answers").onclick = () => {
-  teacherCfg.showCorrectWrong = !teacherCfg.showCorrectWrong;
-  saveTeacherCfg(teacherCfg.showCorrectWrong ? "✅ تم تفعيل عرض الأسئلة الصحيحة والخطأ" : "🙈 تم إخفاء مراجعة الأسئلة");
   renderTeacherExamSettings();
 };
 document.getElementById("ctrl-exit-alarm").onchange = (e) => {
