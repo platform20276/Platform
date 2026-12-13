@@ -493,7 +493,7 @@ body.dark-mode .rev-ans-line.bad-txt{color:#f87171}
     <h3 style="color:#fcd34d;font-size:1.15rem;font-weight:900">دخول المستر</h3>
     <p style="font-size:.84rem;color:#cbd5e1;margin-top:4px">أدخل الرقم السري الخاص بالمستر</p>
     <div id="teacher-pin-err" class="pin-err hide" style="margin-top:10px">⛔ هذا القسم مخصص للمستر فقط وليس للطلاب</div>
-    <input type="password" id="teacher-pin-inp" class="pin-inp" inputmode="numeric" maxlength="8" placeholder="••••" autocomplete="off">
+    <input type="password" id="teacher-pin-inp" class="pin-inp" inputmode="numeric" maxlength="10" placeholder="•••••••" autocomplete="off">
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px">
       <button type="button" id="btn-verify-pin" class="tp-toggle tp-on" style="padding:12px;font-size:.95rem">دخول</button>
       <button type="button" id="btn-cancel-pin" class="tp-toggle tp-off" style="padding:12px;font-size:.95rem">إلغاء</button>
@@ -536,43 +536,6 @@ body.dark-mode .rev-ans-line.bad-txt{color:#f87171}
         <div class="tp-ctrl-row">
           <span>🚀 صفحة بدء الامتحان قبل التايمر:</span>
           <button type="button" id="ctrl-start-screen" class="tp-toggle tp-on">✅ مفعلة</button>
-        </div>
-
-        <div class="tp-ctrl-row">
-          <span>⏱️ مدة الامتحان (تظهر للطالب):</span>
-          <select id="ctrl-duration" class="tp-select">
-            <option value="600">10 دقائق</option>
-            <option value="900">ربع ساعة (15 دقيقة)</option>
-            <option value="1200">20 دقيقة</option>
-            <option value="1800">نصف ساعة (30 دقيقة)</option>
-            <option value="2700">45 دقيقة</option>
-            <option value="3600">ساعة كاملة (60 دقيقة)</option>
-          </select>
-        </div>
-
-        <div class="tp-ctrl-row">
-          <span>📌 إلزامية الأسئلة:</span>
-          <button type="button" id="ctrl-all-required" class="tp-toggle tp-on">✅ إجبارية (إلزام الكل)</button>
-        </div>
-
-        <div class="tp-ctrl-row">
-          <span>⏳ تايمر كل سؤال:</span>
-          <select id="ctrl-q-duration" class="tp-select">
-            <option value="0">بدون مؤقت للسؤال (حر)</option>
-            <option value="60">1 دقيقة</option>
-            <option value="120">2 دقيقتان</option>
-            <option value="180">3 دقائق</option>
-          </select>
-        </div>
-
-        <div class="tp-ctrl-row">
-          <span>🔢 عدد الأسئلة:</span>
-          <select id="ctrl-q-count" class="tp-select">
-            <option value="10">10 أسئلة</option>
-            <option value="15">15 سؤالاً</option>
-            <option value="20">20 سؤالاً</option>
-            <option value="30">30 سؤالاً</option>
-          </select>
         </div>
 
         <div class="tp-ctrl-row">
@@ -650,7 +613,7 @@ body.dark-mode .rev-ans-line.bad-txt{color:#f87171}
         <div class="tp-ctrl-row" style="flex-direction:column;align-items:stretch;gap:6px">
           <span>🔑 تغيير الرقم السري للمستر:</span>
           <div style="display:flex;gap:6px">
-            <input type="text" id="ctrl-new-pin" class="tp-inp" style="margin:0;text-align:center;letter-spacing:2px" inputmode="numeric" maxlength="8" placeholder="الرقم السري الجديد">
+            <input type="text" id="ctrl-new-pin" class="tp-inp" style="margin:0;text-align:center;letter-spacing:2px" inputmode="numeric" maxlength="10" placeholder="الرقم السري الجديد">
             <button type="button" id="btn-save-new-pin" class="tp-toggle tp-on">حفظ الرقم</button>
           </div>
         </div>
@@ -740,12 +703,12 @@ const ALLOWED_QDURATIONS = [0, 60, 120, 180];
 const ALLOWED_QCOUNTS = [10, 15, 20, 30];
 
 const DEFAULT_CFG = {
-  pin: "2026",
+  pin: "5429022",
   startScreenEnabled: true,
   durationSec: 1800,
   allRequired: true,
   qDurationSec: 60,
-  qCount: 10,
+  qCount: 30,
   shuffleQs: true,
   passPct: 60,
   platformLocked: false,
@@ -763,12 +726,13 @@ let disabledBankKeys = {};
 let studentPrefs = { darkMode: false, qScale: 1, clickSfx: true };
 
 try{
-  const savedCfg = localStorage.getItem("home_exams_teacher_cfg_v2");
+  const savedCfg = localStorage.getItem("home_exams_teacher_cfg_v3");
   if(savedCfg) teacherCfg = Object.assign(teacherCfg, JSON.parse(savedCfg)||{});
   if(typeof teacherCfg.startScreenEnabled !== "boolean") teacherCfg.startScreenEnabled = true;
-  if(!ALLOWED_DURATIONS.includes(Number(teacherCfg.durationSec))) teacherCfg.durationSec = 1800;
-  if(!ALLOWED_QDURATIONS.includes(Number(teacherCfg.qDurationSec))) teacherCfg.qDurationSec = 60;
-  if(!ALLOWED_QCOUNTS.includes(Number(teacherCfg.qCount))) teacherCfg.qCount = 10;
+  teacherCfg.durationSec = 1800;
+  teacherCfg.allRequired = true;
+  teacherCfg.qDurationSec = 60;
+  teacherCfg.qCount = 30;
   if(typeof teacherCfg.showGrades !== "boolean") teacherCfg.showGrades = false;
   if(typeof teacherCfg.showCorrectWrong !== "boolean") teacherCfg.showCorrectWrong = false;
 
@@ -828,7 +792,11 @@ function showSettingsToast(msg){
 }
 
 function saveTeacherCfg(toastMsg){
-  try{localStorage.setItem("home_exams_teacher_cfg_v2", JSON.stringify(teacherCfg));}catch(e){}
+  teacherCfg.durationSec = 1800;
+  teacherCfg.allRequired = true;
+  teacherCfg.qDurationSec = 60;
+  teacherCfg.qCount = 30;
+  try{localStorage.setItem("home_exams_teacher_cfg_v3", JSON.stringify(teacherCfg));}catch(e){}
   applyTeacherCfgToUI();
   if(toastMsg) showSettingsToast(toastMsg);
 }
@@ -894,7 +862,7 @@ function renderGradesButtons(){
 function updateStartScreenMeta(){
   const effectiveCount = (selGrade && selSub)
     ? getModelQuestions(selGrade, selSub, selModel || 1).length
-    : Number(teacherCfg.qCount || 10);
+    : Number(teacherCfg.qCount || 30);
   const qCntEl = document.getElementById("start-q-count");
   if(qCntEl) qCntEl.textContent = formatQCountArabic(effectiveCount);
   const durEl = document.getElementById("start-exam-dur");
@@ -1439,7 +1407,7 @@ function getModelQuestions(grade, sub, modelNum){
       [ordered[i],ordered[j]]=[ordered[j],ordered[i]];
     }
   }
-  const count = Math.min(Number(teacherCfg.qCount || 10), ordered.length);
+  const count = Math.min(Number(teacherCfg.qCount || 30), ordered.length);
   return ordered.slice(0, count).map(q=>{
     const correctTxt = q.o[q.c];
     const optsCopy = [...q.o];
@@ -2197,15 +2165,6 @@ function renderTeacherExamSettings(){
     startScrBtn.className = "tp-toggle " + (enabled ? "tp-on" : "tp-warn");
   }
 
-  document.getElementById("ctrl-duration").value = String(teacherCfg.durationSec || 1800);
-
-  const reqBtn = document.getElementById("ctrl-all-required");
-  reqBtn.textContent = teacherCfg.allRequired ? "✅ إجبارية (إلزام الكل)" : "اختيارية";
-  reqBtn.className = "tp-toggle " + (teacherCfg.allRequired ? "tp-on" : "tp-warn");
-
-  document.getElementById("ctrl-q-duration").value = String(teacherCfg.qDurationSec ?? 60);
-  document.getElementById("ctrl-q-count").value = String(teacherCfg.qCount || 10);
-
   const shufBtn = document.getElementById("ctrl-shuffle-qs");
   shufBtn.textContent = teacherCfg.shuffleQs ? "🔀 عشوائي لكل طالب" : "📋 ترتيب ثابت";
   shufBtn.className = "tp-toggle " + (teacherCfg.shuffleQs ? "tp-on" : "tp-warn");
@@ -2428,23 +2387,6 @@ document.getElementById("ctrl-start-screen").onclick = () => {
   teacherCfg.startScreenEnabled = !(teacherCfg.startScreenEnabled !== false);
   saveTeacherCfg(teacherCfg.startScreenEnabled ? "🚀 تم تفعيل صفحة بدء الامتحان" : "تم إيقاف صفحة بدء الامتحان");
   renderTeacherExamSettings();
-};
-document.getElementById("ctrl-duration").onchange = (e) => {
-  teacherCfg.durationSec = Number(e.target.value);
-  saveTeacherCfg(`⏱️ مدة الامتحان الآن: ${formatDurationArabic(teacherCfg.durationSec)}`);
-};
-document.getElementById("ctrl-all-required").onclick = () => {
-  teacherCfg.allRequired = !teacherCfg.allRequired;
-  saveTeacherCfg(teacherCfg.allRequired ? "✅ تم تفعيل إلزامية جميع الأسئلة" : "تم جعل الأسئلة اختيارية");
-  renderTeacherExamSettings();
-};
-document.getElementById("ctrl-q-duration").onchange = (e) => {
-  teacherCfg.qDurationSec = Number(e.target.value);
-  saveTeacherCfg("⏳ تم تحديث تايمر كل سؤال");
-};
-document.getElementById("ctrl-q-count").onchange = (e) => {
-  teacherCfg.qCount = Number(e.target.value);
-  saveTeacherCfg("🔢 تم تحديث عدد الأسئلة");
 };
 document.getElementById("ctrl-shuffle-qs").onclick = () => {
   teacherCfg.shuffleQs = !teacherCfg.shuffleQs;
