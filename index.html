@@ -72,6 +72,16 @@ body{background:var(--bg-body);color:var(--text-main);line-height:1.55;padding:1
 .btn-o{background:var(--bg-card);color:#2563eb;border:2px solid #2563eb;border-radius:14px;padding:12px 18px;font-size:1rem;font-weight:900;cursor:pointer}
 body.dark-mode .btn-o{color:#60a5fa;border-color:#60a5fa}
 .err{background:#fef2f2;border:2px solid #fca5a5;color:#dc2626;padding:11px 12px;border-radius:12px;font-size:1rem;font-weight:800;margin-bottom:14px;text-align:center}
+.code-wait-box{background:linear-gradient(135deg,#fffbeb,#fef3c7);border:2px solid #f59e0b;color:#92400e;padding:13px 14px;border-radius:14px;font-size:.98rem;font-weight:900;margin-bottom:14px;text-align:center;line-height:1.65;box-shadow:0 4px 12px rgba(245,158,11,.18);animation:fadeInWait .22s ease}
+body.dark-mode .code-wait-box{background:rgba(245,158,11,.16);border-color:#f59e0b;color:#fde68a}
+@keyframes fadeInWait{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.wait-screen{text-align:center;padding:10px 4px 8px}
+.wait-ico{font-size:3.2rem;line-height:1.1;margin-bottom:10px;display:inline-block;animation:pulseWait 1.8s infinite ease-in-out}
+@keyframes pulseWait{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.wait-ok-pill{display:inline-block;background:#dcfce7;border:1.5px solid #22c55e;color:#15803d;padding:6px 14px;border-radius:99px;font-size:.9rem;font-weight:900;margin-bottom:14px}
+body.dark-mode .wait-ok-pill{background:rgba(22,163,74,.2);border-color:#4ade80;color:#86efac}
+.wait-msg-card{background:linear-gradient(135deg,#fffbeb,#fef3c7);border:2px solid #f59e0b;color:#92400e;border-radius:18px;padding:18px 16px;font-size:1.1rem;font-weight:900;line-height:1.75;margin-bottom:18px;box-shadow:0 6px 16px rgba(245,158,11,.2)}
+body.dark-mode .wait-msg-card{background:rgba(245,158,11,.15);border-color:#f59e0b;color:#fef08a}
 
 /* شريط الصف والكود العلوي */
 .grade-strip{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px;padding-bottom:12px;border-bottom:2px dashed var(--border-soft)}
@@ -358,7 +368,24 @@ body.dark-mode .rev-ans-line.bad-txt{color:#f87171}
       <h2 class="big-h">🔑 اكتب الكود</h2>
       <div id="code-err" class="err hide"></div>
       <input type="text" id="stu-code" class="inp" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="off">
+      <div id="code-wait-inline" class="code-wait-box hide"></div>
       <button type="button" id="btn-login" class="btn-big">دخول 🚀</button>
+    </section>
+
+    <!-- الخطوة 2.5: رسالة انتظار تفعيل الامتحانات بعد تسجيل الكود -->
+    <section id="step-waiting" class="hide">
+      <div class="grade-strip">
+        <span class="grade-pill" id="wait-grade-pill">الرابع الابتدائي</span>
+        <button type="button" id="btn-wait-back-grades" class="btn-mini-out">تغيير الصف</button>
+      </div>
+      <div class="wait-screen">
+        <div class="wait-ico">⏳</div>
+        <div><span class="wait-ok-pill" id="wait-code-pill">✅ تم تسجيل الكود</span></div>
+        <div class="wait-msg-card" id="wait-msg-txt">سيتم تفعيل الامتحانات بعد انتهاء الطلاب من تسجيل الأكواد برجاء الانتظار</div>
+        <div style="display:grid;gap:10px">
+          <button type="button" id="btn-wait-change-code" class="btn-o" style="width:100%">🔑 تغيير الكود</button>
+        </div>
+      </div>
     </section>
 
     <!-- الخطوة 3: اختيار المادة -->
@@ -535,6 +562,13 @@ body.dark-mode .rev-ans-line.bad-txt{color:#f87171}
         </div>
         <div>
           <input type="text" id="ctrl-lock-reason" class="tp-inp" placeholder="رسالة الإغلاق عند إيقاف المنصة">
+        </div>
+        <div class="tp-ctrl-row" style="margin-top:6px;border-top:1px dashed rgba(255,255,255,.15);padding-top:11px">
+          <span>⏳ رسالة الانتظار بعد كتابة الكود:</span>
+          <button type="button" id="ctrl-waiting-mode" class="tp-toggle tp-warn">⏳ مفعلة (انتظار)</button>
+        </div>
+        <div>
+          <input type="text" id="ctrl-waiting-msg" class="tp-inp" placeholder="رسالة الانتظار بعد تسجيل الكود">
         </div>
       </div>
 
@@ -717,6 +751,8 @@ const DEFAULT_CFG = {
   passPct: 60,
   platformLocked: false,
   lockReason: "المنصة مغلقة حالياً",
+  waitingMode: true,
+  waitingMessage: "سيتم تفعيل الامتحانات بعد انتهاء الطلاب من تسجيل الأكواد برجاء الانتظار",
   strictnessLimit: 2,
   sirenSound: true,
   antiCopy: true,
@@ -739,6 +775,8 @@ try{
   teacherCfg.qCount = 30;
   teacherCfg.showGrades = true;
   if(typeof teacherCfg.showCorrectWrong !== "boolean") teacherCfg.showCorrectWrong = false;
+  if(typeof teacherCfg.waitingMode !== "boolean") teacherCfg.waitingMode = true;
+  if(!teacherCfg.waitingMessage || !String(teacherCfg.waitingMessage).trim()) teacherCfg.waitingMessage = "سيتم تفعيل الامتحانات بعد انتهاء الطلاب من تسجيل الأكواد برجاء الانتظار";
 
   const savedCustom = localStorage.getItem("elec_exams_custom_bank_v1");
   if(savedCustom) customBank = JSON.parse(savedCustom)||[];
@@ -834,6 +872,24 @@ const BASE_GRADES=[
   {id:9,stage:"sec",ico:"🎓",short:"3 ثانوي",name:"الثالث الثانوي",color:"#3730a3",subs:["عربي","إنجليزي","رياضيات","فيزياء","كيمياء","أحياء","تاريخ"]}
 ];
 
+const DEFAULT_WAITING_MSG = "سيتم تفعيل الامتحانات بعد انتهاء الطلاب من تسجيل الأكواد برجاء الانتظار";
+function getWaitingMsg(){
+  return (teacherCfg.waitingMessage && String(teacherCfg.waitingMessage).trim())
+    ? String(teacherCfg.waitingMessage).trim()
+    : DEFAULT_WAITING_MSG;
+}
+function recordRegisteredCode(code, grade){
+  try{
+    const raw = localStorage.getItem("elec_exams_registered_codes_v1");
+    const list = raw ? (JSON.parse(raw) || []) : [];
+    const exists = list.some(item => item.code === code && item.gradeId === (grade ? grade.id : null));
+    if(!exists){
+      list.push({ code, gradeId: grade ? grade.id : null, gradeName: grade ? grade.name : "", at: new Date().toISOString() });
+      localStorage.setItem("elec_exams_registered_codes_v1", JSON.stringify(list));
+    }
+  }catch(e){}
+}
+
 function renderGradesButtons(){
   const gBox=document.getElementById("grades-box");
   gBox.innerHTML="";
@@ -857,6 +913,9 @@ function renderGradesButtons(){
       inp.value="";
       inp.placeholder="••••••";
       document.getElementById("code-err").classList.add("hide");
+      const waitInline = document.getElementById("code-wait-inline");
+      if(waitInline) waitInline.classList.add("hide");
+      lastAutoWaitCode = "";
       goStep("step-code");
       setTimeout(()=>inp.focus(),150);
     };
@@ -878,6 +937,13 @@ function applyTeacherCfgToUI(){
   const lockedScreen = document.getElementById("platform-locked-screen");
   const mainCard = document.getElementById("main-card");
   document.getElementById("locked-msg-title").textContent = (teacherCfg.lockReason && teacherCfg.lockReason.trim()) ? teacherCfg.lockReason.trim() : "المنصة مغلقة حالياً";
+  const waitTxtEl = document.getElementById("wait-msg-txt");
+  if(waitTxtEl) waitTxtEl.textContent = getWaitingMsg();
+  const waitInlineEl = document.getElementById("code-wait-inline");
+  if(waitInlineEl && !waitInlineEl.classList.contains("hide")){
+    if(teacherCfg.waitingMode) waitInlineEl.textContent = `⏳ ${getWaitingMsg()}`;
+    else waitInlineEl.classList.add("hide");
+  }
 
   // تحديث شريط نظام الأسئلة داخل شاشة الامتحان وصفحة بدء الامتحان
   const modReqEl = document.getElementById("mod-preview-req");
@@ -1562,7 +1628,7 @@ function normDigits(s){
 }
 
 function goStep(stepId){
-  ["step-grades","step-code","step-subjects","step-models","step-start","step-exam","step-result"].forEach(id=>{
+  ["step-grades","step-code","step-waiting","step-subjects","step-models","step-start","step-exam","step-result"].forEach(id=>{
     document.getElementById(id).classList.toggle("hide",id!==stepId);
   });
   window.scrollTo({top:0,behavior:"smooth"});
@@ -1635,7 +1701,9 @@ function handleCodeLogin(){
   const err=document.getElementById("code-err");
   err.classList.add("hide");
 
+  const waitInline = document.getElementById("code-wait-inline");
   if(!isValidStudentCode(c)){
+    if(waitInline) waitInline.classList.add("hide");
     err.textContent="⚠️ الكود غير صحيح";
     err.classList.remove("hide");
     return;
@@ -1647,6 +1715,17 @@ function handleCodeLogin(){
 
   playSoftTap();
   curCode=c;
+  recordRegisteredCode(c, selGrade);
+
+  if(teacherCfg.waitingMode){
+    const wPill = document.getElementById("wait-grade-pill");
+    wPill.textContent = `${selGrade.ico} ${selGrade.name}`;
+    wPill.style.background = selGrade.color;
+    document.getElementById("wait-code-pill").textContent = `✅ تم تسجيل الكود: ${c}`;
+    document.getElementById("wait-msg-txt").textContent = getWaitingMsg();
+    goStep("step-waiting");
+    return;
+  }
 
   const gBadge=document.getElementById("grade-badge");
   gBadge.textContent=`${selGrade.ico} ${selGrade.name}`;
@@ -1668,6 +1747,26 @@ function handleCodeLogin(){
 }
 
 document.getElementById("btn-login").onclick=handleCodeLogin;
+let lastAutoWaitCode = "";
+function refreshInlineWaitNotice(){
+  const waitBox = document.getElementById("code-wait-inline");
+  if(!waitBox) return;
+  const c = normDigits(document.getElementById("stu-code").value);
+  document.getElementById("code-err").classList.add("hide");
+  if(teacherCfg.waitingMode && isValidStudentCode(c)){
+    waitBox.textContent = `⏳ ${getWaitingMsg()}`;
+    waitBox.classList.remove("hide");
+    if(lastAutoWaitCode !== c){
+      lastAutoWaitCode = c;
+      playSoftTap();
+      recordRegisteredCode(c, selGrade);
+    }
+  }else{
+    lastAutoWaitCode = "";
+    waitBox.classList.add("hide");
+  }
+}
+document.getElementById("stu-code").addEventListener("input", refreshInlineWaitNotice);
 document.getElementById("stu-code").addEventListener("keydown",(e)=>{
   if(e.key==="Enter") handleCodeLogin();
 });
@@ -2164,6 +2263,14 @@ function renderTeacherExamSettings(){
   lockBtn.className = "tp-toggle " + (teacherCfg.platformLocked ? "tp-off" : "tp-on");
   document.getElementById("ctrl-lock-reason").value = teacherCfg.lockReason || "";
 
+  const waitBtn = document.getElementById("ctrl-waiting-mode");
+  if(waitBtn){
+    waitBtn.textContent = teacherCfg.waitingMode ? "⏳ مفعلة (انتظار)" : "✅ متوقفة (الامتحانات مفتوحة)";
+    waitBtn.className = "tp-toggle " + (teacherCfg.waitingMode ? "tp-warn" : "tp-on");
+  }
+  const waitMsgInp = document.getElementById("ctrl-waiting-msg");
+  if(waitMsgInp) waitMsgInp.value = getWaitingMsg();
+
   const startScrBtn = document.getElementById("ctrl-start-screen");
   if(startScrBtn){
     const enabled = teacherCfg.startScreenEnabled !== false;
@@ -2382,6 +2489,16 @@ document.getElementById("ctrl-lock-reason").oninput = (e) => {
   teacherCfg.lockReason = e.target.value.trim();
   saveTeacherCfg();
 };
+document.getElementById("ctrl-waiting-mode").onclick = () => {
+  teacherCfg.waitingMessage = document.getElementById("ctrl-waiting-msg").value.trim() || DEFAULT_WAITING_MSG;
+  teacherCfg.waitingMode = !teacherCfg.waitingMode;
+  saveTeacherCfg(teacherCfg.waitingMode ? "⏳ تم تفعيل رسالة الانتظار بعد كتابة الكود" : "✅ تم إيقاف رسالة الانتظار وتفعيل الامتحانات");
+  renderTeacherExamSettings();
+};
+document.getElementById("ctrl-waiting-msg").oninput = (e) => {
+  teacherCfg.waitingMessage = e.target.value.trim() || DEFAULT_WAITING_MSG;
+  saveTeacherCfg();
+};
 document.getElementById("ctrl-start-screen").onclick = () => {
   teacherCfg.startScreenEnabled = !(teacherCfg.startScreenEnabled !== false);
   saveTeacherCfg(teacherCfg.startScreenEnabled ? "🚀 تم تفعيل صفحة بدء الامتحان" : "تم إيقاف صفحة بدء الامتحان");
@@ -2468,7 +2585,23 @@ document.getElementById("btn-back-from-start").onclick = () => {
 
 document.getElementById("btn-submit").onclick=()=>submitExam(false, false);
 document.getElementById("btn-back-grades").onclick=()=>goStep("step-grades");
-document.getElementById("btn-back-code").onclick=()=>{ document.getElementById("stu-code").value=""; goStep("step-code"); };
+document.getElementById("btn-back-code").onclick=()=>{
+  document.getElementById("stu-code").value="";
+  document.getElementById("code-err").classList.add("hide");
+  document.getElementById("code-wait-inline").classList.add("hide");
+  lastAutoWaitCode="";
+  goStep("step-code");
+};
+document.getElementById("btn-wait-back-grades").onclick=()=>goStep("step-grades");
+document.getElementById("btn-wait-change-code").onclick=()=>{
+  const inp = document.getElementById("stu-code");
+  inp.value="";
+  document.getElementById("code-err").classList.add("hide");
+  document.getElementById("code-wait-inline").classList.add("hide");
+  lastAutoWaitCode="";
+  goStep("step-code");
+  setTimeout(()=>inp.focus(), 120);
+};
 document.getElementById("btn-back-to-subs").onclick=()=>goStep("step-subjects");
 document.getElementById("btn-back-models").onclick=()=>{ isExamActive=false; stopSiren(); clearInterval(timerInt); clearInterval(questionTimerInt); renderModelsGrid(); goStep("step-models"); };
 document.getElementById("btn-other-model").onclick=()=>{ renderModelsGrid(); goStep("step-models"); };
